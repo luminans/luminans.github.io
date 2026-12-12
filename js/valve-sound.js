@@ -5,17 +5,33 @@
         valve = document.getElementById('valve-animation'),
         handle = document.getElementById('valve-handle'),
         airflow = document.getElementById('airflow'),
-        airflowArrow = document.getElementById('airflow-arrow'),
+        airflowLines = airflow ? airflow.querySelectorAll('path') : [],
+        playSymbol = document.getElementById('valve-play-symbol'),
         sound = document.getElementById('valve-sound'),
         status = document.getElementById('valve-sound-status'),
         playToken = 0;
-    if (!demo || !valve || !handle || !airflow || !airflowArrow || !sound) return;
+    if (!demo || !valve || !handle || !airflow || !playSymbol || !sound) return;
+
+    function setPlayingState(playing) {
+        demo.setAttribute('aria-pressed', String(playing));
+        demo.setAttribute('aria-label', playing ? 'Pause valve and boat horn' : 'Play valve and boat horn');
+        playSymbol.setAttribute('d', playing ? 'M22 17H27V33H22ZM31 17H36V33H31Z' : 'M23 17L35 25L23 33Z');
+    }
 
     function renderValve(token) {
         if (token !== playToken || sound.paused) return;
 
         var time = sound.currentTime,
-            angle;
+            angle,
+            radians,
+            i,
+            line,
+            startY,
+            endX,
+            cosine,
+            sine,
+            intersectionPosition,
+            maxReach;
         if (time < 1.5) {
             angle = 90 * time / 1.5;
         } else if (time < 3) {
@@ -26,25 +42,42 @@
             angle = 0;
         }
         handle.setAttribute('transform', 'rotate(' + angle + ' 150 50)');
+        radians = angle * Math.PI / 180;
+        cosine = Math.cos(radians);
+        sine = Math.sin(radians);
+        maxReach = 150 + 50 * sine;
+        for (i = 0; i < airflowLines.length; i++) {
+            line = airflowLines[i];
+            startY = Number(line.getAttribute('data-start-y'));
+            intersectionPosition = (50 - startY) / (50 * cosine);
+            if (cosine > 0.000001 && intersectionPosition >= 0 && intersectionPosition <= 1) {
+                endX = 150 + 50 * intersectionPosition * sine;
+            } else {
+                endX = maxReach;
+            }
+            line.setAttribute('d', 'M12 ' + startY + ' H' + endX.toFixed(2));
+        }
         airflow.setAttribute('opacity', angle / 90);
-        airflowArrow.setAttribute('opacity', angle / 90);
         airflow.setAttribute('stroke-dashoffset', String(-time * 22));
         window.requestAnimationFrame(function () { renderValve(token); });
     }
 
-    function startValveLoop() {
+    function toggleValvePlayback() {
         var token, playback;
-        sound.pause();
-        sound.currentTime = 0;
+        if (!sound.paused) {
+            sound.pause();
+            playToken++;
+            setPlayingState(false);
+            return;
+        }
         sound.volume = 0.1;
         sound.loop = true;
-        handle.setAttribute('transform', 'rotate(0 150 50)');
         airflow.setAttribute('opacity', '0');
-        airflowArrow.setAttribute('opacity', '0');
         token = ++playToken;
         try {
             playback = sound.play();
         } catch (error) {
+            setPlayingState(false);
             if (status) status.textContent = 'Sound playback failed. Click the valve to try again.';
             return;
         }
@@ -52,26 +85,29 @@
             playback.then(function () {
                 if (token !== playToken) return;
                 if (status) status.textContent = '';
+                setPlayingState(true);
                 renderValve(token);
             }).catch(function () {
                 if (token !== playToken) return;
-                handle.setAttribute('transform', 'rotate(0 150 50)');
+                setPlayingState(false);
                 airflow.setAttribute('opacity', '0');
-                airflowArrow.setAttribute('opacity', '0');
                 if (status) status.textContent = 'Sound was blocked. Click the valve to start the loop.';
             });
         } else {
+            setPlayingState(true);
             renderValve(token);
             if (status) status.textContent = '';
         }
     }
 
-    startValveLoop();
-    demo.addEventListener('click', startValveLoop);
+    sound.volume = 0.1;
+    sound.loop = true;
+    toggleValvePlayback();
+    demo.addEventListener('click', toggleValvePlayback);
     demo.addEventListener('keydown', function (event) {
         if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
-            startValveLoop();
+            toggleValvePlayback();
         }
     });
 }());

@@ -77,12 +77,21 @@
                                 <tbody style="text-align:center">
                                     <tr>
                                         <th colspan="2" style="text-align:center; border:none">
-                                            <div id="valve-sound-demo" class="valve-sound-demo" role="button" tabindex="0" aria-label="Start or restart the valve and sound loop">
+                                            <div id="valve-sound-demo" class="valve-sound-demo" role="button" tabindex="0" aria-label="Play valve and boat horn" aria-pressed="false">
                                                 <svg id="valve-animation" xmlns="http://www.w3.org/2000/svg" width="300" height="50" viewBox="0 0 300 50" aria-hidden="true">
                                                     <style>.valve-body{fill:#d8d8d8}.valve-handle{fill:none;stroke:red;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}</style>
                                                     <rect x="0" y="0" width="150" height="50" rx="5" ry="5" class="valve-body"/>
-                                                    <path id="airflow" d="M12 25H134" fill="none" stroke="#087e9b" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 12" opacity="0"/>
-                                                    <path id="airflow-arrow" d="M128 19L138 25L128 31" fill="none" stroke="#087e9b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+                                                    <g id="airflow" fill="none" stroke="#1677d2" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 8" opacity="0">
+                                                        <path data-start-y="5" d="M12 5H150"/>
+                                                        <path data-start-y="15" d="M12 15H150"/>
+                                                        <path data-start-y="25" d="M12 25H150"/>
+                                                        <path data-start-y="35" d="M12 35H150"/>
+                                                        <path data-start-y="45" d="M12 45H150"/>
+                                                    </g>
+                                                    <g class="valve-play-icon" pointer-events="none">
+                                                        <circle cx="27" cy="25" r="14" fill="#fff" stroke="#315b75" stroke-width="2"/>
+                                                        <path id="valve-play-symbol" d="M23 17L35 25L23 33Z" fill="#315b75"/>
+                                                    </g>
                                                     <path id="valve-handle" d="M150 50V0" class="valve-handle" transform="rotate(0 150 50)"/>
                                                 </svg>
                                             </div>

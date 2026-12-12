@@ -57,7 +57,8 @@ svg {
 
 .valve-sound-demo { display: inline-block; max-width: 100%; cursor: pointer; }
 .valve-sound-demo svg { display: block; width: 450px; max-width: 100%; height: auto; pointer-events: none; }
-.valve-sound-demo:focus { outline: 2px solid #315b75; outline-offset: 3px; }
+.valve-sound-demo:focus { outline: none; }
+#valve-sound-demo:focus-visible .valve-play-icon circle { stroke: #1677d2; stroke-width: 4; }
 
 /* phonetic articulation in the left articulatory profile */
 .fonleft {
