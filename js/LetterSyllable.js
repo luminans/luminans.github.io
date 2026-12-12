@@ -53,8 +53,7 @@ function makeSVGPaths(str, translation) {
 function makePaths4Syllable(opening, lasting, closing) {
     'use strict';
 
-    var svgobj = document.getElementById('svgGraphoneme'),
-        svgdoc, simple_lasting, flat_lasting,
+    var simple_lasting, flat_lasting,
         syllable = [[opening, [0, 0]]], subpaths = [];
     if (lasting & 0x20) {
         simple_lasting = lasting & 0x1f;
@@ -66,24 +65,9 @@ function makePaths4Syllable(opening, lasting, closing) {
     }
     syllable.push([closing, [0, 60]]);
 
-    // get access to the SVG document object
-    try {
-        svgdoc = svgobj && svgobj.contentDocument;
-    } catch (e1) {
-        try {
-            svgdoc = svgobj && svgobj.getSVGDocument();
-        } catch (e2) {
-            svgdoc = null;
-        }
-    }
-
     syllable.forEach(function (letter) {
         var code = parseInt(letter[0], 10),
-            //            str = 'hangul' + code.toString(16).padStart(2, '0'),
-            str = 'layer' + code,
-            layer = svgdoc && svgdoc.getElementById(str),
-            path = layer && layer.children[0],
-            str_path = path ? path.getAttribute('d') : primitiveLetterPaths[code],
+            str_path = code ? primitiveLetterPaths[code] : null,
             letter_subpaths = str_path ? makeSVGPaths(str_path, letter[1]) : [];
         letter_subpaths.forEach(function (letter_subpath) {
             subpaths.push(letter_subpath);
