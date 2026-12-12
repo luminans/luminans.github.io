@@ -1,5 +1,17 @@
 /*jslint devel: true */
-/*global alert, document, initialize, setTimeout, animate */
+/*global document, initialize, setTimeout, animate */
+
+// Exact path data from images/letters.svg for the primitive letters. The
+// embedded SVG document is unavailable to scripts when this page is opened
+// directly from file://, so keep these original paths available locally too.
+var primitiveLetterPaths = {
+    1: 'M 85,0 v 50',
+    2: 'M 50,49 A1,1 0 1,0 50,51 A1,1 0 1,0 50,49',
+    3: 'M 20,50 h 60',
+    128: 'M 50,5 A20,15 0 1,0 50,35 A20,15 0 1,0 50,5',
+    129: 'M 30,5 v 30 M 30,5 h 40 v 30 M 30,35 h 40',
+    130: 'M 50,5 30,35 M 50,5 70,35'
+};
 
 function splitPath(path) {
     'use strict';
@@ -65,28 +77,23 @@ function makePaths4Syllable(opening, lasting, closing) {
 
     // get access to the SVG document object
     try {
-
-        svgdoc = svgobj.contentDocument;
+        svgdoc = svgobj && svgobj.contentDocument;
     } catch (e1) {
         try {
-
-            svgdoc = svgobj.getSVGDocument();
-
+            svgdoc = svgobj && svgobj.getSVGDocument();
         } catch (e2) {
-            alert("SVG in object not supported in your environment");
+            svgdoc = null;
         }
     }
-
-    if (!svgdoc) { return; }
 
     syllable.forEach(function (letter) {
         var code = parseInt(letter[0], 10),
             //            str = 'hangul' + code.toString(16).padStart(2, '0'),
             str = 'layer' + code,
-            layer = svgdoc.getElementById(str),
-            path = layer.children[0],
-            str_path = path.getAttribute('d'),
-            letter_subpaths = makeSVGPaths(str_path, letter[1]);
+            layer = svgdoc && svgdoc.getElementById(str),
+            path = layer && layer.children[0],
+            str_path = path ? path.getAttribute('d') : primitiveLetterPaths[code],
+            letter_subpaths = str_path ? makeSVGPaths(str_path, letter[1]) : [];
         letter_subpaths.forEach(function (letter_subpath) {
             subpaths.push(letter_subpath);
         });

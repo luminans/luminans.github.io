@@ -223,8 +223,13 @@ $(document).ready(function(){
                 svg = (container.find(".letterformation"))[0];
             renderSound(syllable[0], syllable[1], syllable[2]);
 
-            if (img !== null) { renderSpeech(img, syllable[0], syllable[1], syllable[2]); }
-            if (svg !== null) { insertPaths4Syllable(svg, syllable[0], syllable[1], syllable[2]); }
+            if (img) { renderSpeech(img, syllable[0], syllable[1], syllable[2]); }
+            if (typeof window.renderModuleStageProfiles === "function") {
+                window.renderModuleStageProfiles(syllable[0], syllable[1], syllable[2]);
+            }
+            if (svg) {
+                insertPaths4Syllable(svg, syllable[0], syllable[1], syllable[2]);
+            }
             if (syllable[0] && syllable[1]) {
                 var snd_name = 'sounds/sound';
                 syllable.forEach(function (speech) {

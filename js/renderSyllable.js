@@ -116,23 +116,33 @@ function articulateSpeech4Syllable(opening, lasting, closing, interval) {
     return result;
 }
 
+var speechAnimationStates = new WeakMap();
+
 function renderSpeech(canvas, opening, lasting, closing) {
     "use strict";
 
-    var original = canvas.src, // original image
+    var state = speechAnimationStates.get(canvas),
         syllable = articulateSpeech4Syllable(opening, lasting, closing, 1000);
+
+    if (!state) {
+        state = { restingImage: canvas.src, timers: [] };
+        speechAnimationStates.set(canvas, state);
+    }
+    state.timers.forEach(function (timer) { clearTimeout(timer); });
+    state.timers = [];
 
     syllable.forEach(function (speech) {
         var hex_name = speech[1].toString(16).padStart(2, '0'),
             img_name = 'images/speech' + hex_name + '.svg';
-        setTimeout(function () {
+        state.timers.push(setTimeout(function () {
             canvas.src = img_name; 
-        }, speech[0]);
+        }, speech[0]));
     });
-    setTimeout(function () {
-        canvas.src = original;
+    state.timers.push(setTimeout(function () {
+        canvas.src = state.restingImage;
+        state.timers = [];
         isIdleArticulation = true;
-    }, syllable.slice(-1)[0][0]);
+    }, syllable.slice(-1)[0][0] + 1));
 }
 
 function speakSyllable(canvas, opening, lasting, closing) {

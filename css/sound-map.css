@@ -1,0 +1,88 @@
+.sound-map {
+    margin: 1.5em auto 2em;
+    max-width: 1000px;
+    padding: 1.5em;
+    border: 1px solid #e3d6cf;
+    border-radius: 12px;
+    background: #fff;
+    color: #37312e;
+    text-align: left;
+    box-shadow: 0 8px 24px rgba(62, 39, 29, .08);
+}
+.primitive-letters-page .table,
+.primitive-letters-page .table td,
+.primitive-letters-page .table th { background-color: transparent; }
+
+.sound-map h2 { margin-top: 0; text-align: center; }
+.sound-map-intro { max-width: 650px; margin: 0 auto 1.25em; text-align: center; }
+.sound-map-stage-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 760px; margin: 0 auto 1.5em; }
+.sound-map-stage-list { display: flex; flex-direction: column; max-width: 100%; }
+.sound-map-stage { display: grid; grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid #e7e1de; }
+.sound-map-stage[data-stage="opening"] { order: 1; }
+.sound-map-stage[data-stage="lasting"] { order: 2; }
+.sound-map-stage[data-stage="closing"] { order: 3; }
+.sound-map-stage:last-child { border-bottom: 0; }
+.sound-map-stage-letters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sound-map-stage-list .sound-map-letter,
+.sound-map-stage-list .sound-map-letter-disabled { border: 1px solid transparent; border-radius: 0; background: transparent; box-shadow: none; }
+.sound-map-stage-list .sound-map-letter:hover { border-color: transparent; box-shadow: none; }
+.sound-map-stage-list .sound-map-letter[aria-pressed="true"] { border-color: transparent; background: transparent; }
+.sound-map-letter { display: grid; grid-template-columns: 1fr; align-content: center; align-items: center; gap: 2px; min-height: 94px; padding: 8px; }
+.sound-map-letter .sound-glyph { font-size: 1.8em; }
+.sound-map-stage-list .sound-glyph { position: relative; display: block; width: 92px; height: 92px; margin: 0 auto; font-size: 0; transform: scale(1.2); transform-origin: center; }
+.sound-letter-pattern { position: absolute; inset: -18px; width: calc(100% + 36px); height: calc(100% + 36px); opacity: .25; }
+.sound-letter-svg { position: absolute; left: 50%; display: block; width: 90px; height: 90px; margin: 0; fill: none; stroke-linecap: round; stroke-linejoin: round; transform: translate(-50%, -50%); }
+.sound-letter-outline { stroke: #fff; stroke-width: 12; }
+.sound-letter-ink { stroke: #151515; stroke-width: 6; }
+.sound-map-letter-no-closing { position: relative; }
+.sound-card-cross { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sound-card-cross-outline { fill: none; stroke: #fff; stroke-width: 14; stroke-linecap: round; }
+.sound-card-cross-ink { fill: none; stroke: #d71920; stroke-width: 8; stroke-linecap: round; }
+.sound-map-stage[data-stage="opening"] .sound-letter-svg { top: 42%; }
+.sound-map-stage[data-stage="lasting"] .sound-letter-svg { top: 50%; }
+.sound-map-stage[data-stage="closing"] .sound-letter-svg { top: 127%; left: 50%; }
+.sound-map-letter .sound-cue { margin-top: 0; font-size: .78em; }
+.sound-map-letter-disabled { display: grid; grid-template-columns: 1fr; align-content: center; align-items: center; gap: 2px; min-height: 94px; padding: 8px; border: 1px dashed #c9bdb6; border-radius: 10px; color: #776a63; text-align: center; }
+.sound-map-letter-disabled .sound-glyph { font-size: 1.8em; }
+.sound-map-letter-disabled .sound-cue { font-size: .78em; }
+.sound-map-profile { margin: 0; padding: 12px; border-radius: 10px; background: #fffaf7; text-align: center; }
+.sagittal-profile { position: relative; width: 100%; max-width: 200px; aspect-ratio: 157.6 / 120.4; margin: 0 auto; background: url('../images/nasaltract.svg') center / 100% 100% no-repeat; }
+.sagittal-profile.profile-left { transform: scaleX(-1); }
+.sound-map-articulation { display: block; width: 100%; height: 100%; object-fit: fill; }
+.sound-map-profile figcaption { margin-top: 8px; color: #776a63; font-size: .85em; }
+.sound-map-letter-area { min-width: 0; }
+.sound-map-group + .sound-map-group { margin-top: 1.25em; }
+.sound-map-group h3 { margin: 0 0 .6em; color: #5f3324; text-align: center; font-size: 1.15em; }
+.sound-map-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; }
+.sound-card {
+    min-height: 150px;
+    padding: 12px;
+    border: 1px solid #e7e1de;
+    border-radius: 10px;
+    background: #fffaf7;
+    color: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.sound-card:hover, .sound-card:focus-visible { transform: translateY(-2px); border-color: #bb765c; box-shadow: 0 5px 14px rgba(62, 39, 29, .12); outline: none; }
+.sound-card[aria-pressed="true"] { border: 2px solid #a85435; background: #fff2eb; }
+.sound-glyph { display: block; font-size: 2.6em; line-height: 1.2; color: #7b321c; }
+.sound-cue { display: block; margin-top: 6px; font-size: .95em; }
+.sound-listen { display: block; margin-top: 8px; color: #776a63; font-size: .82em; }
+.sound-map-status { min-height: 1.4em; margin: 1em 0 0; text-align: center; color: #61524b; }
+@media (prefers-reduced-motion: reduce) { .sound-card { transition: none; } }
+@media (max-width: 600px) {
+    .sound-map-stage-row { gap: 6px; }
+    .sound-map-profile { padding: 6px; }
+    .sound-map-profile figcaption { font-size: .75em; }
+    .sound-map-stage-list .sound-map-stage { grid-template-columns: 1fr; gap: 8px; }
+    .sound-map-stage-letters { gap: 4px; }
+    .sound-map-letter, .sound-map-letter-disabled { grid-template-columns: 1fr; gap: 0; min-height: 90px; padding: 4px; }
+    .sound-map-stage-list .sound-glyph { width: 82px; height: 82px; }
+    .sound-letter-pattern { inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); }
+    .sound-letter-svg { width: 72px; height: 72px; }
+    .sound-letter-outline { stroke-width: 11; }
+    .sound-letter-ink { stroke-width: 5.5; }
+    .sound-map-stage[data-stage="closing"] .sound-letter-svg { top: 140%; }
+}

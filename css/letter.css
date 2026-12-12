@@ -34,7 +34,7 @@ svg {
     cursor:pointer;
     vertical-align: top;
     
-    background: url('/images/nasaltract.svg') center center no-repeat;
+    background: url('../images/nasaltract.svg') center center no-repeat;
     background-size: 200px auto;
     background-position: center top;
 }
@@ -43,7 +43,7 @@ svg {
     width: 200px;
     vertical-align: top;
     
-    background: url('/images/nasaltract.svg') center center no-repeat;
+    background: url('../images/nasaltract.svg') center center no-repeat;
     background-size: 200px auto;
     background-position: center top;
     z-index: 99;
@@ -94,6 +94,6 @@ svg {
 
 #closingthroatysound {
     width: 200px;
-    background: url('/images/nasaltract.svg') center center no-repeat, url('/images/speech80.svg') center center no-repeat;
+    background: url('../images/nasaltract.svg') center center no-repeat, url('../images/speech80.svg') center center no-repeat;
     background-size: 200px auto;
 }
