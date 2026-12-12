@@ -172,7 +172,7 @@
         document.querySelectorAll('.article table .syltab').forEach(function (cell) {
             var text = (cell.textContent || '').trim(),
                 chars, glyphs, hasSVG = false;
-            if (!text || cell.dataset.svgLetterRendered === 'true') return;
+            if (!text || cell.closest('th') || cell.dataset.svgLetterRendered === 'true') return;
             chars = Array.from(text);
             glyphs = document.createElement('span');
             glyphs.className = 'table-hangul-glyphs';
