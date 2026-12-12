@@ -11,7 +11,7 @@ function speak(text) {
 
     // Set the attributes.
     msg.volume = 1; // parseFloat(volumeInput.value);
-    msg.rate = 0.3; // parseFloat(rateInput.value);
+    msg.rate = 0.8; // parseFloat(rateInput.value);
     msg.pitch = 1; // parseFloat(pitchInput.value);
 
     msg.voice = speechSynthesis.getVoices().filter(function(voice) { return voice.name == 'Google 한국의'; })[0];

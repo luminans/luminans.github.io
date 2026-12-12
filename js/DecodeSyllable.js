@@ -1,5 +1,5 @@
 /*jslint browser: true*/
-/*global $, Hangul, renderSound, renderSpeech, insertPaths4Syllable, speak*/
+/*global $, renderSound, renderSpeech, insertPaths4Syllable, playFullSyllable*/
 
 var HANGUL_OFFSET = 0xAC00,
     OPENING = [
@@ -231,19 +231,7 @@ $(document).ready(function(){
                 insertPaths4Syllable(svg, syllable[0], syllable[1], syllable[2]);
             }
             if (syllable[0] && syllable[1]) {
-                var snd_name = 'sounds/sound';
-                syllable.forEach(function (speech) {
-                    var hex_name = speech.toString(16).padStart(2, '0');
-                    snd_name = snd_name + hex_name;
-                });
-                snd_name = snd_name + '.ogg';
-
-                setTimeout(function() {
-                    speak(innerText);
-
-                    var audio = new Audio(snd_name);
-                    audio.play();
-                }, 1500); // Delay 200ms. Otherwise, some syllalbes are broken.
+                playFullSyllable(syllable[0], syllable[1], syllable[2], innerText);
             }
         }
     });

@@ -49,6 +49,12 @@ svg {
     z-index: 99;
 }
 
+.primitive-letters-page .articulatespeech {
+    height: 168px;
+    object-fit: contain;
+    background-position: center 9px;
+}
+
 /* phonetic articulation in the left articulatory profile */
 .fonleft {
     /* flip image horizontally */

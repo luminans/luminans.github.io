@@ -52,6 +52,7 @@
 .sound-map-letter-disabled .sound-cue { font-size: .78em; }
 .sound-map-profile { margin: 0; padding: 12px; border-radius: 10px; background: #fffaf7; text-align: center; }
 .sagittal-profile { position: relative; width: 100%; max-width: 200px; aspect-ratio: 157.6 / 120.4; margin: 0 auto; background: url('../images/nasaltract.svg') center / 100% 100% no-repeat; }
+.primitive-letters-page .sagittal-profile { background-position: center 9px; }
 .sagittal-profile.profile-left { transform: scaleX(-1); }
 .sound-map-articulation { display: block; width: 100%; height: 100%; object-fit: fill; }
 .sound-map-profile figcaption { margin-top: 8px; color: #776a63; font-size: .85em; }

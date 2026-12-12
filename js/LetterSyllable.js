@@ -1,5 +1,5 @@
 /*jslint devel: true */
-/*global document, initialize, setTimeout, animate, originalLetterPaths */
+/*global document, initialize, setTimeout, animate, originalLetterPaths, speechStageTimeline, SPEECH_ANIMATION_INTERVAL */
 
 // Original paths from images/letters.svg also work when this page is opened via file://.
 var primitiveLetterPaths = originalLetterPaths || {};
@@ -54,22 +54,23 @@ function makePaths4Syllable(opening, lasting, closing) {
     'use strict';
 
     var simple_lasting, flat_lasting,
-        syllable = [[opening, [0, 0]]], subpaths = [];
+        syllable = [[opening, [0, 0], 'opening']], subpaths = [];
     if (lasting & 0x20) {
         simple_lasting = lasting & 0x1f;
         flat_lasting = simple_lasting & 0xf7; // lasting sound with flat tongue
-        syllable.push([flat_lasting + 2, [0, 0]]);
-        syllable.push([simple_lasting, [0, 0]]);
+        syllable.push([flat_lasting + 2, [0, 0], 'lasting']);
+        syllable.push([simple_lasting, [0, 0], 'lasting']);
     } else {
-        syllable.push([lasting, [0, 0]]);
+        syllable.push([lasting, [0, 0], 'lasting']);
     }
-    syllable.push([closing, [0, 60]]);
+    syllable.push([closing, [0, 60], 'closing']);
 
     syllable.forEach(function (letter) {
         var code = parseInt(letter[0], 10),
             str_path = code ? primitiveLetterPaths[code] : null,
             letter_subpaths = str_path ? makeSVGPaths(str_path, letter[1]) : [];
         letter_subpaths.forEach(function (letter_subpath) {
+            letter_subpath.setAttribute('data-speech-stage', letter[2]);
             subpaths.push(letter_subpath);
         });
     });
@@ -80,7 +81,8 @@ function makePaths4Syllable(opening, lasting, closing) {
 function insertPaths4Syllable(svg, opening, lasting, closing) {
     'use strict';
 
-    var subpaths = makePaths4Syllable(opening, lasting, closing & 0xbf);
+    var subpaths = makePaths4Syllable(opening, lasting, closing & 0xbf),
+        timeline = typeof speechStageTimeline === 'function' ? speechStageTimeline(opening, lasting, closing, SPEECH_ANIMATION_INTERVAL) : null;
 
     while (svg.lastChild) {
         svg.removeChild(svg.lastChild);
@@ -91,6 +93,22 @@ function insertPaths4Syllable(svg, opening, lasting, closing) {
     });
 
     initialize(svg);
+    if (timeline) {
+        ['opening', 'lasting', 'closing'].forEach(function (stage) {
+            var schedule = timeline[stage],
+                paths = Array.prototype.slice.call(svg.querySelectorAll('[data-speech-stage="' + stage + '"]')),
+                lengths = paths.map(function (path) { return path.getTotalLength(); }),
+                totalLength = lengths.reduce(function (total, length) { return total + length; }, 0),
+                progress = 0;
+            if (!schedule || !totalLength) return;
+            paths.forEach(function (path, index) {
+                var duration = schedule.duration * lengths[index] / totalLength;
+                path.setAttribute('data-delay', schedule.start + schedule.duration * progress / totalLength);
+                path.setAttribute('data-duration', duration);
+                progress += lengths[index];
+            });
+        });
+    }
     
     //    window.writing.initialize();
     setTimeout(function() {
