@@ -53,7 +53,6 @@
         },
         'primitive-letters': {
             title: 'Primitive Sounds and Letters',
-            intro: 'Opening begins · lasting carries the vowel · closing ends the syllable.',
             compactIntro: true,
             profileOrientation: 'left',
             stageLists: {
@@ -193,7 +192,7 @@
         var section = document.createElement('section');
         section.className = 'sound-map';
         section.setAttribute('aria-labelledby', 'sound-map-title');
-        section.innerHTML = '<h2 id="sound-map-title"></h2><p class="sound-map-intro"></p><div class="sound-map-stage-row"></div><div class="sound-map-letter-area"><p class="sound-map-status" role="status" aria-live="polite">Choose a letter or syllable to see each mechanical stage.</p></div>';
+        section.innerHTML = '<h2 id="sound-map-title"></h2><p class="sound-map-intro"></p><div class="sound-map-stage-row"></div><div class="sound-map-letter-area"><p class="sound-map-status" role="status" aria-live="polite"></p></div>';
         section.querySelector('h2').textContent = config.title;
         if (config.intro) {
             section.querySelector('.sound-map-intro').textContent = config.intro + (config.compactIntro ? '' : ' The side view animates the mouth and tongue during pronunciation.');
@@ -203,9 +202,9 @@
 
         var stageRow = section.querySelector('.sound-map-stage-row');
         var stages = [
-            ['opening', 'Opening consonant'],
-            ['lasting', 'Lasting vowel'],
-            ['closing', 'Closing consonant']
+            ['opening', 'Opening sound'],
+            ['lasting', 'Lasting sound'],
+            ['closing', 'Closing sound']
         ];
         if (config.stageLists) stageRow.classList.add('sound-map-stage-list');
         stages.forEach(function (stage) {
