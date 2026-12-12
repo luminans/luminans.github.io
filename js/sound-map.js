@@ -1,3 +1,4 @@
+/*global char2syllable, makeSVGPaths, originalLetterPaths*/
 (function () {
     'use strict';
 
@@ -102,6 +103,96 @@
         svg.insertBefore(outline, path);
         container.appendChild(pattern);
         container.appendChild(svg);
+    }
+
+    function makeTableLetterSVG(glyph) {
+        var ns = 'http://www.w3.org/2000/svg',
+            syllable = typeof char2syllable === 'function' ? char2syllable(glyph.charCodeAt(0)) : null,
+            paths = [], svg, minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity,
+            hasSyllableLayout, closingTranslation;
+        if (!syllable || syllable.length < 3 || typeof makeSVGPaths !== 'function') return null;
+        hasSyllableLayout = Boolean(syllable[1] && (syllable[0] || syllable[2]));
+        closingTranslation = hasSyllableLayout ? [0, 60] : [0, 0];
+        function addLetterLayer(code, translation) {
+            var d = originalLetterPaths[code];
+            if (d) paths = paths.concat(makeSVGPaths(d, translation));
+        }
+        addLetterLayer(syllable[0], [0, 0]);
+        if (syllable[1] & 0x20) {
+            var simpleVowel = syllable[1] & 0x1f,
+                flatVowel = simpleVowel & 0xf7;
+            addLetterLayer(flatVowel + 2, [0, 0]);
+            addLetterLayer(simpleVowel, [0, 0]);
+        } else {
+            addLetterLayer(syllable[1], [0, 0]);
+        }
+        addLetterLayer(syllable[2] & 0xbf, closingTranslation);
+        if (!paths || !paths.length) return null;
+
+        svg = document.createElementNS(ns, 'svg');
+        svg.classList.add('table-hangul-svg');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        svg.style.position = 'absolute';
+        svg.style.left = '-10000px';
+        svg.style.visibility = 'hidden';
+        document.body.appendChild(svg);
+        paths.forEach(function (path) { svg.appendChild(path); });
+        try {
+            paths.forEach(function (path) {
+                var bounds = path.getBBox();
+                minX = Math.min(minX, bounds.x);
+                minY = Math.min(minY, bounds.y);
+                maxX = Math.max(maxX, bounds.x + bounds.width);
+                maxY = Math.max(maxY, bounds.y + bounds.height);
+            });
+        } catch (error) {
+            minX = 0;
+            minY = 0;
+            maxX = 100;
+            maxY = 100;
+        }
+        svg.remove();
+        if (!isFinite(minX) || !isFinite(minY) || maxX <= minX || maxY <= minY) return null;
+        svg.style.position = '';
+        svg.style.left = '';
+        svg.style.visibility = '';
+        var size = Math.max(maxX - minX, maxY - minY) + 12,
+            centerX = (minX + maxX) / 2,
+            centerY = (minY + maxY) / 2;
+        svg.setAttribute('viewBox', (centerX - size / 2) + ' ' + (centerY - size / 2) + ' ' + size + ' ' + size);
+        paths.forEach(function (path) { svg.appendChild(path); });
+        return svg;
+    }
+
+    function renderTableHangulAsSVG() {
+        document.querySelectorAll('.article table .syltab').forEach(function (cell) {
+            var text = (cell.textContent || '').trim(),
+                chars, glyphs, hasSVG = false;
+            if (!text || cell.dataset.svgLetterRendered === 'true') return;
+            chars = Array.from(text);
+            glyphs = document.createElement('span');
+            glyphs.className = 'table-hangul-glyphs';
+            chars.forEach(function (character) {
+                var svg = makeTableLetterSVG(character);
+                if (svg) {
+                    glyphs.appendChild(svg);
+                    hasSVG = true;
+                } else {
+                    glyphs.appendChild(document.createTextNode(character));
+                }
+            });
+            if (!hasSVG) return;
+            cell.dataset.originalText = text;
+            cell.dataset.svgLetterRendered = 'true';
+            cell.setAttribute('aria-label', text);
+            while (cell.firstChild) cell.removeChild(cell.firstChild);
+            cell.appendChild(glyphs);
+            var accessibleText = document.createElement('span');
+            accessibleText.className = 'sr-only';
+            accessibleText.textContent = text;
+            cell.appendChild(accessibleText);
+        });
     }
 
     function addNoClosingCross(card) {
@@ -254,6 +345,7 @@
 
     function initialize() {
         var article = document.querySelector('article[data-sound-map]');
+        renderTableHangulAsSVG();
         if (!article) return;
         var config = maps[article.dataset.soundMap];
         if (!config) return;

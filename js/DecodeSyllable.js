@@ -214,9 +214,9 @@ $(document).ready(function(){
     $(".syltab").click(function() {
         if (isIdleArticulation) {
             isIdleArticulation = false;
-            var char = this.innerText.charCodeAt(0),
+            var innerText = this.getAttribute('data-original-text') || this.innerText,
+                char = innerText.charCodeAt(0),
                 hex = char.toString(16),
-                innerText = this.innerText,
                 syllable = char2syllable(char), 
                 container = $(this).closest(".col-md-6"),
                 img = (container.find(".articulatespeech"))[0],

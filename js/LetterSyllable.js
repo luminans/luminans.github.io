@@ -1,17 +1,8 @@
 /*jslint devel: true */
-/*global document, initialize, setTimeout, animate */
+/*global document, initialize, setTimeout, animate, originalLetterPaths */
 
-// Exact path data from images/letters.svg for the primitive letters. The
-// embedded SVG document is unavailable to scripts when this page is opened
-// directly from file://, so keep these original paths available locally too.
-var primitiveLetterPaths = {
-    1: 'M 85,0 v 50',
-    2: 'M 50,49 A1,1 0 1,0 50,51 A1,1 0 1,0 50,49',
-    3: 'M 20,50 h 60',
-    128: 'M 50,5 A20,15 0 1,0 50,35 A20,15 0 1,0 50,5',
-    129: 'M 30,5 v 30 M 30,5 h 40 v 30 M 30,35 h 40',
-    130: 'M 50,5 30,35 M 50,5 70,35'
-};
+// Original paths from images/letters.svg also work when this page is opened via file://.
+var primitiveLetterPaths = originalLetterPaths || {};
 
 function splitPath(path) {
     'use strict';
