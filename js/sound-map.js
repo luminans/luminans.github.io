@@ -52,7 +52,8 @@
         },
         'primitive-letters': {
             title: 'Primitive Sounds and Letters',
-            intro: '',
+            intro: 'Opening begins · lasting carries the vowel · closing ends the syllable.',
+            compactIntro: true,
             profileOrientation: 'left',
             stageLists: {
                 opening: [['ㅁ', 'lips'], ['ㅅ', 'teeth'], ['ㅇ', 'throat']],
@@ -128,7 +129,7 @@
         section.innerHTML = '<h2 id="sound-map-title"></h2><p class="sound-map-intro"></p><div class="sound-map-stage-row"></div><div class="sound-map-letter-area"><p class="sound-map-status" role="status" aria-live="polite">Choose a letter or syllable to see each mechanical stage.</p></div>';
         section.querySelector('h2').textContent = config.title;
         if (config.intro) {
-            section.querySelector('.sound-map-intro').textContent = config.intro + ' The side view animates the mouth and tongue during pronunciation.';
+            section.querySelector('.sound-map-intro').textContent = config.intro + (config.compactIntro ? '' : ' The side view animates the mouth and tongue during pronunciation.');
         } else {
             section.querySelector('.sound-map-intro').remove();
         }
