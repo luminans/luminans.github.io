@@ -140,11 +140,14 @@
         paths.forEach(function (path) { svg.appendChild(path); });
         try {
             paths.forEach(function (path) {
-                var bounds = path.getBBox();
-                minX = Math.min(minX, bounds.x);
-                minY = Math.min(minY, bounds.y);
-                maxX = Math.max(maxX, bounds.x + bounds.width);
-                maxY = Math.max(maxY, bounds.y + bounds.height);
+                var bounds = path.getBBox(),
+                    translation = (path.getAttribute('transform') || '').match(/translate\(\s*([-+\d.]+)(?:[ ,]+([-+\d.]+))?\s*\)/),
+                    offsetX = translation ? parseFloat(translation[1]) : 0,
+                    offsetY = translation ? parseFloat(translation[2] || 0) : 0;
+                minX = Math.min(minX, bounds.x + offsetX);
+                minY = Math.min(minY, bounds.y + offsetY);
+                maxX = Math.max(maxX, bounds.x + bounds.width + offsetX);
+                maxY = Math.max(maxY, bounds.y + bounds.height + offsetY);
             });
         } catch (error) {
             minX = 0;
