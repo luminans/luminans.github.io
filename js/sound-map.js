@@ -114,6 +114,7 @@
         hasSyllableLayout = Boolean(syllable[1] && (syllable[0] || syllable[2]));
         closingTranslation = hasSyllableLayout ? [0, 60] : [0, 0];
         function addLetterLayer(code, translation) {
+            if (!code) return;
             var d = originalLetterPaths[code];
             if (d) paths = paths.concat(makeSVGPaths(d, translation));
         }
@@ -172,7 +173,7 @@
         document.querySelectorAll('.article table .syltab').forEach(function (cell) {
             var text = (cell.textContent || '').trim(),
                 chars, glyphs, hasSVG = false;
-            if (!text || cell.closest('th') || cell.dataset.svgLetterRendered === 'true') return;
+            if (!text || (cell.closest('th') && !cell.closest('.primitive-open-syllable-table')) || cell.dataset.svgLetterRendered === 'true') return;
             chars = Array.from(text);
             glyphs = document.createElement('span');
             glyphs.className = 'table-hangul-glyphs';
