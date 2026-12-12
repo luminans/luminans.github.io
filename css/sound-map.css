@@ -11,10 +11,10 @@
 }
 .primitive-letters-page .table { background-color: transparent; }
 .primitive-letters-page .table td,
-.primitive-letters-page .table th { background: linear-gradient(140deg, #ffe4ec 0%, #f8d2df 52%, #ffecd9 100%); border-color: #e5b3c2; transition: background .18s ease, box-shadow .18s ease; }
-.primitive-letters-page .table thead th { background: linear-gradient(140deg, #f6bfd0 0%, #f3c2c4 55%, #ffe0c8 100%); }
+.primitive-letters-page .table th { background-color: #fffaf0; border-color: #ded6c9; transition: background-color .18s ease; }
+.primitive-letters-page .table thead th { background-color: #f1e8d8; }
 .primitive-letters-page .table td:hover,
-.primitive-letters-page .table th:hover { background: linear-gradient(140deg, #f3b3c6 0%, #f0a8b5 55%, #ffd2b0 100%); box-shadow: inset 0 0 0 1px rgba(155, 54, 88, .18); }
+.primitive-letters-page .table th:hover { background-color: #e7eff5; }
 
 .sound-map h2 { margin-top: 0; text-align: center; }
 .sound-map-intro { max-width: 650px; margin: 0 auto 1.25em; text-align: center; }
