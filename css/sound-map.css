@@ -9,12 +9,12 @@
     text-align: left;
     box-shadow: 0 8px 24px rgba(62, 39, 29, .08);
 }
-.primitive-letters-page .table { background-color: transparent; }
-.primitive-letters-page .table td,
-.primitive-letters-page .table th { background-color: #fffaf0; border-color: #ded6c9; transition: background-color .18s ease; }
-.primitive-letters-page .table thead th { background-color: #f1e8d8; }
-.primitive-letters-page .table td:hover,
-.primitive-letters-page .table th:hover { background-color: #e7eff5; }
+.article .table { background-color: transparent; }
+.article .table td,
+.article .table th { background-color: #fffaf0; border-color: #ded6c9; transition: background-color .18s ease; }
+.article .table thead th { background-color: #f1e8d8; }
+.article .table td:hover,
+.article .table th:hover { background-color: #e7eff5; }
 
 .sound-map h2 { margin-top: 0; text-align: center; }
 .sound-map-intro { max-width: 650px; margin: 0 auto 1.25em; text-align: center; }
