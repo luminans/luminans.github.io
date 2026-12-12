@@ -80,6 +80,7 @@
         'ᆺ': 'M 50,5 30,35 M 50,5 70,35',
         'ᆼ': 'M 50,5 A20,15 0 1,0 50,35 A20,15 0 1,0 50,5'
     };
+    var primitiveTableCodes = { 'ㅁ': 129, 'ㅅ': 130, 'ㅇ': 128, 'ㆍ': 2, 'ㅡ': 3, 'ㅣ': 1 };
 
     function setPrimitiveGlyph(container, glyph, stage) {
         var ns = 'http://www.w3.org/2000/svg',
@@ -107,12 +108,13 @@
 
     function makeTableLetterSVG(glyph) {
         var ns = 'http://www.w3.org/2000/svg',
-            syllable = typeof char2syllable === 'function' ? char2syllable(glyph.charCodeAt(0)) : null,
-            paths = [], svg, minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity,
-            hasSyllableLayout, closingTranslation;
+            primitiveCode = primitiveTableCodes[glyph],
+            syllable = typeof primitiveCode === 'number' ?
+                ('ㆍㅡㅣ'.indexOf(glyph) >= 0 ? [0, primitiveCode, 0] : [primitiveCode, 0, 0]) :
+                (typeof char2syllable === 'function' ? char2syllable(glyph.charCodeAt(0)) : null),
+            paths = [], svg, closingTranslation;
         if (!syllable || syllable.length < 3 || typeof makeSVGPaths !== 'function') return null;
-        hasSyllableLayout = Boolean(syllable[1] && (syllable[0] || syllable[2]));
-        closingTranslation = hasSyllableLayout ? [0, 60] : [0, 0];
+        closingTranslation = syllable[2] ? [0, 60] : [0, 0];
         function addLetterLayer(code, translation) {
             if (!code) return;
             var d = originalLetterPaths[code];
@@ -134,37 +136,7 @@
         svg.classList.add('table-hangul-svg');
         svg.setAttribute('aria-hidden', 'true');
         svg.setAttribute('focusable', 'false');
-        svg.style.position = 'absolute';
-        svg.style.left = '-10000px';
-        svg.style.visibility = 'hidden';
-        document.body.appendChild(svg);
-        paths.forEach(function (path) { svg.appendChild(path); });
-        try {
-            paths.forEach(function (path) {
-                var bounds = path.getBBox(),
-                    translation = (path.getAttribute('transform') || '').match(/translate\(\s*([-+\d.]+)(?:[ ,]+([-+\d.]+))?\s*\)/),
-                    offsetX = translation ? parseFloat(translation[1]) : 0,
-                    offsetY = translation ? parseFloat(translation[2] || 0) : 0;
-                minX = Math.min(minX, bounds.x + offsetX);
-                minY = Math.min(minY, bounds.y + offsetY);
-                maxX = Math.max(maxX, bounds.x + bounds.width + offsetX);
-                maxY = Math.max(maxY, bounds.y + bounds.height + offsetY);
-            });
-        } catch (error) {
-            minX = 0;
-            minY = 0;
-            maxX = 100;
-            maxY = 100;
-        }
-        svg.remove();
-        if (!isFinite(minX) || !isFinite(minY) || maxX <= minX || maxY <= minY) return null;
-        svg.style.position = '';
-        svg.style.left = '';
-        svg.style.visibility = '';
-        var size = Math.max(maxX - minX, maxY - minY) + 12,
-            centerX = (minX + maxX) / 2,
-            centerY = (minY + maxY) / 2;
-        svg.setAttribute('viewBox', (centerX - size / 2) + ' ' + (centerY - size / 2) + ' ' + size + ' ' + size);
+        svg.setAttribute('viewBox', '0 0 100 100');
         paths.forEach(function (path) { svg.appendChild(path); });
         return svg;
     }
@@ -173,7 +145,7 @@
         document.querySelectorAll('.article table .syltab').forEach(function (cell) {
             var text = (cell.textContent || '').trim(),
                 chars, glyphs, hasSVG = false;
-            if (!text || (cell.closest('th') && !cell.closest('.primitive-open-syllable-table')) || cell.dataset.svgLetterRendered === 'true') return;
+            if (!text || cell.dataset.svgLetterRendered === 'true') return;
             chars = Array.from(text);
             glyphs = document.createElement('span');
             glyphs.className = 'table-hangul-glyphs';
