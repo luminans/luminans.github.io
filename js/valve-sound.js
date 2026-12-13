@@ -6,16 +6,40 @@
         handle = document.getElementById('valve-handle'),
         airflow = document.getElementById('airflow'),
         airflowLines = airflow ? airflow.querySelectorAll('path') : [],
+        speechFigure = document.getElementById('speechSyllableFigure'),
+        graphicFigure = document.getElementById('graphicSyllableFigure'),
         playSymbol = document.getElementById('valve-play-symbol'),
         sound = document.getElementById('valve-sound'),
         status = document.getElementById('valve-sound-status'),
-        playToken = 0;
-    if (!demo || !valve || !handle || !airflow || !playSymbol || !sound) return;
+        playToken = 0,
+        currentPhase = null;
+    if (!demo || !valve || !handle || !airflow || !speechFigure || !graphicFigure || !playSymbol || !sound) return;
 
     function setPlayingState(playing) {
         demo.setAttribute('aria-pressed', String(playing));
         demo.setAttribute('aria-label', playing ? 'Pause valve and boat horn' : 'Play valve and boat horn');
         playSymbol.setAttribute('d', playing ? 'M22 17H27V33H22ZM31 17H36V33H31Z' : 'M23 17L35 25L23 33Z');
+    }
+
+    function paintFigurePhase(figure, selector, property, phase) {
+        var groups, i, j, parts, active;
+        if (!phase) return;
+        groups = figure.querySelectorAll('.phase-part');
+        for (i = 0; i < groups.length; i++) {
+            active = groups[i].getAttribute('data-phase') === phase;
+            parts = groups[i].querySelectorAll(selector);
+            for (j = 0; j < parts.length; j++) {
+                parts[j].style.setProperty(property, active ? '#ff0000' : '#000000');
+            }
+        }
+    }
+
+    function syncFigurePhases(time) {
+        var phase = time < 1.5 ? 'opening' : time < 3 ? 'lasting' : 'closing';
+        if (phase === currentPhase) return;
+        currentPhase = phase;
+        paintFigurePhase(speechFigure, '.phase-label', 'fill', phase);
+        paintFigurePhase(graphicFigure, '.syllable-part', 'stroke', phase);
     }
 
     function renderValve(token) {
@@ -41,6 +65,7 @@
         } else {
             angle = 0;
         }
+        syncFigurePhases(time);
         handle.setAttribute('transform', 'rotate(' + angle + ' 150 50)');
         radians = angle * Math.PI / 180;
         cosine = Math.cos(radians);

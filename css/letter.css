@@ -103,6 +103,10 @@ svg {
     background-size: 150px 150px;
 }
 
+.syllable-pattern-card { position: relative; width: 150px; height: 150px; margin: auto; }
+.syllable-pattern-card .figuresyllable { display: block; position: relative; z-index: 1; background: none; }
+.syllable-pattern-overlay { position: absolute; inset: 0; z-index: 2; width: 150px; height: 150px; opacity: 0.22; pointer-events: none; }
+
 #closingthroatysound {
     width: 200px;
     background: url('../images/nasaltract.svg') center center no-repeat, url('../images/speech80.svg') center center no-repeat;
