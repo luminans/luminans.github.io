@@ -269,3 +269,5 @@ svg {
 }
 
 .table.nature-letter-map > tbody > tr > th.nature-map-heading { vertical-align: middle; }
+
+.nature-sound-figure #graphicSyllableFigure { z-index: 4; pointer-events: none; }

@@ -9,6 +9,8 @@
         speechFigure = document.getElementById('speechSyllableFigure'),
         graphicFigure = document.getElementById('graphicSyllableFigure'),
         speechLabels = speechFigure ? speechFigure.querySelectorAll('.phase-label') : [],
+        graphicFills = document.querySelectorAll('.graphic-lobe-reveal'),
+        graphicParts = graphicFigure ? graphicFigure.querySelectorAll('.phase-part') : [],
         openingFill = document.getElementById('speech-opening-fill'),
         lastingFill = document.getElementById('speech-lasting-fill'),
         closingFill = document.getElementById('speech-closing-fill'),
@@ -68,6 +70,18 @@
         revealAlongAxis(openingFill, phase === 'opening' ? openingProgress : 0);
         revealAlongAxis(lastingFill, phase === 'lasting' ? (time - 1.5) / 1.5 : 0);
         revealAlongAxis(closingFill, phase === 'closing' && time < 4.5 ? (time - 3) / 1.5 : 0);
+        for (var g = 0; g < graphicFills.length; g++) {
+            var fillPhase = graphicFills[g].getAttribute('data-phase'),
+                fillProgress = fillPhase === 'opening' ? time / 1.5 :
+                    fillPhase === 'lasting' ? (time - 1.5) / 1.5 : (time - 3) / 1.5;
+            revealAlongAxis(graphicFills[g], fillPhase === phase && time < 4.5 ? fillProgress : 0);
+        }
+        var graphicColors = { opening: '#00ffff', lasting: '#0015ff', closing: '#ffff00' };
+        for (var j = 0; j < graphicParts.length; j++) {
+            var partPhase = graphicParts[j].getAttribute('data-phase'),
+                stroke = graphicParts[j].querySelector('.syllable-part');
+            if (stroke) stroke.style.stroke = partPhase === phase && time < 4.5 ? graphicColors[partPhase] : '#000000';
+        }
         // Shift each complementary hue as the advancing fill reaches its label.
         var labelColors = {
             opening: { base: [0, 255, 255], lit: [191, 255, 255], start: 0.55 },
@@ -89,7 +103,7 @@
         if (phase === currentPhase) return;
         currentPhase = phase;
         paintFigurePhase(speechFigure, null, null, phase);
-        paintFigurePhase(graphicFigure, '.syllable-part', 'stroke', phase);
+
     }
 
     function renderValve(token) {
