@@ -8,16 +8,44 @@
     padding-bottom: 20px;
 }
 
-.jumbotron {
-    position: relative;
+.home-hero {
+    margin: 0 0 20px;
+    padding: 70px 24px 24px;
+    background: #fff;
+    color: #101010;
 }
-
-.jumbotron::after {
-    content: "";
-    background-image: url('../images/rosettastone4hangul1hour.png');
-    background-size: 100% 100%;
-    min-height: 60vh;
-    display: flex;
+.home-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    align-items: center;
+    gap: clamp(16px, 4vw, 64px);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.home-hero-stone {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 72vh;
+    object-fit: contain;
+}
+.home-hero-copy h1 {
+    margin: 0 0 0.7em;
+    font-size: clamp(32px, 5vw, 76px);
+    font-weight: 800;
+    line-height: 1.08;
+}
+.home-hero-copy p {
+    margin: 0;
+    font-size: clamp(16px, 1.6vw, 24px);
+    line-height: 1.55;
+}
+@media (max-width: 700px) {
+    .home-hero { padding: 60px 16px 20px; }
+    .home-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .home-hero-stone { max-height: 42vh; }
+    .home-hero-copy { text-align: center; }
+    .home-hero-copy h1 { margin-bottom: 0.4em; }
 }
 
 .title-row {   
