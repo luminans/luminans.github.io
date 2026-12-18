@@ -52,7 +52,8 @@ svg {
 .primitive-letters-page .articulatespeech {
     height: 168px;
     object-fit: contain;
-    background-position: center 9px;
+    background-position: center;
+    background-size: 100% auto;
 }
 
 .valve-controls { position: relative; display: inline-block; width: 500px; max-width: 100%; vertical-align: middle; }
@@ -271,3 +272,14 @@ svg {
 .table.nature-letter-map > tbody > tr > th.nature-map-heading { vertical-align: middle; }
 
 .nature-sound-figure #graphicSyllableFigure { z-index: 4; pointer-events: none; }
+
+@media (max-width: 600px) {
+    .syllable-playback-figure .table > tbody > tr:nth-child(1) > td:first-child { grid-row: 1; }
+    .syllable-playback-figure .table > tbody > tr:nth-child(2) > td:first-child { grid-row: 2; }
+    .syllable-playback-figure .table > tbody > tr:nth-child(1) > td:last-child { grid-row: 3; margin-top: 8px; }
+    .syllable-playback-figure .table > tbody > tr:nth-child(2) > td:last-child { grid-row: 4; margin-top: 0; }
+}
+@media (min-width: 601px) {
+    .syllable-playback-figure .table > tbody > tr:first-child > td:first-child { padding-right: 4px; }
+    .syllable-playback-figure .table > tbody > tr:first-child > td:last-child { padding-left: 4px; }
+}

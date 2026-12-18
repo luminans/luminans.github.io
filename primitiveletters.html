@@ -80,19 +80,44 @@
                 </div>
                 <div class="row speech-graphic-feature">
                     <div class="col-md-12">
-                        <figure class="figure figure-center">
+                        <figure class="figure figure-center nature-sound-figure syllable-playback-figure">
                             <table class="table">
                                 <tbody style="text-align:center">
                                     <tr>
                                         <td style="border:none">
-                                            <object id="speechSyllableFigure" class="figuresyllable" data="images/syllablespeech.svg" type="image/svg+xml">
-                                                Your browser doesn't support SVG
-                                            </object>
+                                            <div class="syllable-pattern-card speech-phase-card">
+                                                        <svg id="speechSyllableFigure" class="figuresyllable" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Speech syllable: opening, lasting, closing">
+<style>
+                                                                #speechSyllableFigure .phase-label{font-family:Arial,sans-serif;font-size:44px;font-weight:700;text-anchor:middle}
+                                                                #speechSyllableFigure .phase-label[data-phase="opening"]{fill:#00ffff}
+                                                                #speechSyllableFigure .phase-label[data-phase="lasting"]{fill:#0000ff}
+                                                                #speechSyllableFigure .phase-label[data-phase="closing"]{fill:#ffff00}
+                                                            </style>
+                                                            <text class="phase-label" data-phase="opening" x="150" y="74">Opening</text>
+                                                            <text class="phase-label" data-phase="lasting" x="150" y="162">Lasting</text>
+                                                            <text class="phase-label" data-phase="closing" x="150" y="254">Closing</text>
+</svg>
+                                                <img class="syllable-pattern-overlay" src="images/hundlipattern.svg" alt="" aria-hidden="true">
+                                                <img class="speech-lobe-reveal" id="speech-opening-fill" src="images/hundli-opening-fill.svg" data-flow-path="M3.4 25.8 C2.5 22.8 2.1 19.2 2.9 15.8 C3.8 11.4 6.5 8.2 10 5.9 C13.5 3.7 17.2 4.5 20.2 5.6 S23.5 6.6 24.6 6.8" alt="" aria-hidden="true">
+                                                <img class="speech-lobe-reveal" id="speech-lasting-fill" src="images/hundli-lasting-fill.svg" data-flow-path="M26.4 8.2 C27 11.1 24.6 14.2 21.3 15.6 C17.8 17 14.7 15.3 11.2 16.3 C7.8 17.2 5.5 19.5 4.7 22.3" alt="" aria-hidden="true">
+                                                <img class="speech-lobe-reveal" id="speech-closing-fill" src="images/hundli-closing-fill.svg" data-flow-path="M9.4 23.6 C12 24.8 15.6 25 19.1 23.2 C22.7 21.4 25.1 18.2 26.3 14.7 C27.4 11.8 27.2 9.2 26.4 8.2" alt="" aria-hidden="true">
+
+
+                                            </div>
                                         </td>
                                         <td style="border:none">
-                                            <object id="graphicSyllableFigure" class="figuresyllable" data="images/syllablegraphic.svg" type="image/svg+xml">
-                                                Your browser doesn't support SVG
-                                            </object>
+                                            <div class="syllable-pattern-card">
+                                                        <svg id="graphicSyllableFigure" class="figuresyllable" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                            <style>.syllable-part{fill:none;stroke:#000;stroke-linecap:round;stroke-width:5}</style>
+                                                            <g class="phase-part" data-phase="opening"><path class="syllable-part" d="M50 5a20 15 0 1 0 0 30 20 15 0 1 0 0-30"/></g>
+                                                            <g class="phase-part" data-phase="lasting"><path class="syllable-part" d="M20 50h60M85 3v47"/></g>
+                                                            <g class="phase-part" data-phase="closing"><path class="syllable-part" d="M50 65a20 15 0 1 0 0 30 20 15 0 1 0 0-30"/></g>
+                                                        </svg>
+                                                <img class="syllable-pattern-overlay" src="images/hundlipattern.svg" alt="" aria-hidden="true">
+                                                <img class="speech-lobe-reveal graphic-lobe-reveal" data-phase="opening" src="images/hundli-opening-fill.svg" data-flow-path="M3.4 25.8 C2.5 22.8 2.1 19.2 2.9 15.8 C3.8 11.4 6.5 8.2 10 5.9 C13.5 3.7 17.2 4.5 20.2 5.6 S23.5 6.6 24.6 6.8" alt="" aria-hidden="true">
+                                                <img class="speech-lobe-reveal graphic-lobe-reveal" data-phase="lasting" src="images/hundli-lasting-fill.svg" data-flow-path="M26.4 8.2 C27 11.1 24.6 14.2 21.3 15.6 C17.8 17 14.7 15.3 11.2 16.3 C7.8 17.2 5.5 19.5 4.7 22.3" alt="" aria-hidden="true">
+                                                <img class="speech-lobe-reveal graphic-lobe-reveal" data-phase="closing" src="images/hundli-closing-fill.svg" data-flow-path="M9.4 23.6 C12 24.8 15.6 25 19.1 23.2 C22.7 21.4 25.1 18.2 26.3 14.7 C27.4 11.8 27.2 9.2 26.4 8.2" alt="" aria-hidden="true">
+                                            </div>
                                         </td>
                                     </tr>
                                     <tr>
@@ -101,7 +126,8 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <figcaption id="speechgraphicsyllables">Speech and Graphic Syllables</figcaption>
+
+                        <figcaption id="speechgraphicsyllables">Speech and Graphic Syllables</figcaption>
                         </figure>
                     </div>
                 </div>
@@ -563,5 +589,6 @@
         <script src="js/jqBootstrapValidation.js"></script>
         <script src="js/contact_me.js"></script>
         <script src="js/sound-map.js"></script>
+        <script src="js/valve-sound.js"></script>
     </body>
 </html>

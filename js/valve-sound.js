@@ -24,6 +24,18 @@
         status = document.getElementById('valve-sound-status'),
         playToken = 0,
         currentPhase = null;
+    if (!demo && document.querySelector('.syllable-playback-figure') &&
+            speechFigure && graphicFigure && openingFill && lastingFill && closingFill) {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var started;
+        function animateSyllables(now) {
+            if (started === undefined) started = now;
+            syncFigurePhases(((now - started) / 1000) % 4.5);
+            window.requestAnimationFrame(animateSyllables);
+        }
+        window.requestAnimationFrame(animateSyllables);
+        return;
+    }
     if (!demo || !valve || !handle || !airflow || !speechFigure || !graphicFigure || !openingFill || !lastingFill || !closingFill || !playSymbol || !sound) return;
 
     function setPlayingState(playing) {
