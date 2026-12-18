@@ -12,14 +12,20 @@
         .step { border-bottom: 1px solid #ddd; padding: 16px 0; }
         .syllables { color: #555; }
     </style>
+    <link rel="stylesheet" href="css/module-nav.css">
 </head>
-<body>
+<body class="module-page module-reading-page">
     <nav class="navbar navbar-inverse navbar-fixed-top">
         <div class="container-fluid">
             <div class="navbar-header"><a class="navbar-brand" href="index.html#sessions">Hangul lessons</a></div>
-            <ul class="nav navbar-nav navbar-right"><li><a href="basic_vowels.html">Basic vowels</a></li><li><a href="basic_consonants.html">Basic consonants</a></li></ul>
+            <ul class="nav navbar-nav navbar-right"><li><a href="basic_vowels.html">Basic vowels</a></li><li><a href="basic_consonants.html">Basic consonants</a></li>
+            </ul>
         </div>
     </nav>
+        <nav class="module-top-nav" aria-label="Module navigation">
+            <a class="module-nav-link" rel="prev" href="hangul_wing.html" aria-label="Previous: Hangul Wing">&larr; Previous</a>
+            <span class="module-nav-link is-disabled" aria-disabled="true">Next &rarr;</span>
+        </nav>
     <main class="container reading-page">
         <h1>Beginner Reading</h1>
         <p>Use this after learning the basic vowels and consonants. Read each block as one syllable, then join the blocks from left to right. The notes below split words into syllables; they are not a complete pronunciation guide.</p>
@@ -54,5 +60,10 @@
 
         <p><a class="btn btn-primary" href="basic_vowels.html">Review basic vowels</a> <a class="btn btn-default" href="basic_consonants.html">Review basic consonants</a> <a class="btn btn-link" href="index.html#sessions">Back to all sessions</a></p>
     </main>
+        <nav class="module-pagination" aria-label="Module navigation">
+            <a class="module-nav-link" rel="prev" href="hangul_wing.html" aria-label="Previous: Hangul Wing">&larr; Previous: Hangul Wing</a>
+            <span class="module-nav-link is-disabled" aria-disabled="true">Next &rarr;</span>
+        </nav>
+
 </body>
 </html>
