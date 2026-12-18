@@ -95,7 +95,7 @@
 
 
 /* Reflow each primitive articulation profile and its three letters together. */
-@media (max-width: 900px) {
+@media (max-width: 1199px) {
     .primitive-letters-page .sound-map-stage-list .sound-map-stage {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
@@ -138,7 +138,7 @@
     width: 64%;
     height: 25.6%;
 }
-@media (max-width: 900px) {
+@media (max-width: 1199px) {
     .primitive-letters-page .sound-map-stage-list .sound-map-stage { gap: 16px; }
 }
 
@@ -183,3 +183,102 @@
 }
 
 .primitive-letters-page .sound-letter-dot .sound-letter-ink { fill: #020202; }
+
+
+@media (max-width: 1199px) {
+    .primitive-letters-page .sound-map-stage-list .sound-glyph {
+        width: min(100%, 200px);
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-map-letter,
+    .primitive-letters-page .sound-map-stage-list .sound-map-letter-disabled {
+        min-height: 216px;
+    }
+}
+
+
+@media (max-width: 1199px) {
+    .primitive-letters-page .sound-map-stage-list {
+        overflow-x: auto;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage {
+        grid-template-columns: repeat(2, minmax(200px, 1fr));
+        min-width: 416px;
+        gap: 16px;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-map-profile,
+    .primitive-letters-page .sound-map-stage-list .sound-map-letter,
+    .primitive-letters-page .sound-map-stage-list .sound-map-letter-disabled {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-glyph {
+        width: 200px;
+        height: 200px;
+    }
+}
+@media (max-width: 480px) {
+    .primitive-letters-page .sound-map { padding: 8px; }
+}
+
+
+@media (max-width: 640px) {
+    .primitive-letters-page .sound-map-stage-list {
+        overflow-x: visible;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage {
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-glyph {
+        width: min(100%, 200px);
+        height: auto;
+    }
+}
+
+
+@media (max-width: 1199px) {
+    .primitive-letters-page .sound-map-stage-list {
+        overflow-x: auto;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-glyph {
+        width: 200px;
+        height: 200px;
+        min-width: 200px;
+        min-height: 200px;
+        flex: none;
+    }
+}
+@media (max-width: 640px) {
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage {
+        min-width: 200px;
+    }
+}
+
+
+/* Preserve full-size canvases at every breakpoint. */
+.primitive-letters-page .sound-map-stage-list {
+    overflow-x: auto;
+}
+.primitive-letters-page .sound-map-stage-list .sound-glyph {
+    width: 200px;
+    height: 200px;
+    min-width: 200px;
+    min-height: 200px;
+    flex: none;
+}
+@media (min-width: 1200px) {
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage {
+        grid-template-columns: 216px minmax(680px, 1fr);
+        gap: 16px;
+        min-width: 912px;
+    }
+    .primitive-letters-page .sound-map-stage-letters {
+        grid-template-columns: repeat(3, minmax(216px, 1fr));
+        gap: 16px;
+    }
+}
+@media (min-width: 641px) and (max-width: 1199px) {
+    .primitive-letters-page .sound-map-stage-letters { display: contents; }
+}
+
+.primitive-letters-page .sound-glyph .sound-card-cross { overflow: hidden; clip-path: circle(50%); }

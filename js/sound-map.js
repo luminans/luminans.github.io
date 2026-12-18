@@ -181,7 +181,7 @@
         svg.setAttribute('preserveAspectRatio', 'none');
         svg.setAttribute('aria-hidden', 'true');
         svg.classList.add('sound-card-cross');
-        path.setAttribute('d', 'M 8,8 L 92,92 M 92,8 L 8,92');
+        path.setAttribute('d', 'M 17.47,17.47 L 82.53,82.53 M 82.53,17.47 L 17.47,82.53');
         path.classList.add('sound-card-cross-ink');
         outline = path.cloneNode(false);
         outline.classList.add('sound-card-cross-outline');
@@ -233,7 +233,7 @@
                         unavailable.setAttribute('aria-label', 'The throat sound has no closing form');
                         unavailable.innerHTML = '<span class="sound-glyph"></span>';
                         setPrimitiveGlyph(unavailable.querySelector('.sound-glyph'), item[0], stage[0]);
-                        addNoClosingCross(unavailable);
+                        addNoClosingCross(unavailable.querySelector('.sound-glyph'));
                         letterList.appendChild(unavailable);
                         return;
                     }
