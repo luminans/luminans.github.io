@@ -42,17 +42,26 @@
     function syncFigurePhases(time) {
         var phase = time < 1.5 ? 'opening' : time < 3 ? 'lasting' : 'closing',
             openingProgress = Math.max(0, Math.min(1, time / 1.5));
-        function revealLobe(image, progress) {
+        function revealAlongAxis(image, progress) {
             var p = Math.max(0, Math.min(1, progress)),
-                edge = 110 * p,
-                solid = Math.max(0, edge - 10);
+                flowMask, flowUrl;
             image.style.visibility = p > 0 ? 'visible' : 'hidden';
-            image.style.maskImage = 'linear-gradient(to bottom, black ' + solid + '%, transparent ' + edge + '%)';
-            image.style.webkitMaskImage = image.style.maskImage;
+            if (p > 0 && p < 0.99) {
+                flowMask = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">' +
+                    '<defs><filter id="soft" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation=".6"/></filter></defs>' +
+                    '<path filter="url(#soft)" d="' + image.getAttribute('data-flow-path') + '" ' +
+                    'pathLength="1" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" ' +
+                    'stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - p) + '"/></svg>';
+                flowUrl = 'url("data:image/svg+xml,' + encodeURIComponent(flowMask) + '")';
+            } else {
+                flowUrl = 'none';
+            }
+            image.style.maskImage = flowUrl;
+            image.style.webkitMaskImage = flowUrl;
         }
-        revealLobe(openingFill, phase === 'opening' ? openingProgress : 0);
-        revealLobe(lastingFill, phase === 'lasting' ? (time - 1.5) / 1.5 : 0);
-        revealLobe(closingFill, phase === 'closing' && time < 4.5 ? (time - 3) / 1.5 : 0);
+        revealAlongAxis(openingFill, phase === 'opening' ? openingProgress : 0);
+        revealAlongAxis(lastingFill, phase === 'lasting' ? (time - 1.5) / 1.5 : 0);
+        revealAlongAxis(closingFill, phase === 'closing' && time < 4.5 ? (time - 3) / 1.5 : 0);
         if (phase === currentPhase) return;
         currentPhase = phase;
         paintFigurePhase(speechFigure, null, null, phase);
