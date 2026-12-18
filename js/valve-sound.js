@@ -27,6 +27,8 @@
         groups = figure.querySelectorAll('.phase-part');
         for (i = 0; i < groups.length; i++) {
             active = groups[i].getAttribute('data-phase') === phase;
+            groups[i].classList.toggle('is-active', active);
+            if (!selector) continue;
             parts = groups[i].querySelectorAll(selector);
             for (j = 0; j < parts.length; j++) {
                 parts[j].style.setProperty(property, active ? '#ff0000' : '#000000');
@@ -38,7 +40,7 @@
         var phase = time < 1.5 ? 'opening' : time < 3 ? 'lasting' : 'closing';
         if (phase === currentPhase) return;
         currentPhase = phase;
-        paintFigurePhase(speechFigure, '.phase-label', 'fill', phase);
+        paintFigurePhase(speechFigure, null, null, phase);
         paintFigurePhase(graphicFigure, '.syllable-part', 'stroke', phase);
     }
 
