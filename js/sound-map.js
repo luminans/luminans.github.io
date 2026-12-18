@@ -72,9 +72,9 @@
         'ㅁ': 'M 30,5 v 30 M 30,5 h 40 v 30 M 30,35 h 40',
         'ㅅ': 'M 50,5 30,35 M 50,5 70,35',
         'ㅇ': 'M 50,5 A20,15 0 1,0 50,35 A20,15 0 1,0 50,5',
-        'ㆍ': 'M 50,49 A1,1 0 1,0 50,51 A1,1 0 1,0 50,49',
+        'ㆍ': 'M 50,47 A3,3 0 1,0 50,53 A3,3 0 1,0 50,47',
         'ㅡ': 'M 20,50 h 60',
-        'ㅣ': 'M 85,0 v 50',
+        'ㅣ': 'M 83,3 v 47',
         'ᆷ': 'M 30,5 v 30 M 30,5 h 40 v 30 M 30,35 h 40',
         'ᆺ': 'M 50,5 30,35 M 50,5 70,35',
         'ᆼ': 'M 50,5 A20,15 0 1,0 50,35 A20,15 0 1,0 50,5'
@@ -91,10 +91,12 @@
         pattern.src = 'images/hundlipattern.svg';
         pattern.alt = '';
         pattern.setAttribute('aria-hidden', 'true');
-        svg.setAttribute('viewBox', '0 0 100 100');
+        svg.setAttribute('viewBox', stage === 'opening' || stage === 'closing' ? '0 0 100 40' : '0 0 100 100');
         svg.setAttribute('aria-hidden', 'true');
         svg.setAttribute('focusable', 'false');
         svg.classList.add('sound-letter-svg');
+        if (glyph === '\u3163') svg.classList.add('sound-letter-vertical');
+        if (glyph === '\u318d') svg.classList.add('sound-letter-dot');
         path.setAttribute('d', primitiveLetterPaths[glyph]);
         path.classList.add('sound-letter-ink');
         var outline = path.cloneNode(false);

@@ -81,7 +81,7 @@
        inkscape:groupmode="layer"
        transform="translate(400,0)"
        id="layer1">
-        <path d="M 85,0 v 50"
+        <path d="M 85,3 v 47"
               id="hangul01">
         </path>
     </g>
@@ -107,7 +107,7 @@
        id="layer4"
        transform="translate(300,0)"
        inkscape:label="ㅏ">
-        <path d="M 80,0 v 50 M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19"
+        <path d="M 80,3 v 47 M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19"
               id="hangul04">
         </path>
     </g>
@@ -169,7 +169,7 @@
        id="layer12"
        transform="translate(300,200)"
        inkscape:label="ㅐ">
-        <path d="M 80,0 v 50 M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19 M 100,0 v 50"
+        <path d="M 80,3 v 47 M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19 M 100,3 v 47"
               id="hangul0c">
         </path>
     </g>
@@ -178,7 +178,7 @@
        id="layer13"
        transform="translate(200,200)"
        inkscape:label="ㅔ">
-        <path d="M 80,19 A1,1 0 1,0 80,21 A1,1 0 1,0 80,19 M 90,0 v 50 M 100,0 v 50"
+        <path d="M 80,19 A1,1 0 1,0 80,21 A1,1 0 1,0 80,19 M 90,0 v 50 M 100,3 v 47"
               id="hangul0d">
         </path>
     </g>
@@ -221,7 +221,7 @@
        id="layer20"
        transform="translate(100,0)"
        inkscape:label="ㅑ">
-        <path d="M 80,0 v 50 M 90,14 A1,1 0 1,0 90,16 A1,1 0 1,0 90,14 M 90,29 A1,1 0 1,0 90,31 A1,1 0 1,0 90,29"
+        <path d="M 80,3 v 47 M 90,14 A1,1 0 1,0 90,16 A1,1 0 1,0 90,14 M 90,29 A1,1 0 1,0 90,31 A1,1 0 1,0 90,29"
               id="hangul14">
         </path>
     </g>
@@ -273,7 +273,7 @@
        id="layer28"
        transform="translate(100,200)"
        inkscape:label="ㅒ">
-        <path d="M 80,0 v 50 M 90,14 A1,1 0 1,0 90,16 A1,1 0 1,0 90,14 M 90,29 A1,1 0 1,0 90,31 A1,1 0 1,0 90,29 M 100,0 v 50"
+        <path d="M 80,3 v 47 M 90,14 A1,1 0 1,0 90,16 A1,1 0 1,0 90,14 M 90,29 A1,1 0 1,0 90,31 A1,1 0 1,0 90,29 M 100,3 v 47"
               id="hangul1c">
         </path>
     </g>
@@ -282,7 +282,7 @@
        id="layer29"
        transform="translate(0,200)"
        inkscape:label="ㅖ">
-        <path d="M 80,14 A1,1 0 1,0 80,16 A1,1 0 1,0 80,14 M 80,29 A1,1 0 1,0 80,31 A1,1 0 1,0 80,29 M 90,0 v 50 M 100,0 v 50"
+        <path d="M 80,14 A1,1 0 1,0 80,16 A1,1 0 1,0 80,14 M 80,29 A1,1 0 1,0 80,31 A1,1 0 1,0 80,29 M 90,0 v 50 M 100,3 v 47"
               id="hangul1d">
         </path>
     </g>
