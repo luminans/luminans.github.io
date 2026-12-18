@@ -101,22 +101,19 @@
                                         <td style="border:none">
                                             <div class="syllable-pattern-card speech-phase-card">
                                                         <svg id="speechSyllableFigure" class="figuresyllable" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Speech syllable: opening, lasting, closing">
-                                                            <style>
-                                                                #speechSyllableFigure .speech-shape{fill:#7030a0;fill-opacity:.08;stroke:#493b50;stroke-dasharray:12,12;stroke-linecap:round;stroke-linejoin:round;stroke-width:4}
-                                                                #speechSyllableFigure .phase-region{stroke-width:3}
-                                                                #speechSyllableFigure [data-phase="opening"] .phase-region{fill:#ffe2cb;stroke:#b45309}
-                                                                #speechSyllableFigure [data-phase="lasting"] .phase-region{fill:#d4f0e5;stroke:#28765b}
-                                                                #speechSyllableFigure [data-phase="closing"] .phase-region{fill:#dbe7ff;stroke:#4169a8}
-                                                                #speechSyllableFigure .phase-label{fill:#20232b;font-family:Arial,sans-serif;font-size:40px;font-weight:700;text-anchor:middle}
-                                                                #speechSyllableFigure .is-active .phase-region{fill:#bd202e;stroke:#85121e;stroke-width:5}
-                                                                #speechSyllableFigure .is-active .phase-label{fill:#fff}
+<style>
+                                                                #speechSyllableFigure .phase-label{fill:#20232b;stroke:#fff;stroke-width:3;paint-order:stroke;stroke-linejoin:round;font-family:Arial,sans-serif;font-size:36px;font-weight:700;text-anchor:middle}
                                                             </style>
-                                                            <path class="speech-shape" d="M25 0v250H0l150 50 150-50h-25V0z"/>
-                                                            <g class="phase-part" data-phase="opening"><rect class="phase-region" x="36" y="9" width="228" height="82" rx="12"/><text class="phase-label" x="150" y="64">Opening</text></g>
-                                                            <g class="phase-part" data-phase="lasting"><rect class="phase-region" x="36" y="103" width="228" height="82" rx="12"/><text class="phase-label" x="150" y="158">Lasting</text></g>
-                                                            <g class="phase-part" data-phase="closing"><path class="phase-region" d="M48 197H252Q264 197 264 209V243L150 281 36 243V209Q36 197 48 197Z"/><text class="phase-label" x="150" y="245">Closing</text></g>
-                                                        </svg>
+                                                            <text class="phase-label" x="150" y="66">Opening</text>
+                                                            <text class="phase-label" x="150" y="162">Lasting</text>
+                                                            <text class="phase-label" x="150" y="246">Closing</text>
+</svg>
                                                 <img class="syllable-pattern-overlay" src="images/hundlipattern.svg" alt="" aria-hidden="true">
+                                                <img class="speech-lobe-reveal" id="speech-opening-fill" src="images/hundli-opening-fill.svg" alt="" aria-hidden="true">
+                                                <img class="speech-lobe-reveal" id="speech-lasting-fill" src="images/hundli-lasting-fill.svg" alt="" aria-hidden="true">
+                                                <img class="speech-lobe-reveal" id="speech-closing-fill" src="images/hundli-closing-fill.svg" alt="" aria-hidden="true">
+
+
                                             </div>
                                         </td>
                                         <td style="border:none">

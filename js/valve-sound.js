@@ -8,12 +8,15 @@
         airflowLines = airflow ? airflow.querySelectorAll('path') : [],
         speechFigure = document.getElementById('speechSyllableFigure'),
         graphicFigure = document.getElementById('graphicSyllableFigure'),
+        openingFill = document.getElementById('speech-opening-fill'),
+        lastingFill = document.getElementById('speech-lasting-fill'),
+        closingFill = document.getElementById('speech-closing-fill'),
         playSymbol = document.getElementById('valve-play-symbol'),
         sound = document.getElementById('valve-sound'),
         status = document.getElementById('valve-sound-status'),
         playToken = 0,
         currentPhase = null;
-    if (!demo || !valve || !handle || !airflow || !speechFigure || !graphicFigure || !playSymbol || !sound) return;
+    if (!demo || !valve || !handle || !airflow || !speechFigure || !graphicFigure || !openingFill || !lastingFill || !closingFill || !playSymbol || !sound) return;
 
     function setPlayingState(playing) {
         demo.setAttribute('aria-pressed', String(playing));
@@ -37,7 +40,19 @@
     }
 
     function syncFigurePhases(time) {
-        var phase = time < 1.5 ? 'opening' : time < 3 ? 'lasting' : 'closing';
+        var phase = time < 1.5 ? 'opening' : time < 3 ? 'lasting' : 'closing',
+            openingProgress = Math.max(0, Math.min(1, time / 1.5));
+        function revealLobe(image, progress) {
+            var p = Math.max(0, Math.min(1, progress)),
+                edge = 110 * p,
+                solid = Math.max(0, edge - 10);
+            image.style.visibility = p > 0 ? 'visible' : 'hidden';
+            image.style.maskImage = 'linear-gradient(to bottom, black ' + solid + '%, transparent ' + edge + '%)';
+            image.style.webkitMaskImage = image.style.maskImage;
+        }
+        revealLobe(openingFill, phase === 'opening' ? openingProgress : 0);
+        revealLobe(lastingFill, phase === 'lasting' ? (time - 1.5) / 1.5 : 0);
+        revealLobe(closingFill, phase === 'closing' && time < 4.5 ? (time - 3) / 1.5 : 0);
         if (phase === currentPhase) return;
         currentPhase = phase;
         paintFigurePhase(speechFigure, null, null, phase);

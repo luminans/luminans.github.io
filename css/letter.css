@@ -105,8 +105,18 @@ svg {
 
 .syllable-pattern-card { position: relative; width: 150px; height: 150px; margin: auto; }
 .syllable-pattern-card .figuresyllable { display: block; position: relative; z-index: 1; background: none; }
+.speech-phase-card .figuresyllable { z-index: 4; pointer-events: none; }
 .syllable-pattern-overlay { position: absolute; inset: 0; z-index: 2; width: 150px; height: 150px; opacity: 0.22; pointer-events: none; }
-.speech-phase-card .syllable-pattern-overlay { opacity: 0.12; }
+
+.speech-lobe-reveal {
+    position: absolute;
+    inset: 0;
+    width: 150px;
+    height: 150px;
+    z-index: 3;
+    pointer-events: none;
+    visibility: hidden;
+}
 
 .nature-letter-map { table-layout: fixed; }
 .nature-letter-map th, .nature-letter-map td { text-align: center; vertical-align: middle; }
