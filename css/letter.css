@@ -55,6 +55,18 @@ svg {
     background-position: center 9px;
 }
 
+.valve-controls { position: relative; display: inline-block; width: 450px; max-width: 100%; vertical-align: middle; }
+.valve-control-row { position: relative; }
+.valve-volume { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 34px; height: 34px; padding: 4px; border: 1px solid #315b75; border-radius: 50%; background: #fff; color: #315b75; cursor: pointer; }
+.valve-volume:focus-visible { outline: 2px solid #1677d2; outline-offset: 2px; }
+.valve-volume .volume-muted, .valve-volume[data-muted="true"] .volume-waves { display: none; }
+.valve-volume[data-muted="true"] .volume-muted { display: initial; }
+
+.valve-volume-panel { position: fixed; z-index: 1000; width: 190px; max-width: calc(100vw - 16px); margin: 0; padding: 12px; background: #fff; color: #315b75; border: 1px solid #a8bac6; border-radius: 6px; box-shadow: 0 3px 10px #0002; text-align: left; }
+.valve-volume-panel[hidden] { display: none; }
+.valve-volume-panel label { display: flex; justify-content: space-between; font-weight: 600; }
+.valve-volume-panel input { display: block; width: 100%; margin: 8px 0; accent-color: #1677d2; }
+.valve-volume-panel button { border: 0; background: transparent; color: #315b75; text-decoration: underline; cursor: pointer; padding: 0; }
 .valve-sound-demo { display: inline-block; max-width: 100%; cursor: pointer; }
 .valve-sound-demo svg { display: block; width: 450px; max-width: 100%; height: auto; pointer-events: none; }
 .valve-sound-demo:focus { outline: none; }

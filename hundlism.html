@@ -75,16 +75,18 @@
                                 <tbody style="text-align:center">
                                     <tr>
                                         <th colspan="2" style="text-align:center; border:none">
+                                            <div class="valve-controls">
+                                            <div class="valve-control-row">
                                             <div id="valve-sound-demo" class="valve-sound-demo" role="button" tabindex="0" aria-label="Play valve and boat horn" aria-pressed="false">
-                                                <svg id="valve-animation" xmlns="http://www.w3.org/2000/svg" width="300" height="50" viewBox="0 0 300 50" aria-hidden="true">
+                                                <svg id="valve-animation" xmlns="http://www.w3.org/2000/svg" width="300" height="70" viewBox="0 -10 300 70" aria-hidden="true">
                                                     <style>.valve-body{fill:#d8d8d8}.valve-handle{fill:none;stroke:red;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}</style>
-                                                    <rect x="0" y="0" width="150" height="50" rx="5" ry="5" class="valve-body"/>
+                                                    <rect x="0" y="0" width="150" height="50" class="valve-body"/>
                                                     <g id="airflow" fill="none" stroke="#1677d2" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 8" opacity="0">
-                                                        <path data-start-y="5" d="M12 5H150"/>
-                                                        <path data-start-y="15" d="M12 15H150"/>
-                                                        <path data-start-y="25" d="M12 25H150"/>
-                                                        <path data-start-y="35" d="M12 35H150"/>
-                                                        <path data-start-y="45" d="M12 45H150"/>
+                                                        <path data-start-y="5" d="M0 5H150"/>
+                                                        <path data-start-y="15" d="M0 15H150"/>
+                                                        <path data-start-y="25" d="M0 25H150"/>
+                                                        <path data-start-y="35" d="M0 35H150"/>
+                                                        <path data-start-y="45" d="M0 45H150"/>
                                                     </g>
                                                     <g class="valve-play-icon" pointer-events="none">
                                                         <circle cx="27" cy="25" r="14" fill="#fff" stroke="#315b75" stroke-width="2"/>
@@ -92,6 +94,20 @@
                                                     </g>
                                                     <path id="valve-handle" d="M150 50V0" class="valve-handle" transform="rotate(0 150 50)"/>
                                                 </svg>
+                                            </div>
+                                            <button type="button" id="valve-volume" class="valve-volume" aria-label="Volume" aria-expanded="false" aria-controls="valve-volume-panel">
+                                                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                                                    <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+                                                    <path class="volume-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                                    <path class="volume-muted" d="M15 9l6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                                </svg>
+                                            </button>
+                                            </div>
+                                            <div id="valve-volume-panel" class="valve-volume-panel" hidden>
+                                                <label for="valve-volume-slider">Volume <output id="valve-volume-value" for="valve-volume-slider">10%</output></label>
+                                                <input id="valve-volume-slider" type="range" min="0" max="100" step="1" value="10">
+                                                <button type="button" id="valve-mute">Mute</button>
+                                            </div>
                                             </div>
                                             <audio id="valve-sound" src="sounds/HornOpenLastClose45.wav" preload="auto" autoplay loop hidden></audio>
                                             <span id="valve-sound-status" class="sr-only" role="status" aria-live="polite"></span>

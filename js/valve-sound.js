@@ -14,6 +14,11 @@
         closingFill = document.getElementById('speech-closing-fill'),
         playSymbol = document.getElementById('valve-play-symbol'),
         sound = document.getElementById('valve-sound'),
+        volumeButton = document.getElementById('valve-volume'),
+        volumePanel = document.getElementById('valve-volume-panel'),
+        volumeSlider = document.getElementById('valve-volume-slider'),
+        volumeValue = document.getElementById('valve-volume-value'),
+        muteButton = document.getElementById('valve-mute'),
         status = document.getElementById('valve-sound-status'),
         playToken = 0,
         currentPhase = null;
@@ -22,7 +27,7 @@
     function setPlayingState(playing) {
         demo.setAttribute('aria-pressed', String(playing));
         demo.setAttribute('aria-label', playing ? 'Pause valve and boat horn' : 'Play valve and boat horn');
-        playSymbol.setAttribute('d', playing ? 'M22 17H27V33H22ZM31 17H36V33H31Z' : 'M23 17L35 25L23 33Z');
+        playSymbol.setAttribute('d', playing ? 'M20 17H25V33H20ZM29 17H34V33H29Z' : 'M23 17L35 25L23 33Z');
     }
 
     function paintFigurePhase(figure, selector, property, phase) {
@@ -125,7 +130,7 @@
             } else {
                 endX = maxReach;
             }
-            line.setAttribute('d', 'M12 ' + startY + ' H' + endX.toFixed(2));
+            line.setAttribute('d', 'M0 ' + startY + ' H' + endX.toFixed(2));
         }
         airflow.setAttribute('opacity', angle / 90);
         airflow.setAttribute('stroke-dashoffset', String(-time * 22));
@@ -140,7 +145,6 @@
             setPlayingState(false);
             return;
         }
-        sound.volume = 0.1;
         sound.loop = true;
         airflow.setAttribute('opacity', '0');
         token = ++playToken;
@@ -171,6 +175,73 @@
     }
 
     sound.volume = 0.1;
+    if (volumeButton && volumePanel && volumeSlider && volumeValue && muteButton) {
+        var lastVolume = 0.1;
+        function syncVolumeControls() {
+            var level = sound.muted ? 0 : sound.volume;
+            volumeSlider.value = String(Math.round(level * 100));
+            volumeValue.textContent = volumeSlider.value + '%';
+            volumeButton.dataset.muted = String(level === 0);
+            muteButton.textContent = level === 0 ? 'Unmute' : 'Mute';
+            if (level > 0) lastVolume = level;
+        }
+        function positionVolumePanel() {
+            if (volumePanel.hidden) return;
+            var anchor = volumeButton.getBoundingClientRect(),
+                panel = volumePanel.getBoundingClientRect(),
+                gap = 8,
+                left = anchor.right + gap,
+                top = anchor.top + (anchor.height - panel.height) / 2;
+            if (left + panel.width > window.innerWidth - gap) {
+                left = anchor.left + (anchor.width - panel.width) / 2;
+                top = anchor.top - panel.height - gap;
+                if (top < gap) top = anchor.bottom + gap;
+            }
+            left = Math.max(gap, Math.min(left, window.innerWidth - panel.width - gap));
+            top = Math.max(gap, Math.min(top, window.innerHeight - panel.height - gap));
+            volumePanel.style.left = left + 'px';
+            volumePanel.style.top = top + 'px';
+        }
+        function closeVolumePanel(returnFocus) {
+            volumePanel.hidden = true;
+            volumeButton.setAttribute('aria-expanded', 'false');
+            if (returnFocus) volumeButton.focus();
+        }
+        volumeButton.addEventListener('click', function () {
+            if (!volumePanel.hidden) {
+                closeVolumePanel(false);
+            } else {
+                volumePanel.hidden = false;
+                volumeButton.setAttribute('aria-expanded', 'true');
+                positionVolumePanel();
+                volumeSlider.focus({ preventScroll: true });
+            }
+        });
+        volumeSlider.addEventListener('input', function () {
+            sound.volume = Number(volumeSlider.value) / 100;
+            sound.muted = false;
+            syncVolumeControls();
+        });
+        muteButton.addEventListener('click', function () {
+            if (sound.muted || sound.volume === 0) {
+                if (sound.volume === 0) sound.volume = lastVolume;
+                sound.muted = false;
+            } else {
+                sound.muted = true;
+            }
+            syncVolumeControls();
+        });
+        document.addEventListener('click', function (event) {
+            if (!volumePanel.contains(event.target) && !volumeButton.contains(event.target)) closeVolumePanel(false);
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !volumePanel.hidden) closeVolumePanel(true);
+        });
+        window.addEventListener('resize', positionVolumePanel);
+        window.addEventListener('scroll', positionVolumePanel, true);
+        sound.addEventListener('volumechange', syncVolumeControls);
+        syncVolumeControls();
+    }
     sound.loop = true;
     toggleValvePlayback();
     demo.addEventListener('click', toggleValvePlayback);
