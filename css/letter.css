@@ -55,9 +55,9 @@ svg {
     background-position: center 9px;
 }
 
-.valve-controls { position: relative; display: inline-block; width: 450px; max-width: 100%; vertical-align: middle; }
-.valve-control-row { position: relative; }
-.valve-volume { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 34px; height: 34px; padding: 4px; border: 1px solid #315b75; border-radius: 50%; background: #fff; color: #315b75; cursor: pointer; }
+.valve-controls { position: relative; display: inline-block; width: 500px; max-width: 100%; vertical-align: middle; }
+.valve-control-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.valve-volume { position: static; justify-self: center; display: grid; place-items: center; width: 34px; height: 34px; padding: 4px; border: 1px solid #315b75; border-radius: 50%; background: #fff; color: #315b75; cursor: pointer; }
 .valve-volume:focus-visible { outline: 2px solid #1677d2; outline-offset: 2px; }
 .valve-volume .volume-muted, .valve-volume[data-muted="true"] .volume-waves { display: none; }
 .valve-volume[data-muted="true"] .volume-muted { display: initial; }
@@ -146,7 +146,7 @@ svg {
     background-size: 200px auto;
 }
 
-.nature-letter-map .nature-map-heading { text-align: left; font-size: 1.4em; line-height: 1.2; }
+.nature-letter-map .nature-map-heading { text-align: center; font-size: 1.4em; line-height: 1.2; }
 
 
 /* Keep the valve and both syllable views together on small screens. */
@@ -181,5 +181,91 @@ svg {
         width: 100%;
         height: 100%;
     }
-    .nature-sound-figure .valve-volume { right: 0; width: 30px; height: 30px; }
+    .nature-sound-figure .valve-volume { width: 30px; height: 30px; }
 }
+
+
+@media (max-width: 480px) {
+    .nature-sound-title {
+        font-size: clamp(24px, 8vw, 36px);
+        line-height: 1.12;
+        overflow-wrap: anywhere;
+    }
+    .nature-sound-title span { display: block; }
+}
+
+@media (max-width: 600px) {
+    .nature-sound-figure .table > tbody {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+    }
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:first-child { grid-row: 2; }
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:first-child { grid-row: 3; }
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:last-child { grid-row: 4; margin-top: 8px; }
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:last-child { grid-row: 5; }
+    .nature-sound-figure .table > tbody > tr > td { grid-column: 1; }
+    .nature-sound-figure .valve-controls { width: 100%; }
+    .nature-sound-figure .valve-control-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+
+/* Let the syllable canvases fill their columns. */
+.nature-sound-figure { width: 100%; max-width: 480px; padding-left: 0; padding-right: 0; }
+.nature-sound-figure .table { width: 100%; }
+.nature-sound-figure .table > tbody > tr > td { padding-left: 0; padding-right: 0; }
+.nature-sound-figure .syllable-pattern-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0;
+}
+.nature-sound-figure .figuresyllable,
+.nature-sound-figure .syllable-pattern-overlay,
+.nature-sound-figure .speech-lobe-reveal { width: 100%; height: 100%; }
+.nature-sound-figure .valve-controls { width: 100%; }
+.nature-sound-figure .valve-sound-demo { width: 100%; }
+.nature-sound-figure .valve-sound-demo svg { width: 100%; }
+
+
+.nature-sound-figure .table > tbody > tr:last-child > td {
+    font-size: clamp(16px, 4.5vw, 22px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+@media (max-width: 600px) {
+    .nature-sound-figure .table > tbody > tr:last-child > td {
+        font-size: clamp(18px, 5vw, 26px);
+    }
+}
+
+
+@media (min-width: 601px) {
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:first-child,
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:first-child { padding-right: 4px; }
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:last-child,
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:last-child { padding-left: 4px; }
+}
+
+
+/* Match the sound figure's width and caption type. */
+.table.nature-letter-map {
+    width: 100%;
+    max-width: 480px;
+    table-layout: fixed;
+    border: 3px solid #f5bca8;
+    background: #fff;
+    margin: 0 auto 12px;
+}
+.nature-letter-map th, .nature-letter-map td { padding: 4px; vertical-align: middle; }
+.nature-letter-map .nature-map-heading {
+    width: 25%;
+    font-size: clamp(16px, 4.5vw, 22px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+.nature-letter-map .nature-map-pair img { width: 100%; height: auto; max-width: 100%; }
+@media (max-width: 600px) {
+    .nature-letter-map .nature-map-heading { font-size: clamp(18px, 5vw, 26px); }
+}
+
+.table.nature-letter-map > tbody > tr > th.nature-map-heading { vertical-align: middle; }
