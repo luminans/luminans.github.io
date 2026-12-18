@@ -130,22 +130,56 @@ svg {
     visibility: hidden;
 }
 
-.nature-letter-map { table-layout: fixed; }
-.nature-letter-map th, .nature-letter-map td { text-align: center; vertical-align: middle; }
+.table.nature-letter-map { table-layout: auto; width: auto; max-width: 100%; margin: 0 auto 8px; }
+.nature-letter-map th, .nature-letter-map td { text-align: center; vertical-align: middle; padding: 4px 8px; }
 .nature-map-pair { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .nature-map-pair img { width: 52px; height: 52px; object-fit: contain; }
-.nature-map-arrow { color: #1677d2; font-size: 24px; }
-.nature-map-letter { font-size: 42px; line-height: 1; }
 
 @media (max-width: 480px) {
     .nature-map-pair { flex-direction: column; gap: 3px; }
     .nature-map-pair img { width: 40px; height: 40px; }
-    .nature-map-arrow { transform: rotate(90deg); }
-    .nature-map-letter { font-size: 34px; }
 }
 
 #closingthroatysound {
     width: 200px;
     background: url('../images/nasaltract.svg') center center no-repeat, url('../images/speech80.svg') center center no-repeat;
     background-size: 200px auto;
+}
+
+.nature-letter-map .nature-map-heading { text-align: left; font-size: 1.4em; line-height: 1.2; }
+
+
+/* Keep the valve and both syllable views together on small screens. */
+.nature-sound-figure { max-width: 100%; margin: 0 auto 12px; }
+.nature-sound-figure .table { margin-bottom: 0; }
+.nature-sound-figure .table > tbody > tr > td,
+.nature-sound-figure .table > tbody > tr > th { padding: 4px; }
+@media (max-width: 600px) {
+    .nature-sound-figure .table { display: block; width: 100%; }
+    .nature-sound-figure .table > tbody {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: 4px 8px;
+    }
+    .nature-sound-figure .table > tbody > tr { display: contents; }
+    .nature-sound-figure .table > tbody > tr > th { grid-column: 1 / -1; }
+    .nature-sound-figure .table > tbody > tr > td {
+        min-width: 0;
+        padding: 0;
+        font-size: clamp(11px, 3.2vw, 14px);
+        line-height: 1.25;
+    }
+    .nature-sound-figure .syllable-pattern-card {
+        width: min(100%, 150px);
+        height: auto;
+        aspect-ratio: 1;
+    }
+    .nature-sound-figure .figuresyllable,
+    .nature-sound-figure .syllable-pattern-overlay,
+    .nature-sound-figure .speech-lobe-reveal {
+        width: 100%;
+        height: 100%;
+    }
+    .nature-sound-figure .valve-volume { right: 0; width: 30px; height: 30px; }
 }
