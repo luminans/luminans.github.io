@@ -3,14 +3,6 @@
     'use strict';
 
     var maps = {
-        'basic-vowels': {
-            title: 'Hear the core vowels',
-            intro: 'Tap a letter to hear it. Compare the shape and sound together; the English cues are only rough guides.',
-            items: [
-                ['ㅏ', 'open “ah”-like'], ['ㅓ', 'back “uh/aw”-like'], ['ㅗ', 'rounded “oh”-like'],
-                ['ㅜ', 'rounded “oo”-like'], ['ㅡ', 'unrounded, flat vowel'], ['ㅣ', '“ee”-like']
-            ]
-        },
         'basic-consonants': {
             title: 'Hear the core consonants',
             intro: 'Tap each letter to hear its sound. Korean consonants can shift with their position in a syllable; start by noticing each letter’s distinct sound.',
