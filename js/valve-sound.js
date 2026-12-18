@@ -8,6 +8,7 @@
         airflowLines = airflow ? airflow.querySelectorAll('path') : [],
         speechFigure = document.getElementById('speechSyllableFigure'),
         graphicFigure = document.getElementById('graphicSyllableFigure'),
+        speechLabels = speechFigure ? speechFigure.querySelectorAll('.phase-label') : [],
         openingFill = document.getElementById('speech-opening-fill'),
         lastingFill = document.getElementById('speech-lasting-fill'),
         closingFill = document.getElementById('speech-closing-fill'),
@@ -62,6 +63,24 @@
         revealAlongAxis(openingFill, phase === 'opening' ? openingProgress : 0);
         revealAlongAxis(lastingFill, phase === 'lasting' ? (time - 1.5) / 1.5 : 0);
         revealAlongAxis(closingFill, phase === 'closing' && time < 4.5 ? (time - 3) / 1.5 : 0);
+        // Shift each complementary hue as the advancing fill reaches its label.
+        var labelColors = {
+            opening: { base: [0, 255, 255], lit: [191, 255, 255], start: 0.55 },
+            lasting: { base: [0, 0, 255], lit: [0, 0, 128], start: 0.40 },
+            closing: { base: [255, 255, 0], lit: [255, 255, 160], start: 0.35 }
+        };
+        for (var i = 0; i < speechLabels.length; i++) {
+            var label = speechLabels[i],
+                labelPhase = label.getAttribute('data-phase'),
+                colors = labelColors[labelPhase],
+                progress = labelPhase === 'opening' ? openingProgress :
+                    labelPhase === 'lasting' ? (time - 1.5) / 1.5 : (time - 3) / 1.5,
+                blend = labelPhase === phase ? Math.max(0, Math.min(1, (progress - colors.start) / 0.25)) : 0;
+            blend = blend * blend * (3 - 2 * blend);
+            label.style.fill = 'rgb(' + colors.base.map(function (channel, index) {
+                return Math.round(channel + (colors.lit[index] - channel) * blend);
+            }).join(',') + ')';
+        }
         if (phase === currentPhase) return;
         currentPhase = phase;
         paintFigurePhase(speechFigure, null, null, phase);

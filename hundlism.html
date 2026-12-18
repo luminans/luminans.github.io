@@ -102,11 +102,14 @@
                                             <div class="syllable-pattern-card speech-phase-card">
                                                         <svg id="speechSyllableFigure" class="figuresyllable" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Speech syllable: opening, lasting, closing">
 <style>
-                                                                #speechSyllableFigure .phase-label{fill:#20232b;stroke:#fff;stroke-width:3;paint-order:stroke;stroke-linejoin:round;font-family:Arial,sans-serif;font-size:36px;font-weight:700;text-anchor:middle}
+                                                                #speechSyllableFigure .phase-label{font-family:Arial,sans-serif;font-size:44px;font-weight:700;text-anchor:middle}
+                                                                #speechSyllableFigure .phase-label[data-phase="opening"]{fill:#00ffff}
+                                                                #speechSyllableFigure .phase-label[data-phase="lasting"]{fill:#0000ff}
+                                                                #speechSyllableFigure .phase-label[data-phase="closing"]{fill:#ffff00}
                                                             </style>
-                                                            <text class="phase-label" x="150" y="66">Opening</text>
-                                                            <text class="phase-label" x="150" y="162">Lasting</text>
-                                                            <text class="phase-label" x="150" y="246">Closing</text>
+                                                            <text class="phase-label" data-phase="opening" x="150" y="74">Opening</text>
+                                                            <text class="phase-label" data-phase="lasting" x="150" y="162">Lasting</text>
+                                                            <text class="phase-label" data-phase="closing" x="150" y="254">Closing</text>
 </svg>
                                                 <img class="syllable-pattern-overlay" src="images/hundlipattern.svg" alt="" aria-hidden="true">
                                                 <img class="speech-lobe-reveal" id="speech-opening-fill" src="images/hundli-opening-fill.svg" data-flow-path="M3.4 25.8 C2.5 22.8 2.1 19.2 2.9 15.8 C3.8 11.4 6.5 8.2 10 5.9 C13.5 3.7 17.2 4.5 20.2 5.6 S23.5 6.6 24.6 6.8" alt="" aria-hidden="true">
