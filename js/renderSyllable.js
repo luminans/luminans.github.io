@@ -20,17 +20,51 @@ function stopSoundPlayback() {
         player.currentTime = 0;
     });
     soundPlaybackPlayers = [];
+    if (cancelActiveSound) cancelActiveSound();
+    soundPlaybackGeneration++;
 }
 
-function playSoundAt(soundCode, delay) {
-    "use strict";
+var soundPlaybackGeneration = 0,
+    cancelActiveSound = null,
+    stagePlayback = Promise.resolve();
 
-    var soundName = soundCode.toString(16).padStart(2, '0');
-    soundPlaybackTimers.push(setTimeout(function () {
-        var player = new Audio('sounds/sound' + soundName + '.ogg');
-        soundPlaybackPlayers.push(player);
-        player.play();
-    }, delay));
+// Advance only after the source ends, even when loading or playback is slow.
+function playSoundQueue(stages) {
+    "use strict";
+    var generation = soundPlaybackGeneration, started = Date.now();
+    return new Promise(function (resolve) {
+        function next(index) {
+            if (generation !== soundPlaybackGeneration || index >= stages.length) {
+                resolve();
+                return;
+            }
+            var stage = stages[index];
+            soundPlaybackTimers.push(setTimeout(function () {
+                if (generation !== soundPlaybackGeneration) { resolve(); return; }
+                var source = typeof stage[1] === 'string' ? stage[1] : stage[1].toString(16).padStart(2, '0'),
+                    player = new Audio('sounds/sound' + source + '.ogg'),
+                    finished = false;
+                soundPlaybackPlayers.push(player);
+                function finish(cancelled) {
+                    if (finished) return;
+                    finished = true;
+                    player.removeEventListener('ended', ended);
+                    player.removeEventListener('error', failed);
+                    cancelActiveSound = null;
+                    if (cancelled) resolve();
+                    else next(index + 1);
+                }
+                function ended() { finish(false); }
+                function failed() { finish(false); }
+                cancelActiveSound = function () { finish(true); };
+                player.addEventListener('ended', ended);
+                player.addEventListener('error', failed);
+                var playback = player.play();
+                if (playback && playback.catch) playback.catch(failed);
+            }, Math.max(0, stage[0] - (Date.now() - started))));
+        }
+        next(0);
+    });
 }
 
 function code2img(letter) {
@@ -92,9 +126,32 @@ function renderSound(opening, lasting, closing) {
     closing = identicalClosing(closing);
     var syllable = speakSound4Syllable(opening, lasting, closing, SPEECH_ANIMATION_INTERVAL);
 
-    syllable.forEach(function (speech) {
-        playSoundAt(speech[1], speech[0]);
+    stagePlayback = playSoundQueue(syllable);
+    return stagePlayback;
+}
+
+// Play each consonant-name syllable using the existing sound sources.
+function playSyllableSequence(text) {
+    "use strict";
+    stopSoundPlayback();
+    var stages = [];
+    Array.from(text).forEach(function (character) {
+        var syllable = char2syllable(character.charCodeAt(0));
+        if (!syllable) return;
+        speakSound4Syllable(syllable[0], syllable[1], identicalClosing(syllable[2]), SPEECH_ANIMATION_INTERVAL)
+            .forEach(function (speech) { stages.push([0, speech[1]]); });
     });
+    stagePlayback = playSoundQueue(stages);
+}
+
+// Compose archaic syllables whose private-use glyphs cannot be spoken by TTS.
+function playComposedSyllable(opening, lasting, closing) {
+    "use strict";
+    var stages = [];
+    if (opening && opening !== 0x80) stages.push([0, opening]);
+    if (lasting) stages.push([0, lasting]);
+    if (closing) stages.push([0, identicalClosing(closing)]);
+    stagePlayback = playSoundQueue(stages);
 }
 
 function playFullSyllable(opening, lasting, closing, text) {
@@ -105,18 +162,29 @@ function playFullSyllable(opening, lasting, closing, text) {
             return sound.toString(16).padStart(2, '0');
         }).join(''),
         composeSpeech = function () {
+            if (text && /[\uE000-\uF8FF]/.test(text)) {
+                playComposedSyllable(opening, lasting, closing);
+                return;
+            }
             if (text && typeof speak === 'function') speak(text);
         };
+    var generation = soundPlaybackGeneration, stagesFinished = stagePlayback;
     fullSyllablePlaybackTimer = setTimeout(function () {
         fullSyllablePlaybackTimer = null;
-        if (lasting === 0x02) {
-            var player = new Audio('sounds/sound' + soundName + '.ogg');
-            soundPlaybackPlayers.push(player);
-            var playback = player.play();
-            if (playback && typeof playback.catch === 'function') playback.catch(composeSpeech);
-        } else {
-            composeSpeech();
-        }
+        stagesFinished.then(function () {
+            if (generation !== soundPlaybackGeneration) return;
+            // These archaic closed syllables also have complete recordings.
+            var hasRecording = lasting === 0x02 ||
+                (opening === 0x80 && closing === 0xc4 && (lasting === 0x01 || lasting === 0x03));
+            if (hasRecording) {
+                var player = new Audio('sounds/sound' + soundName + '.ogg');
+                soundPlaybackPlayers.push(player);
+                var playback = player.play();
+                if (playback && typeof playback.catch === 'function') playback.catch(composeSpeech);
+            } else {
+                composeSpeech();
+            }
+        });
     }, timeline.end + 150);
 }
 

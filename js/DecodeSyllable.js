@@ -86,6 +86,7 @@ function char2syllable(char) {
         charset[0xe285] = [0x83, 0x02, 0xc3]; // ㄴᆞㄴ
         charset[0xe46e] = [0x8f, 0x02, 0xc3]; // ㄹᆞㄴ
         charset[0xf15e] = [0x84, 0x02, 0xc3]; // ㄴᆞㄴ
+        charset[0xf15f] = [0x84, 0x02, 0xc4];
         charset[0xf155] = [0x84, 0x01, 0xc3];
         charset[0xf14b] = [0x84, 0x03, 0xc3];
         charset[0xe288] = [0x83, 0x02, 0xcf]; // ㄴᆞㄴ
@@ -212,6 +213,11 @@ var isIdleArticulation = true;
 
 $(document).ready(function(){
     $(".syltab").not(".vowel-sound-figure .syltab").click(function() {
+        if (window.getSelection && !window.getSelection().isCollapsed) return;
+        if (this.hasAttribute('data-play-syllables')) {
+            playSyllableSequence(this.getAttribute('data-original-text') || this.textContent.trim());
+            return;
+        }
         if (isIdleArticulation) {
             isIdleArticulation = false;
             var innerText = this.getAttribute('data-original-text') || this.innerText,

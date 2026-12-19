@@ -5,6 +5,7 @@
     var maps = {
         'basic-consonants': {
             title: 'Hear the core consonants',
+            hidePanel: true,
             intro: 'Tap each letter to hear its sound. Korean consonants can shift with their position in a syllable; start by noticing each letter’s distinct sound.',
             items: [
                 ['ㄱ', 'back of the tongue'], ['ㄴ', 'tongue tip'], ['ㄷ', 'tongue tip'], ['ㄹ', 'tongue movement'],
@@ -110,7 +111,9 @@
         closingTranslation = syllable[2] ? [0, 60] : [0, 0];
         function addLetterLayer(code, translation) {
             if (!code) return;
-            var d = originalLetterPaths[code];
+            // The old ieung has a stem above its circular body.
+            var d = originalLetterPaths[code] || (code === 0x84 ?
+                'M 50,0 v 7 M 50,7 A20,14 0 1,0 50,35 A20,14 0 1,0 50,7' : null);
             if (d) paths = paths.concat(makeSVGPaths(d, translation));
         }
         addLetterLayer(syllable[0], [0, 0]);
@@ -132,6 +135,27 @@
         svg.setAttribute('viewBox', '0 0 100 100');
         paths.forEach(function (path) { svg.appendChild(path); });
         return svg;
+    }
+
+    function copyableHangul(text) {
+        // Legacy font glyphs are decoded for copying, while their original
+        // codes remain available to the sound player.
+        var initials = {
+            128: 'ᄋ', 129: 'ᄆ', 130: 'ᄉ', 131: 'ᄂ', 132: 'ᅌ',
+            134: 'ᄇ', 135: 'ᄌ', 136: 'ᄃ', 137: 'ᄀ', 138: 'ᄒ',
+            139: 'ᄑ', 140: 'ᄎ', 141: 'ᄐ', 142: 'ᄏ', 143: 'ᄅ'
+        },
+            vowels = { 1: 'ᅵ', 2: 'ᆞ', 3: 'ᅳ' },
+            finals = { 193: 'ᆨ', 194: 'ᆩ', 195: 'ᆫ', 196: 'ᇰ', 207: 'ᆯ' };
+        return Array.from(text).map(function (character) {
+            var code = character.charCodeAt(0), syllable;
+            if (code < 0xe000 || code > 0xf8ff || typeof char2syllable !== 'function') return character;
+            syllable = char2syllable(code);
+            if (!syllable || (syllable[0] && !initials[syllable[0]]) ||
+                (syllable[1] && !vowels[syllable[1]]) || (syllable[2] && !finals[syllable[2]])) return character;
+            return ((initials[syllable[0]] || '') + (vowels[syllable[1]] || '') +
+                (finals[syllable[2]] || '')).normalize('NFC');
+        }).join('');
     }
 
     function renderTableHangulAsSVG() {
@@ -165,13 +189,55 @@
             if (!hasSVG) return;
             cell.dataset.originalText = text;
             cell.dataset.svgLetterRendered = 'true';
-            cell.setAttribute('aria-label', text);
+            cell.setAttribute('aria-label', copyableHangul(text));
             while (cell.firstChild) cell.removeChild(cell.firstChild);
+            var copyText = document.createElement('span');
+            copyText.className = 'hangul-copy-text';
+            copyText.textContent = copyableHangul(text);
+            glyphs.appendChild(copyText);
             cell.appendChild(glyphs);
-            var accessibleText = document.createElement('span');
-            accessibleText.className = 'sr-only';
-            accessibleText.textContent = text;
-            cell.appendChild(accessibleText);
+        });
+    }
+
+    function renderInlineHangulAsSVG(article) {
+        var walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, null),
+            nodes = [], node;
+        while ((node = walker.nextNode())) {
+            if (!node.parentElement.closest('.syltab, svg, script, style, .sr-only') &&
+                /[ㄱ-ㆎ가-힣]/.test(node.nodeValue)) nodes.push(node);
+        }
+        nodes.forEach(function (textNode) {
+            var fragment = document.createDocumentFragment();
+            Array.from(textNode.nodeValue).forEach(function (character) {
+                var svg = /[ㄱ-ㆎ가-힣]/.test(character) && makeTableLetterSVG(character), label;
+                if (!svg) {
+                    fragment.appendChild(document.createTextNode(character));
+                    return;
+                }
+                if (/[ㄱ-ㆎ]/.test(character)) svg.setAttribute('viewBox', '15 -3 70 43');
+                svg.classList.add('inline-hangul-svg');
+                label = document.createElement('span');
+                label.className = 'inline-hangul-letter';
+                label.appendChild(svg);
+                var copyText = document.createElement('span');
+                copyText.className = 'hangul-copy-text';
+                copyText.textContent = character;
+                label.appendChild(copyText);
+                fragment.appendChild(label);
+            });
+            textNode.parentNode.replaceChild(fragment, textNode);
+        });
+    }
+
+    function enableHangulCopy() {
+        document.addEventListener('copy', function (event) {
+            var selection = window.getSelection();
+            if (!selection || selection.isCollapsed || !selection.rangeCount || !event.clipboardData) return;
+            var fragment = selection.getRangeAt(0).cloneContents();
+            if (!fragment.querySelector('.hangul-copy-text, .table-hangul-svg')) return;
+            fragment.querySelectorAll('svg').forEach(function (svg) { svg.remove(); });
+            event.clipboardData.setData('text/plain', fragment.textContent);
+            event.preventDefault();
         });
     }
 
@@ -198,7 +264,13 @@
         section.className = 'sound-map';
         section.setAttribute('aria-labelledby', 'sound-map-title');
         section.innerHTML = '<h2 id="sound-map-title"></h2><p class="sound-map-intro"></p><div class="sound-map-stage-row"></div><div class="sound-map-letter-area"><p class="sound-map-status" role="status" aria-live="polite"></p></div>';
-        section.querySelector('h2').textContent = config.title;
+        if (config.hideTitle) {
+            section.querySelector('h2').remove();
+            section.removeAttribute('aria-labelledby');
+            section.setAttribute('aria-label', config.title);
+        } else {
+            section.querySelector('h2').textContent = config.title;
+        }
         if (config.intro) {
             section.querySelector('.sound-map-intro').textContent = config.intro + (config.compactIntro ? '' : ' The side view animates the mouth and tongue during pronunciation.');
         } else {
@@ -327,8 +399,11 @@
         var article = document.querySelector('article[data-sound-map]');
         renderTableHangulAsSVG();
         if (!article) return;
+        if (article.dataset.soundMap === 'basic-consonants') renderInlineHangulAsSVG(article);
+        enableHangulCopy();
         var config = maps[article.dataset.soundMap];
         if (!config) return;
+        if (config.hidePanel) return;
 
         var title = article.querySelector('h1');
         var titleRow = title && title.closest('.title-row');
