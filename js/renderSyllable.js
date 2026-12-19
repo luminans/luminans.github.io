@@ -28,42 +28,135 @@ var soundPlaybackGeneration = 0,
     cancelActiveSound = null,
     stagePlayback = Promise.resolve();
 
-// Advance only after the source ends, even when loading or playback is slow.
-function playSoundQueue(stages) {
-    "use strict";
-    var generation = soundPlaybackGeneration, started = Date.now();
+// Decode and reuse the original recordings. Each playback gets new source nodes.
+var syllableAudioContext = null,
+    syllableAudioBuffers = new Map();
+
+function soundSourceName(source) {
+    return typeof source === 'string' ? source : source.toString(16).padStart(2, '0');
+}
+
+function getSyllableAudioContext() {
+    if (syllableAudioContext) return syllableAudioContext;
+    if (typeof window === 'undefined') return null;
+    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return null;
+    try {
+        syllableAudioContext = new AudioContextClass();
+    } catch (error) {
+        return null;
+    }
+    return syllableAudioContext;
+}
+
+function loadSyllableAudioBuffer(context, source) {
+    var name = soundSourceName(source);
+    if (!syllableAudioBuffers.has(name)) {
+        var loading = fetch('sounds/sound' + name + '.ogg').then(function (response) {
+            if (!response.ok) throw new Error('Audio could not be loaded: ' + name);
+            return response.arrayBuffer();
+        }).then(function (data) {
+            return new Promise(function (resolve, reject) {
+                var decoded = context.decodeAudioData(data, resolve, reject);
+                if (decoded && decoded.then) decoded.then(resolve, reject);
+            });
+        }).catch(function (error) {
+            syllableAudioBuffers.delete(name);
+            throw error;
+        });
+        syllableAudioBuffers.set(name, loading);
+    }
+    return syllableAudioBuffers.get(name);
+}
+
+// Fallback for browsers or environments without usable Web Audio.
+function playHtmlSoundQueue(stages, generation) {
+    var started = Date.now(), success = true;
     return new Promise(function (resolve) {
         function next(index) {
             if (generation !== soundPlaybackGeneration || index >= stages.length) {
-                resolve();
+                resolve(success && generation === soundPlaybackGeneration);
                 return;
             }
             var stage = stages[index];
             soundPlaybackTimers.push(setTimeout(function () {
-                if (generation !== soundPlaybackGeneration) { resolve(); return; }
-                var source = typeof stage[1] === 'string' ? stage[1] : stage[1].toString(16).padStart(2, '0'),
-                    player = new Audio('sounds/sound' + source + '.ogg'),
+                if (generation !== soundPlaybackGeneration) { resolve(false); return; }
+                var player = new Audio('sounds/sound' + soundSourceName(stage[1]) + '.ogg'),
                     finished = false;
                 soundPlaybackPlayers.push(player);
-                function finish(cancelled) {
+                function finish(cancelled, failed) {
                     if (finished) return;
                     finished = true;
                     player.removeEventListener('ended', ended);
-                    player.removeEventListener('error', failed);
+                    player.removeEventListener('error', failure);
                     cancelActiveSound = null;
-                    if (cancelled) resolve();
-                    else next(index + 1);
+                    if (cancelled) resolve(false);
+                    else {
+                        if (failed) success = false;
+                        next(index + 1);
+                    }
                 }
-                function ended() { finish(false); }
-                function failed() { finish(false); }
-                cancelActiveSound = function () { finish(true); };
+                function ended() { finish(false, false); }
+                function failure() { finish(false, true); }
+                cancelActiveSound = function () { finish(true, false); };
                 player.addEventListener('ended', ended);
-                player.addEventListener('error', failed);
+                player.addEventListener('error', failure);
                 var playback = player.play();
-                if (playback && playback.catch) playback.catch(failed);
+                if (playback && playback.catch) playback.catch(failure);
             }, Math.max(0, stage[0] - (Date.now() - started))));
         }
         next(0);
+    });
+}
+
+// Schedule complete buffers on the audio clock, preserving the animation offsets
+// when possible and extending a stage when its recording lasts longer.
+function playSoundQueue(stages) {
+    "use strict";
+    var generation = soundPlaybackGeneration, context = getSyllableAudioContext();
+    if (!stages.length) return Promise.resolve(true);
+    if (!context || typeof fetch !== 'function') return playHtmlSoundQueue(stages, generation);
+    var ready = context.state === 'suspended' ? context.resume() : Promise.resolve();
+    return Promise.all([ready, Promise.all(stages.map(function (stage) {
+        return loadSyllableAudioBuffer(context, stage[1]);
+    }))]).then(function (loaded) {
+        if (generation !== soundPlaybackGeneration) return false;
+        return new Promise(function (resolve) {
+            var buffers = loaded[1], nodes = [], remaining = buffers.length,
+                start = context.currentTime + 0.02, end = start, finished = false;
+            function finish(success) {
+                if (finished) return;
+                finished = true;
+                cancelActiveSound = null;
+                nodes.forEach(function (node) { node.disconnect(); });
+                resolve(success);
+            }
+            cancelActiveSound = function () {
+                nodes.forEach(function (node) {
+                    try { node.stop(); } catch (error) { /* Already ended. */ }
+                });
+                finish(false);
+            };
+            buffers.forEach(function (buffer, index) {
+                var node = context.createBufferSource(),
+                    when = Math.max(start + stages[index][0] / 1000, end);
+                node.buffer = buffer;
+                // Match native .ogg playback: original duration and pitch.
+                node.playbackRate.setValueAtTime(1, when);
+                node.detune.setValueAtTime(0, when);
+                node.connect(context.destination);
+                node.onended = function () {
+                    remaining--;
+                    if (!remaining) finish(true);
+                };
+                nodes.push(node);
+                node.start(when);
+                end = when + buffer.duration;
+            });
+        });
+    }).catch(function () {
+        if (generation !== soundPlaybackGeneration) return false;
+        return playHtmlSoundQueue(stages, generation);
     });
 }
 
@@ -177,10 +270,9 @@ function playFullSyllable(opening, lasting, closing, text) {
             var hasRecording = lasting === 0x02 ||
                 (opening === 0x80 && closing === 0xc4 && (lasting === 0x01 || lasting === 0x03));
             if (hasRecording) {
-                var player = new Audio('sounds/sound' + soundName + '.ogg');
-                soundPlaybackPlayers.push(player);
-                var playback = player.play();
-                if (playback && typeof playback.catch === 'function') playback.catch(composeSpeech);
+                playSoundQueue([[0, soundName]]).then(function (played) {
+                    if (!played && generation === soundPlaybackGeneration) composeSpeech();
+                });
             } else {
                 composeSpeech();
             }
