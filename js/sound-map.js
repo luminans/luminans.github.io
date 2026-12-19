@@ -149,7 +149,7 @@
                         if (character === 'ㆍ') {
                             svg.setAttribute('viewBox', '40 40 20 20');
                             svg.classList.add('vowel-dot-label');
-                        } else if (character === 'ㅗ') {
+                        } else if (character === 'ㅗ' || character === 'ㅡ') {
                             svg.setAttribute('viewBox', '15 35 70 25');
                             svg.classList.add('vowel-horizontal-label');
                         } else {

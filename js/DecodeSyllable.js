@@ -211,7 +211,7 @@ function char2syllable(char) {
 var isIdleArticulation = true;
 
 $(document).ready(function(){
-    $(".syltab").click(function() {
+    $(".syltab").not(".vowel-sound-figure .syltab").click(function() {
         if (isIdleArticulation) {
             isIdleArticulation = false;
             var innerText = this.getAttribute('data-original-text') || this.innerText,

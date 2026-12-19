@@ -29,6 +29,9 @@ svg {
     align-items: center;
     line-height: 1;
 }
+.vowel-sound-figure .syltab {
+    cursor: default;
+}
 .vowel-figure-label .table-hangul-svg {
     width: .65em;
     height: 1em;
@@ -85,12 +88,16 @@ svg {
 .vowel-back {
     background-image: url('../images/vowel-back.svg');
 }
-.vowel-upper-teeth {
+.vowel-upper-teeth,
+.vowel-lower-teeth {
     position: absolute;
     inset: 0;
     background: url('../images/vowel-upper-teeth.svg') center / 100% 100% no-repeat;
     pointer-events: none;
     transform-origin: 0 0;
+}
+.vowel-lower-teeth {
+    background-image: url('../images/vowel-lower-teeth.svg');
 }
 .vowel-airflow .articulate {
     position: absolute;

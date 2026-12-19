@@ -302,6 +302,22 @@ for child in list(teeth_layer):
 ET.SubElement(teeth_layer, tag("g"), {"transform": reference_transform}).append(upper_teeth)
 ET.ElementTree(teeth_layer).write(images / "vowel-upper-teeth.svg", encoding="utf-8", xml_declaration=True)
 
+lower_teeth_layer = ET.Element(tag("svg"), {
+    "width": "170", "height": "144", "viewBox": "0 0 170 144"
+})
+reference_teeth = deepcopy(jaw_path(ET.parse(images / "speech03.svg").getroot(), "#B8B8B8"))
+rounded_teeth = jaw_path(ET.parse(images / "speech06.svg").getroot(), "#B8B8B8")
+tc, ts, dx, dy = register_jaw(reference_teeth.get("d"), rounded_teeth.get("d"))
+hc, hs, hx, hy = transforms["06"]
+teeth_pose = ET.SubElement(lower_teeth_layer, tag("g"), {
+    "transform": f"matrix({hc*tc-hs*ts:.9f} {hs*tc+hc*ts:.9f} "
+                 f"{-hc*ts-hs*tc:.9f} {-hs*ts+hc*tc:.9f} "
+                 f"{hc*dx-hs*dy+hx:.6f} {hs*dx+hc*dy+hy:.6f})"
+})
+teeth_pose.append(reference_teeth)
+ET.ElementTree(lower_teeth_layer).write(images / "vowel-lower-teeth.svg",
+                                       encoding="utf-8", xml_declaration=True)
+
 # Register the original ㅜ jaw outline to the unrotated ㅡ reference.
 # The shared chin and jaw curves provide the alignment landmarks.
 flat = ET.parse(images / "speech03.svg").getroot()
@@ -358,7 +374,7 @@ for number, (filename, lip_x, lip_y, fill) in profiles.items():
         lower_teeth = jaw_path(root, "#B8B8B8")
         root.remove(lower_teeth)
         for part in list(root.findall(tag("path"))):
-            if part.get("fill") == "url(#c)" or part.get("d", "").strip() == "m 54,65 h 40":
+            if (number not in ("02", "04", "06") and part.get("fill") == "url(#c)") or part.get("d", "").strip() == "m 54,65 h 40":
                 root.remove(part)
         tongue_fill = "d" if number == "06" else "c"
         tongue_gradient = deepcopy(next(g for g in source.findall(tag("radialGradient"))
@@ -366,12 +382,52 @@ for number, (filename, lip_x, lip_y, fill) in profiles.items():
         tongue_gradient.set("id", f"tongue-{number}")
         root.insert(0, tongue_gradient)
         c, s, tx, ty = transforms[number]
+        if number == "06":
+            # Keep the original puckered lip and blend its contours into the
+            # aligned ㅡ jaw at the chin and inside the mouth.
+            reference_jaw = jaw_path(root, "url(#b)")
+            reference = absolute_segments(reference_jaw.get("d"))
+            original = absolute_segments(jaw_path(source, "url(#b)").get("d"))
+
+            def placed(point):
+                x, y = point
+                return c*x - s*y + tx, s*x + c*y + ty
+
+            def reversed_curve(index):
+                controls = original[index][1]
+                return "C", [placed(controls[1]), placed(controls[0]),
+                             placed(original[index - 1][1][-1])]
+
+            lip_tip = placed(original[0][1][0])
+            jaw_outline = [("M", [lip_tip])]
+            jaw_outline.extend(reversed_curve(i) for i in (26, 25, 24))
+            jaw_outline.extend(reference[4:24])
+            inner_lip = placed(original[1][1][-1])
+            start = reference[23][1][-1]
+            previous_control = reference[23][1][-2]
+            dx, dy = start[0] - previous_control[0], start[1] - previous_control[1]
+            length = math.hypot(dx, dy)
+            jaw_outline.append(("C", [(start[0] + 3*dx/length, start[1] + 3*dy/length),
+                                       (inner_lip[0], inner_lip[1] + 3), inner_lip]))
+            jaw_outline.extend([reversed_curve(1), ("Z", [])])
+            # Extend the lower lip slightly toward the tooth tip. Keep the
+            # adjoining Bézier handles connected to the new tip.
+            lip_dx, lip_dy = -6.5, -4.5
+            def extend_point(point):
+                return point[0] + lip_dx, point[1] + lip_dy
+            jaw_outline[0] = ("M", [extend_point(lip_tip)])
+            tip_x, tip_y = extend_point(lip_tip)
+            jaw_outline[1][1][0] = (tip_x + 3.5, tip_y - 0.6)
+            jaw_outline[-2][1][-1] = (tip_x, tip_y)
+            jaw_outline[-2][1][-2] = (tip_x - 3.5, tip_y + 0.6)
+            reference_jaw.set("d", serialize_segments(jaw_outline))
         moving = ET.SubElement(root, tag("g"), {
             "transform": f"matrix({c:.9f} {s:.9f} {-s:.9f} {c:.9f} {tx:.6f} {ty:.6f})"
         })
-        tongue = deepcopy(jaw_path(source, f"url(#{tongue_fill})"))
-        tongue.set("fill", f"url(#tongue-{number})")
-        moving.append(tongue)
+        if number not in ("02", "04", "06"):
+            tongue = deepcopy(jaw_path(source, f"url(#{tongue_fill})"))
+            tongue.set("fill", f"url(#tongue-{number})")
+            moving.append(tongue)
         if number == "06":
             # The original ㅗ drawing includes a separate upper-lip contour.
             upper_lip = deepcopy(source.findall(tag("path"))[-1])
@@ -379,9 +435,17 @@ for number, (filename, lip_x, lip_y, fill) in profiles.items():
                                            if g.get("id") == "b"))
             upper_gradient.set("id", "upper-lip-06")
             upper_lip.set("fill", "url(#upper-lip-06)")
+            # Extend the underside of the upper lip over the upper tooth tips.
+            upper_outline = absolute_segments(upper_lip.get("d"))
+            kind, points = upper_outline[4]
+            upper_outline[3][1][-2] = (136.0, 65.0)
+            upper_outline[3][1][-1] = (132.3, 65.0)
+            upper_outline[4] = (kind, [(128.6, 65.0), (120.5, 59), points[-1]])
+            upper_lip.set("d", serialize_segments(upper_outline))
             root.insert(0, upper_gradient)
             moving.append(upper_lip)
-        root.append(lower_teeth)
+        if number != "06":
+            root.append(lower_teeth)
         ET.ElementTree(root).write(images / f"aligned-speech{number}.svg",
                                    encoding="utf-8", xml_declaration=True)
         continue

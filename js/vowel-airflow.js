@@ -58,7 +58,9 @@
 
     function showHead(wrapper, frame) {
         var head = wrapper.querySelector('.vowel-head'), back = wrapper.querySelector('.vowel-back'),
-            upperTeeth = wrapper.querySelector('.vowel-upper-teeth'), t = transforms[frame],
+            upperTeeth = wrapper.querySelector('.vowel-upper-teeth'),
+            lowerTeeth = wrapper.querySelector('.vowel-lower-teeth'),
+            image = wrapper.querySelector('.articulate'), t = transforms[frame],
             angle = Math.atan2(t.s, t.c), blend = /^(02|04|05|06)$/.test(frame) ? 0.5 : 1,
             backAngle = blend * angle, backX = t.x, backY = t.y,
             // Anchor the rear wall beside the soft palate in the reference pose.
@@ -81,12 +83,19 @@
             'translate(' + 100 * t.x / 170 + '%, ' + 100 * t.y / 144 + '%) rotate(' +
             Math.atan2(t.s, t.c) + 'rad) translate(' + (-100 * 4.7 / 170) + '%, ' +
             (-100 * 13.89 / 144) + '%)' : '';
+        lowerTeeth.style.display = frame === '06' ? '' : 'none';
+        if (frame === '06') {
+            image.insertAdjacentElement('afterend', upperTeeth);
+            upperTeeth.insertAdjacentElement('afterend', lowerTeeth);
+        } else {
+            wrapper.insertBefore(upperTeeth, image);
+        }
     }
 
     document.querySelectorAll('#fonrite02, #fonrite04, #fonrite05, #fonrite06').forEach(function (image) {
         var frame = image.id.slice(-2), wrapper = document.createElement('span'),
             head = document.createElement('span'), back = document.createElement('span'),
-            upperTeeth = document.createElement('span'),
+            upperTeeth = document.createElement('span'), lowerTeeth = document.createElement('span'),
             overlay = element('svg', { viewBox: '0 0 170 144', role: 'img' }),
             defs = element('defs', {}), id = 'pressure-' + frame,
             gradient = element('radialGradient', { id: id }),
@@ -105,6 +114,9 @@
         upperTeeth.className = 'vowel-upper-teeth';
         upperTeeth.setAttribute('aria-hidden', 'true');
         wrapper.appendChild(upperTeeth);
+        lowerTeeth.className = 'vowel-lower-teeth';
+        lowerTeeth.setAttribute('aria-hidden', 'true');
+        wrapper.appendChild(lowerTeeth);
         wrapper.appendChild(image);
         showHead(wrapper, frame);
         [
