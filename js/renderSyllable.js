@@ -205,11 +205,17 @@ function renderSpeech(canvas, opening, lasting, closing) {
         var hex_name = speech[1].toString(16).padStart(2, '0'),
             img_name = 'images/speech' + hex_name + '.svg';
         state.timers.push(setTimeout(function () {
-            canvas.src = img_name; 
+            if (typeof window.setVowelProfileFrame !== 'function' ||
+                !window.setVowelProfileFrame(canvas, hex_name)) {
+                canvas.src = img_name;
+            }
         }, speech[0]));
     });
     state.timers.push(setTimeout(function () {
-        canvas.src = state.restingImage;
+        if (typeof window.setVowelProfileFrame !== 'function' ||
+            !window.setVowelProfileFrame(canvas, null)) {
+            canvas.src = state.restingImage;
+        }
         state.timers = [];
         isIdleArticulation = true;
     }, syllable.slice(-1)[0][0] + 1));

@@ -1,12 +1,16 @@
 (function () {
     'use strict';
     var ns = 'http://www.w3.org/2000/svg',
+        transforms = window.vowelProfileTransforms,
+        // Shared reference position on the fixed tongue.
+        blueY = 66.5,
+        roundedBlue = { cx: 80, cy: 44, rx: 12.05, ry: 9.27 },
+        // Contours are in each original profile's coordinates.
         contours = {
-            center: { height: 124.11, x: 80, y: 42, rx: 13, ry: 10, label: 'ㆍ: centered' },
-            out:  { height: 131.686, x: 124, y: 73, rx: 12, ry: 9, label: 'ㅏ: outward' },
-            up:   { height: 124.11,  x: 95, y: 39, rx: 13, ry: 10, label: 'ㅗ: upward' },
-            in:   { height: 120.784, x: 49, y: 49, rx: 16, ry: 10, label: 'ㅓ: inward' },
-            down: { height: 120.394, x: 108, y: 76, rx: 14, ry: 10, label: 'ㅜ: downward' }
+            '04': { x: 113.563, y: 66.695, rx: 12, ry: 9, label: 'ㅏ' },
+            '05': { x: 52.774, y: 48.782, rx: 16, ry: 10, label: 'ㅓ' },
+            '06': { x: 97, y: 32.11, rx: 13, ry: 10, label: 'ㅗ' },
+            '07': { x: 109.25, y: 74.33, rx: 14, ry: 10, label: 'ㅜ' }
         };
 
     function element(tag, attributes) {
@@ -17,46 +21,190 @@
         return node;
     }
 
-    document.querySelectorAll('img[data-airflow]').forEach(function (image) {
-        var key = image.dataset.airflow, contour = contours[key], wrapper, overlay,
-            defs, gradient, id = 'vowel-pressure-' + key;
+    function showContour(wrapper, frame) {
+        var overlay = wrapper.querySelector('svg'), contour = contours[frame], t = transforms[frame],
+            spots = overlay.querySelectorAll('[data-pressure]'),
+            reference = overlay.querySelector('[data-reference]'),
+            showReference = /^(02|04|05|06|07)$/.test(frame);
+        overlay.style.display = contour || showReference ? '' : 'none';
+        reference.style.display = showReference ? '' : 'none';
+        if (showReference) {
+            var blueBall = reference.querySelector('ellipse'),
+                position = (frame === '02' || frame === '04' || frame === '05' || frame === '06') ?
+                    roundedBlue : { cx: 84.7, cy: blueY, rx: 13, ry: 10 };
+            Object.keys(position).forEach(function (key) {
+                blueBall.setAttribute(key, position[key]);
+            });
+        }
+        spots.forEach(function (spot) { spot.style.display = contour ? '' : 'none'; });
+        overlay.setAttribute('aria-label', (contour ? contour.label + ' air pressure' : '') +
+            (showReference ? '; blue ㆍ reference' : ''));
         if (!contour) return;
-        wrapper = document.createElement('span');
-        wrapper.className = 'vowel-airflow';
-        image.parentNode.insertBefore(wrapper, image);
-        wrapper.appendChild(image);
-        overlay = element('svg', {
-            viewBox: '0 0 157.6 ' + contour.height,
-            role: 'img',
-            'aria-label': contour.label + ' air pressure contour'
+        Array.prototype.forEach.call(spots, function (spot, index) {
+            var scale = index === 0 ? 1.2 : 1,
+                x = t.c * contour.x - t.s * contour.y + t.x,
+                y = (frame === '04' || frame === '05') ? roundedBlue.cy : t.s * contour.x + t.c * contour.y + t.y,
+                // The tangent of the palatal curve at the ㅗ pressure center.
+                rotation = frame === '04' ? 0 :
+                    Math.atan2(t.s, t.c) * 180 / Math.PI + (frame === '06' ? 26.74 : 0);
+            spot.setAttribute('cx', x);
+            spot.setAttribute('cy', y);
+            spot.setAttribute('transform', 'rotate(' + rotation + ' ' +
+                x + ' ' + y + ')');
+            spot.setAttribute('rx', contour.rx * scale);
+            spot.setAttribute('ry', contour.ry * scale);
         });
-        defs = element('defs', {});
-        gradient = element('radialGradient', { id: id });
+    }
+
+    function showHead(wrapper, frame) {
+        var head = wrapper.querySelector('.vowel-head'), back = wrapper.querySelector('.vowel-back'),
+            upperTeeth = wrapper.querySelector('.vowel-upper-teeth'), t = transforms[frame],
+            angle = Math.atan2(t.s, t.c), blend = /^(02|04|05|06)$/.test(frame) ? 0.5 : 1,
+            backAngle = blend * angle, backX = t.x, backY = t.y,
+            // Anchor the rear wall beside the soft palate in the reference pose.
+            anchorX = 21.605, anchorY = 55.041;
+        if (blend !== 1) {
+            backX = t.c * anchorX - t.s * anchorY + t.x -
+                (Math.cos(backAngle) * anchorX - Math.sin(backAngle) * anchorY);
+            backY = t.s * anchorX + t.c * anchorY + t.y -
+                (Math.sin(backAngle) * anchorX + Math.cos(backAngle) * anchorY);
+        }
+        head.style.left = 100 * t.x / 170 + '%';
+        head.style.top = 100 * t.y / 144 + '%';
+        head.style.transform = 'rotate(' + angle + 'rad)';
+        back.style.left = 100 * backX / 170 + '%';
+        back.style.top = 100 * backY / 144 + '%';
+        back.style.transform = 'rotate(' + backAngle + 'rad)';
+        // Carry the upper teeth with the registered head for ㅓ and ㅜ.
+        upperTeeth.style.display = '';
+        upperTeeth.style.transform = (frame === '02' || frame === '04' || frame === '05' || frame === '06' || frame === '07') ?
+            'translate(' + 100 * t.x / 170 + '%, ' + 100 * t.y / 144 + '%) rotate(' +
+            Math.atan2(t.s, t.c) + 'rad) translate(' + (-100 * 4.7 / 170) + '%, ' +
+            (-100 * 13.89 / 144) + '%)' : '';
+    }
+
+    document.querySelectorAll('#fonrite02, #fonrite04, #fonrite05, #fonrite06').forEach(function (image) {
+        var frame = image.id.slice(-2), wrapper = document.createElement('span'),
+            head = document.createElement('span'), back = document.createElement('span'),
+            upperTeeth = document.createElement('span'),
+            overlay = element('svg', { viewBox: '0 0 170 144', role: 'img' }),
+            defs = element('defs', {}), id = 'pressure-' + frame,
+            gradient = element('radialGradient', { id: id }),
+            halo = element('radialGradient', { id: id + '-halo' }),
+            blue = element('radialGradient', { id: id + '-blue' }),
+            reference = element('g', { 'data-reference': '' });
+        wrapper.className = 'vowel-airflow';
+        wrapper.dataset.originalFrame = frame;
+        image.parentNode.insertBefore(wrapper, image);
+        back.className = 'vowel-back';
+        back.setAttribute('aria-hidden', 'true');
+        wrapper.appendChild(back);
+        head.className = 'vowel-head';
+        head.setAttribute('aria-hidden', 'true');
+        wrapper.appendChild(head);
+        upperTeeth.className = 'vowel-upper-teeth';
+        upperTeeth.setAttribute('aria-hidden', 'true');
+        wrapper.appendChild(upperTeeth);
+        wrapper.appendChild(image);
+        showHead(wrapper, frame);
         [
-            ['0%', '#ff321b', '.99'],
-            ['35%', '#ff4826', '.96'],
-            ['70%', '#ff7033', '.78'],
-            ['90%', '#ff9a50', '.32'],
+            ['0%', '#ff321b', '.99'], ['35%', '#ff4826', '.96'],
+            ['70%', '#ff7033', '.78'], ['90%', '#ff9a50', '.32'],
             ['100%', '#ffb66a', '0']
         ].forEach(function (stop) {
             gradient.appendChild(element('stop', {
                 offset: stop[0], 'stop-color': stop[1], 'stop-opacity': stop[2]
             }));
         });
+        halo.appendChild(element('stop', { offset: '65%', 'stop-color': '#fff', 'stop-opacity': '.8' }));
+        halo.appendChild(element('stop', { offset: '100%', 'stop-color': '#fff', 'stop-opacity': '0' }));
+        [
+            ['0%', '#0058ff', '.95'], ['35%', '#1677ff', '.9'],
+            ['70%', '#509bff', '.65'], ['90%', '#83baff', '.25'],
+            ['100%', '#b4d7ff', '0']
+        ].forEach(function (stop) {
+            blue.appendChild(element('stop', {
+                offset: stop[0], 'stop-color': stop[1], 'stop-opacity': stop[2]
+            }));
+        });
         defs.appendChild(gradient);
-        var halo = element('radialGradient', { id: id + '-halo' });
-        halo.appendChild(element('stop', { offset: '65%', 'stop-color': '#ffffff', 'stop-opacity': '.8' }));
-        halo.appendChild(element('stop', { offset: '100%', 'stop-color': '#ffffff', 'stop-opacity': '0' }));
         defs.appendChild(halo);
+        defs.appendChild(blue);
         overlay.appendChild(defs);
-        overlay.appendChild(element('ellipse', {
-            cx: contour.x, cy: contour.y, rx: contour.rx * 1.2, ry: contour.ry * 1.2,
-            fill: 'url(#' + id + '-halo)'
+        // Keep the neutral ㆍ at the same jaw-relative position in every profile.
+        reference.appendChild(element('ellipse', {
+            cx: 84.7, cy: 55.9, rx: 13, ry: 10, fill: 'url(#' + id + '-blue)'
         }));
+        overlay.appendChild(reference);
+        overlay.appendChild(element('ellipse', { 'data-pressure': '', fill: 'url(#' + id + '-halo)' }));
+        overlay.appendChild(element('ellipse', { 'data-pressure': '', fill: 'url(#' + id + ')' }));
+        wrapper.appendChild(overlay);
+        showContour(wrapper, frame);
+    });
+
+    // ㅜ shares the unrotated ㅡ profile canvas and anatomy.
+    (function () {
+        var image = document.querySelector('#fonrite07'), wrapper, overlay, defs;
+        if (!image) return;
+        wrapper = document.createElement('span');
+        wrapper.className = 'vowel-flat-profile';
+        image.parentNode.insertBefore(wrapper, image);
+        wrapper.appendChild(image);
+        overlay = element('svg', { viewBox: '0 0 157.597 120.396', role: 'img',
+            'aria-label': 'ㅜ air pressure and blue ㆍ reference' });
+        defs = element('defs', {});
+        [
+            ['flat-blue', ['#0058ff', '#1677ff', '#509bff', '#b4d7ff']],
+            ['flat-red', ['#ff321b', '#ff4826', '#ff7033', '#ffb66a']]
+        ].forEach(function (entry) {
+            var gradient = element('radialGradient', { id: entry[0] });
+            ['0%', '35%', '70%', '100%'].forEach(function (offset, i) {
+                gradient.appendChild(element('stop', {
+                    offset: offset, 'stop-color': entry[1][i], 'stop-opacity': ['.99', '.94', '.75', '0'][i]
+                }));
+            });
+            defs.appendChild(gradient);
+        });
+        overlay.appendChild(defs);
+        overlay.appendChild(element('ellipse', Object.assign({}, roundedBlue, { fill: 'url(#flat-blue)' })));
         overlay.appendChild(element('ellipse', {
-            cx: contour.x, cy: contour.y, rx: contour.rx, ry: contour.ry,
-            fill: 'url(#' + id + ')'
+            cx: 108, cy: 78, rx: 13, ry: 9.3, fill: 'url(#flat-red)',
+            // Follow the tongue contour approaching the tip.
+            transform: 'rotate(-38.8 108 78)'
         }));
         wrapper.appendChild(overlay);
-    });
+    }());
+
+    // Keep the pressure overlay and the displayed profile on the same frame.
+    window.setVowelProfileFrame = function (image, frame) {
+        var wrapper = image.parentElement;
+        if (wrapper && wrapper.classList.contains('vowel-flat-profile')) {
+            if (frame === null) frame = '07';
+            image.src = frame === '07' ? 'images/speech07-flat-profile.svg' : 'images/speech' + frame + '.svg';
+            wrapper.querySelector('svg').style.display = frame === '07' ? '' : 'none';
+            return true;
+        }
+        if (!wrapper || !wrapper.classList.contains('vowel-airflow')) return false;
+        if (frame === null) frame = wrapper.dataset.originalFrame;
+        if (!/^(00|01|02|03|04|05|06|07)$/.test(frame)) {
+            wrapper.querySelector('svg').style.display = 'none';
+            return false;
+        }
+        image.src = 'images/aligned-speech' + frame + '.svg';
+        showHead(wrapper, frame);
+        showContour(wrapper, frame);
+        return true;
+    };
+
+    // Display each figure's first letter before the learner selects a profile.
+    if (typeof makePaths4Syllable === 'function') {
+        [['#fonrite06', 6], ['#fonrite05', 5]].forEach(function (entry) {
+            var image = document.querySelector(entry[0]),
+                svg = image && image.closest('.col-md-6').querySelector('.letterformation');
+            if (!svg || svg.childNodes.length && svg.querySelector('path')) return;
+            makePaths4Syllable(0, entry[1], 0).forEach(function (path) {
+                svg.appendChild(path);
+            });
+        });
+    }
 }());

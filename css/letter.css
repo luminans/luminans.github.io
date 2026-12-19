@@ -17,6 +17,31 @@ svg {
     text-align:center;
 }
 
+.vowel-figure-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .15em;
+    vertical-align: middle;
+}
+.vowel-figure-label .syltab {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+}
+.vowel-figure-label .table-hangul-svg {
+    width: .65em;
+    height: 1em;
+}
+.vowel-figure-label .table-hangul-svg.vowel-horizontal-label {
+    width: 1.26em;
+    height: .45em;
+}
+.vowel-figure-label .table-hangul-svg.vowel-dot-label {
+    width: .36em;
+    height: .36em;
+}
+
 .photab {
     font-size:24px;
     text-align:center;
@@ -42,11 +67,62 @@ svg {
 .vowel-airflow {
     position: relative;
     display: inline-block;
+    width: 200px;
+    max-width: 100%;
+    aspect-ratio: 170 / 144;
     vertical-align: top;
     line-height: 0;
 }
-.vowel-airflow .articulate { display: block; }
+.vowel-head,
+.vowel-back {
+    position: absolute;
+    width: 92.704%;
+    height: 83.608%;
+    background: url('../images/vowel-head.svg') center / 100% 100% no-repeat;
+    pointer-events: none;
+    transform-origin: 0 0;
+}
+.vowel-back {
+    background-image: url('../images/vowel-back.svg');
+}
+.vowel-upper-teeth {
+    position: absolute;
+    inset: 0;
+    background: url('../images/vowel-upper-teeth.svg') center / 100% 100% no-repeat;
+    pointer-events: none;
+    transform-origin: 0 0;
+}
+.vowel-airflow .articulate {
+    position: absolute;
+    display: block;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: none;
+}
 .vowel-airflow > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.vowel-flat-profile {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+    max-width: 100%;
+    aspect-ratio: 157.597 / 120.396;
+    vertical-align: top;
+    line-height: 0;
+}
+.vowel-flat-profile .articulate {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-size: 100% auto;
+}
+.vowel-flat-profile > svg {
     position: absolute;
     inset: 0;
     width: 100%;

@@ -145,6 +145,17 @@
             chars.forEach(function (character) {
                 var svg = makeTableLetterSVG(character);
                 if (svg) {
+                    if (cell.closest('.vowel-figure-label')) {
+                        if (character === 'ㆍ') {
+                            svg.setAttribute('viewBox', '40 40 20 20');
+                            svg.classList.add('vowel-dot-label');
+                        } else if (character === 'ㅗ') {
+                            svg.setAttribute('viewBox', '15 35 70 25');
+                            svg.classList.add('vowel-horizontal-label');
+                        } else {
+                            svg.setAttribute('viewBox', '65 0 35 55');
+                        }
+                    }
                     glyphs.appendChild(svg);
                     hasSVG = true;
                 } else {
