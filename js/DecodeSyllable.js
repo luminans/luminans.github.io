@@ -211,39 +211,35 @@ function char2syllable(char) {
 
 var isIdleArticulation = true;
 
-$(document).ready(function(){
-    $(".syltab").not(".vowel-sound-figure .syltab").click(function() {
-        if (window.getSelection && !window.getSelection().isCollapsed) return;
-        if (this.hasAttribute('data-play-syllables')) {
-            playSyllableSequence(this.getAttribute('data-original-text') || this.textContent.trim());
-            return;
-        }
-        if (isIdleArticulation) {
-            isIdleArticulation = false;
-            var innerText = this.getAttribute('data-original-text') || this.innerText,
-                char = innerText.charCodeAt(0),
-                hex = char.toString(16),
-                syllable = char2syllable(char), 
-                container = $(this).closest(".col-md-6"),
-                img = (container.find(".articulatespeech"))[0],
-                svg = (container.find(".letterformation"))[0];
-            renderSound(syllable[0], syllable[1], syllable[2]);
+// Decode the decomposed archaic syllable as one unit.
+function text2syllable(text) {
+    if (text === 'ᅌᆞᇰ') return [0x84, 0x02, 0xc4];
+    return char2syllable(text.charCodeAt(0));
+}
 
-            if (img) { renderSpeech(img, syllable[0], syllable[1], syllable[2]); }
-            if (typeof window.renderModuleStageProfiles === "function") {
-                window.renderModuleStageProfiles(syllable[0], syllable[1], syllable[2]);
-            }
-            if (svg) {
-                insertPaths4Syllable(svg, syllable[0], syllable[1], syllable[2]);
-            }
-            if (syllable[0] && syllable[1]) {
-                playFullSyllable(syllable[0], syllable[1], syllable[2], innerText);
-            }
-        }
-    });
-    $(".syltab").mouseenter(function() {
-        //alert("asdf");    
-    });
+// Playback must work even in tables without an articulation image.
+document.addEventListener('click', function (event) {
+    var target = event.target.closest('.syltab');
+    if (!target || target.closest('.vowel-sound-figure') ||
+        (window.getSelection && !window.getSelection().isCollapsed)) return;
+    var text = target.getAttribute('data-syllable-text') ||
+        target.getAttribute('data-original-text') || target.textContent.trim();
+    if (!text) return;
+    if (target.hasAttribute('data-play-syllables')) {
+        playSyllableSequence(text);
+        return;
+    }
+    var syllable = text2syllable(text), container = target.closest('.col-md-6'),
+        img = container && container.querySelector('.articulatespeech'),
+        svg = container && container.querySelector('.letterformation');
+    if (!syllable || syllable.length !== 3 || syllable.some(function (n) { return n < 0; })) return;
+    renderSound(syllable[0], syllable[1], syllable[2]);
+    if (img) renderSpeech(img, syllable[0], syllable[1], syllable[2]);
+    if (typeof window.renderModuleStageProfiles === 'function') {
+        window.renderModuleStageProfiles(syllable[0], syllable[1], syllable[2]);
+    }
+    if (svg) insertPaths4Syllable(svg, syllable[0], syllable[1], syllable[2]);
+    if (syllable[0] && syllable[1]) playFullSyllable(syllable[0], syllable[1], syllable[2], text);
 });
 
 function code2syllable(char) {
@@ -252,7 +248,7 @@ function code2syllable(char) {
     if (char <  256) { return [0x00, 0x00, char]; }
 }
 
-$(document).ready(function(){
+if (typeof $ === 'function') $(document).ready(function(){
     $(".articulate").click(function() {
         var char = parseInt((this.id).slice(-2),16),
             syllable = code2syllable(char),
