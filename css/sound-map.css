@@ -2004,6 +2004,7 @@ body:is(.lesson-page, .primitive-letters-page) .article .figure:has(> table > tb
   > table > tbody > tr:nth-child(2) > th {
     line-height: 1.3;
     white-space: normal;
+    background: linear-gradient(#cbd5e1, #cbd5e1) top center / calc(100% - 12px) 1px no-repeat;
   }
 }
 
