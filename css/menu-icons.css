@@ -1,0 +1,396 @@
+/* Decorative menu icons retain the visible text and accessible link names. */
+.navbar-nav a[href$="#sessions"]::before,
+.navbar-nav > li > a[href="basic_vowels.html"]::before,
+.navbar-nav > li > a[href="basic_consonants.html"]::before,
+.navbar-nav > li > a[href="primitiveletters.html"]::before,
+.navbar-nav a[href$="#about"]::before,
+.navbar-nav a[href$="#contact"]::before,
+.navbar-nav a[href="contact.html"]::before,
+.hundli-settings-button::before {
+  content: "";
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: .45em;
+  vertical-align: -.15em;
+  background-color: currentColor;
+  -webkit-mask: var(--menu-icon) center / contain no-repeat;
+  mask: var(--menu-icon) center / contain no-repeat;
+}
+
+.navbar-nav a[href$="#sessions"],
+.navbar-nav > li > a[href="basic_vowels.html"],
+.navbar-nav > li > a[href="basic_consonants.html"],
+.navbar-nav > li > a[href="primitiveletters.html"] {
+  --menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 6c-3-3-7-3-10-2v14c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2zm0 0v14'/%3E%3C/svg%3E");
+}
+.navbar-nav a[href$="#about"] {
+  --menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6m0-10v1'/%3E%3C/svg%3E");
+}
+.navbar-nav a[href$="#contact"],
+.navbar-nav a[href="contact.html"] {
+  --menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='2'/%3E%3Cpath d='m3 7 9 7 9-7'/%3E%3C/svg%3E");
+}
+.hundli-settings-button {
+  --menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='9'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E");
+}
+/* Settings on the standalone detailed-notes page. */
+.hundli-settings-fixed {
+  position: fixed;
+  top: 55px;
+  right: 12px;
+  z-index: 1031;
+  list-style: none;
+}
+.hundli-settings-fixed .hundli-settings-button {
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: #263747;
+  color: white;
+  cursor: pointer;
+}
+.hundli-settings-fixed .hundli-settings-panel {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  padding: 8px;
+  min-width: 140px;
+  background: white;
+  border: 1px solid #d7dee8;
+  border-radius: 8px;
+}
+.hundli-settings-fixed .hundli-settings-panel[hidden] { display: none; }
+.hundli-settings-fixed .hundli-lang-option {
+  display: block;
+  width: 100%;
+  background: white;
+  border: 0;
+  padding: 6px;
+  text-align: left;
+}
+.hundli-settings-fixed [aria-checked="true"] { font-weight: bold; }
+
+/* Representative flags for the language picker. The US icon uses a compact 3:2 field. */
+.hundli-lang-option::before {
+  content: "";
+  display: inline-block;
+  width: calc(var(--flag-width, 1.275em) * 1.5);
+  height: 1.275em;
+  margin-right: .6em;
+  vertical-align: -.25em;
+  border: 1px solid rgba(0, 0, 0, .16);
+  border-radius: 2px;
+  background: center / 100% 100% no-repeat;
+}
+.hundli-lang-option[data-lang="en"] { --flag-width: 1.27500em; }
+.hundli-lang-option[data-lang="en"]::before { background-image: url("../images/flags/en.svg"); }
+.hundli-lang-option[data-lang="ko"] { --flag-width: 1.27500em; }
+.hundli-lang-option[data-lang="ko"]::before { background-image: url("../images/flags/ko.svg"); }
+.hundli-lang-option[data-lang="ja"] { --flag-width: 1.27500em; }
+.hundli-lang-option[data-lang="ja"]::before { background-image: url("../images/flags/ja.svg"); }
+.hundli-lang-option[data-lang="es"] { --flag-width: 1.27500em; }
+.hundli-lang-option[data-lang="es"]::before { background-image: url("../images/flags/es.svg"); }
+.hundli-lang-option[data-lang="zh"] { --flag-width: 1.27500em; }
+.hundli-lang-option[data-lang="zh"]::before { background-image: url("../images/flags/zh.svg"); }
+.hundli-lang-option[data-lang="fr"] { --flag-width: 1.27500em; }
+.hundli-lang-option[data-lang="fr"]::before { background-image: url("../images/flags/fr.svg"); }
+.hundli-lang-option[data-lang="de"] { --flag-width: 1.41667em; }
+.hundli-lang-option[data-lang="de"]::before { background-image: url("../images/flags/de.svg"); }
+.hundli-lang-option[data-lang="pt"] { --flag-width: 1.21429em; }
+.hundli-lang-option[data-lang="pt"]::before { background-image: url("../images/flags/pt.svg"); }
+.hundli-lang-option[data-lang="hi"] { --flag-width: 1.27500em; }
+.hundli-lang-option[data-lang="hi"]::before { background-image: url("../images/flags/hi.svg"); }
+.hundli-lang-option[data-lang="ar"] { --flag-width: 1.27500em; }
+.hundli-lang-option[data-lang="ar"]::before { background-image: url("../images/flags/ar.svg"); }
+
+.hundli-lang-option {
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 8px 12px;
+}
+
+/* Size the picker to its longest translated label within the viewport. */
+.hundli-settings .hundli-settings-panel {
+  box-sizing: border-box;
+  width: max-content;
+  min-width: min(220px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.hundli-settings .hundli-lang-option {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  white-space: nowrap;
+}
+.hundli-lang-option::before {
+  flex: none;
+}
+
+/* Shared menu and footer colors keep the lesson content visually distinct. */
+:root {
+  --bar-background: #20394b;
+  --bar-foreground: #edf5f8;
+  --bar-muted: #c5d8e2;
+  --bar-hover: #315569;
+  --bar-accent: #83d5d0;
+}
+
+.navbar.navbar-inverse {
+  background: var(--bar-background);
+  border: 0;
+  border-bottom: 1px solid #527486;
+  box-shadow: 0 2px 8px rgba(24, 47, 63, .16);
+}
+
+.navbar.navbar-inverse .navbar-brand,
+.navbar.navbar-inverse .navbar-nav > li > a,
+.navbar .hundli-settings-button {
+  color: var(--bar-foreground);
+  font-family: 'Lato', Calibri, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+
+.navbar.navbar-inverse .navbar-nav > li > a:hover,
+.navbar.navbar-inverse .navbar-nav > li > a:focus,
+.navbar.navbar-inverse .navbar-nav > .active > a,
+.navbar .hundli-settings-button:hover,
+.navbar .hundli-settings-button:focus-visible {
+  color: #fff;
+  background: var(--bar-hover);
+  text-decoration: none;
+}
+
+.navbar a:focus-visible,
+.navbar button:focus-visible,
+#footer_pane a:focus-visible {
+  outline: 2px solid var(--bar-accent);
+  outline-offset: -2px;
+}
+
+.navbar.navbar-inverse .navbar-toggle {
+  border-color: #66899a;
+}
+
+.navbar.navbar-inverse .navbar-toggle:hover,
+.navbar.navbar-inverse .navbar-toggle:focus {
+  background: var(--bar-hover);
+}
+
+.navbar.navbar-inverse .navbar-toggle .icon-bar {
+  background: var(--bar-foreground);
+}
+
+.navbar-inverse .navbar-collapse,
+.navbar-inverse .navbar-form {
+  border-color: #527486;
+}
+
+#footer_pane {
+  background: var(--bar-background);
+  color: var(--bar-muted);
+  border-top: 2px solid #527486;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#footer_pane .row { margin: 0; }
+#footer_pane p { margin: 0; }
+#footer_pane a { color: var(--bar-foreground); }
+
+@media (max-width: 767px) {
+  .navbar.navbar-inverse .navbar-nav > li > a,
+  .navbar .hundli-settings-button {
+    min-height: 44px;
+  }
+  /* Anchor the expanded navigation to the hamburger's right edge. */
+  .navbar .navbar-collapse {
+    position: absolute;
+    top: 50px;
+    right: 30px;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100vw - 45px);
+    max-height: calc(100vh - 50px);
+    padding: 4px;
+    border: 1px solid #527486;
+    border-radius: 8px;
+    background: var(--bar-background);
+  }
+  .navbar .navbar-collapse.in { overflow-y: auto; }
+  .navbar .navbar-collapse .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    float: none;
+    margin: 0;
+  }
+  .navbar .navbar-collapse .navbar-nav > li > a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Split Sessions navigation keeps the page link and menu toggle independent. */
+.navbar .sessions-nav {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+.navbar .sessions-nav > a { padding-right: 6px; }
+.sessions-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--bar-foreground);
+  cursor: pointer;
+}
+.sessions-toggle:hover, .sessions-toggle:focus-visible {
+  background: var(--bar-hover);
+  color: #fff;
+}
+.sessions-caret {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid currentColor;
+}
+.sessions-toggle[aria-expanded="true"] .sessions-caret { transform: rotate(180deg); }
+.sessions-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1030;
+  width: max-content;
+  max-width: min(320px, 90vw);
+  max-height: calc(100vh - 70px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid #d7dee8;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(28, 36, 48, .18);
+}
+.sessions-menu[hidden] { display: none; }
+.sessions-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: #20394b;
+  font: 700 14px/1.4 Arial, sans-serif;
+  text-decoration: none;
+}
+.sessions-menu a:hover, .sessions-menu a:focus-visible {
+  background: #e8f1f6;
+  color: #153346;
+}
+.sessions-icon {
+  display: flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+.sessions-icon img { display: block; width: 32px; height: 32px; object-fit: contain; margin: 0 !important; }
+.sessions-icon table {
+  display: grid;
+  grid-template-columns: repeat(3, 10px);
+  gap: 1px;
+  width: 32px;
+  line-height: 0;
+}
+.sessions-icon tbody, .sessions-icon tr { display: contents; }
+.sessions-icon td { padding: 0; }
+.sessions-icon table img { width: 10px; height: 10px !important; }
+@media (max-width: 767px) {
+  .navbar .sessions-nav { flex-wrap: wrap; }
+  .sessions-toggle { min-width: 44px; min-height: 44px; }
+  .sessions-menu {
+    position: static;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: none;
+    max-height: 50vh;
+    box-shadow: none;
+  }
+}
+
+/* Keep every option visible on small screens, including short landscape views. */
+@media (max-width: 767px), (max-height: 500px) {
+  .sessions-menu,
+  .hundli-settings .hundli-settings-panel {
+    position: fixed;
+    top: 52px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    box-sizing: border-box;
+    width: min(640px, calc(100vw - 16px));
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    z-index: 1035;
+  }
+  .sessions-menu[hidden],
+  .hundli-settings .hundli-settings-panel[hidden] {
+    display: none;
+  }
+  .sessions-menu a,
+  .hundli-settings .hundli-lang-option {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .sessions-menu a { padding: 4px 6px; gap: 6px; }
+  .hundli-settings .hundli-lang-option { padding: 4px 6px; }
+  .hundli-settings .hundli-settings-heading { display: none; }
+}
+@media (max-height: 350px) {
+  .sessions-menu,
+  .hundli-settings .hundli-settings-panel { top: 4px; }
+}
+@media (min-width: 480px) and (max-width: 767px),
+       (min-width: 480px) and (max-height: 500px) {
+  .sessions-menu,
+  .hundli-settings .hundli-settings-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 650px) and (max-width: 767px),
+       (min-width: 650px) and (max-height: 500px) {
+  .sessions-menu,
+  .hundli-settings .hundli-settings-panel {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-height: 350px) {
+  .sessions-menu,
+  .hundli-settings .hundli-settings-panel {
+    gap: 0;
+    padding: 4px;
+  }
+}

@@ -1,0 +1,131 @@
+/* The contact page shares the site navigation and typography. */
+#contact_pane.contact-page {
+  background: #f1f5f9;
+  color: #172b42;
+  padding: clamp(24px, 5vw, 64px) 16px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 64px);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.contact-heading h1 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.contact-heading p {
+  margin: 0;
+  color: #42566e;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.contact-heading h2 {
+  margin: 24px 0 12px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.contact-inquiries {
+  display: grid;
+  gap: 14px;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
+.contact-inquiries span {
+  display: block;
+  color: #42566e;
+}
+
+.contact-form {
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(23, 43, 66, 0.08);
+}
+
+.contact-form h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #172b42;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.contact-form h2 svg {
+  flex: none;
+  color: #2457a7;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  color: #172b42;
+  font-weight: 700;
+  text-align: start;
+}
+
+.contact-form input:not([type="hidden"]):not([type="checkbox"]),
+.contact-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: #fff;
+  color: #172b42;
+  font: inherit;
+  font-weight: 400;
+}
+
+.contact-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.contact-form :is(input, textarea, button):focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.contact-form button {
+  justify-self: start;
+  padding: 11px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: #2457a7;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background: #193e7b;
+}
+
+.contact-honeypot {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,2077 @@
+.sound-map {
+    margin: 1.5em auto 2em;
+    max-width: 1000px;
+    padding: 1.5em;
+    border: 1px solid #e3d6cf;
+    border-radius: 12px;
+    background: #fff;
+    color: #37312e;
+    text-align: left;
+    box-shadow: 0 8px 24px rgba(62, 39, 29, .08);
+}
+.article .table { background-color: transparent; }
+.article .table td,
+.article .table th { background-color: #fffaf0; border-color: #ded6c9; transition: background-color .18s ease; }
+.article .table thead th { background-color: #f1e8d8; }
+.article .table td:hover,
+.article .table th:hover { background-color: #e7eff5; }
+.table-hangul-glyphs { position: relative; display: inline-flex; min-height: 1.8em; align-items: center; justify-content: center; gap: .04em; vertical-align: middle; }
+.table-hangul-svg { display: inline-block; width: 1.8em; height: 1.8em; overflow: visible; fill: none; stroke: #020202; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.hangul-copy-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    user-select: text;
+    -webkit-user-select: text;
+    white-space: nowrap;
+    cursor: text;
+}
+.table-hangul-glyphs > svg { pointer-events: none; user-select: none; }
+
+.sound-map h2 { margin-top: 0; text-align: center; }
+.sound-map-intro { max-width: 650px; margin: 0 auto 1.25em; text-align: center; }
+.sound-map-stage-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 760px; margin: 0 auto 1.5em; }
+.sound-map-stage-list { display: flex; flex-direction: column; max-width: 100%; }
+.sound-map-stage { display: grid; grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid #e7e1de; }
+.sound-map-stage[data-stage="opening"] { order: 1; }
+.sound-map-stage[data-stage="lasting"] { order: 2; }
+.sound-map-stage[data-stage="closing"] { order: 3; }
+.sound-map-stage:last-child { border-bottom: 0; }
+.sound-map-stage-letters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sound-map-stage-list .sound-map-letter,
+.sound-map-stage-list .sound-map-letter-disabled { border: 1px solid transparent; border-radius: 0; background: transparent; box-shadow: none; }
+.sound-map-stage-list .sound-map-letter:hover { border-color: transparent; box-shadow: none; }
+.sound-map-stage-list .sound-map-letter[aria-pressed="true"] { border-color: transparent; background: transparent; }
+.sound-map-letter { display: grid; grid-template-columns: 1fr; align-content: center; align-items: center; gap: 2px; min-height: 94px; padding: 8px; }
+.sound-map-letter .sound-glyph { font-size: 1.8em; }
+.sound-map-stage-list .sound-glyph { position: relative; display: block; width: 92px; height: 92px; margin: 0 auto; font-size: 0; transform: scale(1.2); transform-origin: center; }
+.sound-letter-pattern { position: absolute; inset: -18px; width: calc(100% + 36px); height: calc(100% + 36px); opacity: .25; }
+.sound-letter-svg { position: absolute; left: 50%; display: block; width: 90px; height: 90px; margin: 0; fill: none; stroke-linecap: round; stroke-linejoin: round; transform: translate(-50%, -50%); }
+.sound-letter-outline { stroke: #fff; stroke-width: 12; }
+.sound-letter-ink { stroke: #151515; stroke-width: 6; }
+.sound-map-letter-no-closing { position: relative; }
+.sound-card-cross { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sound-card-cross-outline { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; }
+.sound-card-cross-ink { fill: none; stroke: #d71920; stroke-width: 4; stroke-linecap: round; }
+.sound-map-stage[data-stage="opening"] .sound-letter-svg { top: 42%; }
+.sound-map-stage[data-stage="lasting"] .sound-letter-svg { top: 50%; }
+.sound-map-stage[data-stage="closing"] .sound-letter-svg { top: 127%; left: 50%; }
+.sound-map-letter .sound-cue { margin-top: 0; font-size: .78em; }
+.sound-map-letter-disabled { display: grid; grid-template-columns: 1fr; align-content: center; align-items: center; gap: 2px; min-height: 94px; padding: 8px; border: 1px dashed #c9bdb6; border-radius: 10px; color: #776a63; text-align: center; }
+.sound-map-letter-disabled .sound-glyph { font-size: 1.8em; }
+.sound-map-letter-disabled .sound-cue { font-size: .78em; }
+.sound-map-profile { margin: 0; padding: 12px; border-radius: 10px; background: #fffaf7; text-align: center; }
+.sagittal-profile { position: relative; width: 100%; max-width: 200px; aspect-ratio: 157.6 / 120.4; margin: 0 auto; background: url('../images/nasaltract.svg') center / 100% 100% no-repeat; }
+.primitive-letters-page .sagittal-profile { aspect-ratio: 200 / 168; background-size: 100% auto; background-position: center; }
+.sagittal-profile.profile-left { transform: scaleX(-1); }
+.sound-map-articulation { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sound-map-profile figcaption { margin-top: 8px; color: #776a63; font-size: .85em; }
+.sound-map-letter-area { min-width: 0; }
+.sound-map-group + .sound-map-group { margin-top: 1.25em; }
+.sound-map-group h3 { margin: 0 0 .6em; color: #5f3324; text-align: center; font-size: 1.15em; }
+.sound-map-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; }
+.sound-card {
+    min-height: 150px;
+    padding: 12px;
+    border: 1px solid #e7e1de;
+    border-radius: 10px;
+    background: #fffaf7;
+    color: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.sound-card:hover, .sound-card:focus-visible { transform: translateY(-2px); border-color: #bb765c; box-shadow: 0 5px 14px rgba(62, 39, 29, .12); outline: none; }
+.sound-card[aria-pressed="true"] { border: 2px solid #a85435; background: #fff2eb; }
+.sound-glyph { display: block; font-size: 2.6em; line-height: 1.2; color: #7b321c; }
+.sound-cue { display: block; margin-top: 6px; font-size: .95em; }
+.sound-listen { display: block; margin-top: 8px; color: #776a63; font-size: .82em; }
+.sound-map-status { min-height: 1.4em; margin: 1em 0 0; text-align: center; color: #61524b; }
+@media (prefers-reduced-motion: reduce) { .sound-card { transition: none; } }
+@media (max-width: 600px) {
+    .sound-map-stage-row { gap: 6px; }
+    .sound-map-profile { padding: 6px; }
+    .sound-map-profile figcaption { font-size: .75em; }
+    .sound-map-stage-list .sound-map-stage { grid-template-columns: 1fr; gap: 8px; }
+    .sound-map-stage-letters { gap: 4px; }
+    .sound-map-letter, .sound-map-letter-disabled { grid-template-columns: 1fr; gap: 0; min-height: 90px; padding: 4px; }
+    .sound-map-stage-list .sound-glyph { width: 82px; height: 82px; }
+    .sound-letter-pattern { inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); }
+    .sound-letter-svg { width: 72px; height: 72px; }
+    .sound-letter-outline { stroke-width: 11; }
+    .sound-letter-ink { stroke-width: 5.5; }
+    .sound-map-stage[data-stage="closing"] .sound-letter-svg { top: 140%; }
+}
+
+
+/* Reflow each primitive articulation profile and its three letters together. */
+@media (max-width: 1199px) {
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .primitive-letters-page .sound-map-stage-letters { display: contents; }
+}
+@media (max-width: 480px) {
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* Keep each primitive pattern inside its own card. */
+.primitive-letters-page .sound-map-stage-letters { gap: 16px; }
+.primitive-letters-page .sound-map-stage-list .sound-map-letter,
+.primitive-letters-page .sound-map-stage-list .sound-map-letter-disabled {
+    min-width: 0;
+    min-height: 184px;
+    padding: 8px;
+}
+.primitive-letters-page .sound-map-stage-list .sound-glyph {
+    width: min(100%, 168px);
+    height: auto;
+    aspect-ratio: 1;
+    transform: none;
+}
+.primitive-letters-page .sound-map-stage-list .sound-letter-pattern {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.primitive-letters-page .sound-map-stage-list .sound-letter-svg {
+    width: 64%;
+    height: 64%;
+}
+.primitive-letters-page .sound-map-stage[data-stage="closing"] .sound-letter-svg {
+    left: 50%;
+    top: 82%;
+    width: 64%;
+    height: 25.6%;
+}
+@media (max-width: 1199px) {
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage { gap: 16px; }
+}
+
+.primitive-letters-page .sound-map-stage[data-stage="opening"] .sound-letter-svg {
+    left: 50%;
+    top: 16%;
+    width: 64%;
+    height: 25.6%;
+}
+
+.primitive-letters-page .sound-map-stage-list .sound-letter-svg {
+    width: 80%;
+    height: 80%;
+}
+.primitive-letters-page .sound-map-stage[data-stage="opening"] .sound-letter-svg,
+.primitive-letters-page .sound-map-stage[data-stage="closing"] .sound-letter-svg {
+    width: 70%;
+    height: 28%;
+}
+
+
+.primitive-letters-page .sound-map-stage-list .sound-letter-svg.sound-letter-vertical {
+    width: 100%;
+    height: 100%;
+}
+
+/* Match the letter-formation SVG stroke style used throughout the lessons. */
+.primitive-letters-page .sound-map-stage-list .sound-letter-ink {
+    stroke: #020202;
+    stroke-width: 6.5px;
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.primitive-letters-page .sound-map-stage-list .sound-letter-outline { stroke: none; }
+
+/* Enlarge the opening and closing glyphs within their lobes. */
+.primitive-letters-page .sound-map-stage[data-stage="opening"] .sound-letter-svg,
+.primitive-letters-page .sound-map-stage[data-stage="closing"] .sound-letter-svg {
+    width: 80%;
+    height: 32%;
+}
+
+.primitive-letters-page .sound-letter-dot .sound-letter-ink { fill: #020202; }
+
+
+@media (max-width: 1199px) {
+    .primitive-letters-page .sound-map-stage-list .sound-glyph {
+        width: min(100%, 200px);
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-map-letter,
+    .primitive-letters-page .sound-map-stage-list .sound-map-letter-disabled {
+        min-height: 216px;
+    }
+}
+
+
+@media (max-width: 1199px) {
+    .primitive-letters-page .sound-map-stage-list {
+        overflow-x: auto;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage {
+        grid-template-columns: repeat(2, minmax(200px, 1fr));
+        min-width: 416px;
+        gap: 16px;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-map-profile,
+    .primitive-letters-page .sound-map-stage-list .sound-map-letter,
+    .primitive-letters-page .sound-map-stage-list .sound-map-letter-disabled {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-glyph {
+        width: 200px;
+        height: 200px;
+    }
+}
+@media (max-width: 480px) {
+    .primitive-letters-page .sound-map { padding: 8px; }
+}
+
+
+@media (max-width: 640px) {
+    .primitive-letters-page .sound-map-stage-list {
+        overflow-x: visible;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage {
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-glyph {
+        width: min(100%, 200px);
+        height: auto;
+    }
+}
+
+
+@media (max-width: 1199px) {
+    .primitive-letters-page .sound-map-stage-list {
+        overflow-x: auto;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-glyph {
+        width: 200px;
+        height: 200px;
+        min-width: 200px;
+        min-height: 200px;
+        flex: none;
+    }
+}
+@media (max-width: 640px) {
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage {
+        min-width: 200px;
+    }
+}
+
+
+/* Preserve full-size canvases at every breakpoint. */
+.primitive-letters-page .sound-map-stage-list {
+    overflow-x: auto;
+}
+.primitive-letters-page .sound-map-stage-list .sound-glyph {
+    width: 200px;
+    height: 200px;
+    min-width: 200px;
+    min-height: 200px;
+    flex: none;
+}
+@media (min-width: 1200px) {
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage {
+        grid-template-columns: 216px minmax(680px, 1fr);
+        gap: 16px;
+        min-width: 912px;
+    }
+    .primitive-letters-page .sound-map-stage-letters {
+        grid-template-columns: repeat(3, minmax(216px, 1fr));
+        gap: 16px;
+    }
+}
+@media (min-width: 641px) and (max-width: 1199px) {
+    .primitive-letters-page .sound-map-stage-letters { display: contents; }
+}
+
+.primitive-letters-page .sound-glyph .sound-card-cross { overflow: hidden; clip-path: circle(50%); }
+
+/* Primitive Letters: guided first lesson for absolute beginners.
+   One focus at a time, clean background, stage colors only. */
+body.primitive-letters-page {
+    background: #f7f9fc;
+    color: #1c2430;
+}
+.primitive-letters-page .lesson-lead {
+    max-width: 680px;
+    margin: 6px 0 0;
+    font-size: 1.15em;
+    line-height: 1.55;
+    text-align: left;
+}
+.primitive-letters-page .lesson-step-heading { margin-top: 10px; }
+.primitive-letters-page .lesson-step-label {
+    margin: 0 0 4px;
+    color: #2563eb;
+    font-size: .85em;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-align: left;
+    text-transform: uppercase;
+}
+.primitive-letters-page .lesson-heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 22px 0 16px;
+}
+.primitive-letters-page .lesson-heading-text {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+.primitive-letters-page .lesson-heading-text h1,
+.primitive-letters-page .lesson-heading-text h4 {
+    margin: 0;
+    text-align: left;
+}
+.primitive-letters-page .lesson-help { display: contents; }
+.primitive-letters-page .lesson-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid #d7dee8;
+    border-radius: 999px;
+    background: #fff;
+    color: #2563eb;
+    cursor: pointer;
+}
+.primitive-letters-page .lesson-icon:hover,
+.primitive-letters-page .lesson-icon:focus-visible {
+    border-color: #2563eb;
+    background: #e8f0fe;
+}
+.primitive-letters-page .lesson-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.primitive-letters-page .lesson-bubble {
+    position: relative;
+    flex-basis: 100%;
+    max-width: 560px;
+    margin: 4px auto 0 0;
+    padding: 14px 18px;
+    border: 1px solid #d7dee8;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(28, 36, 48, .08);
+    font-size: 1.05em;
+    line-height: 1.55;
+    text-align: left;
+}
+.primitive-letters-page .lesson-bubble::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 24px;
+    width: 12px;
+    height: 12px;
+    border-top: 1px solid #d7dee8;
+    border-left: 1px solid #d7dee8;
+    background: #fff;
+    transform: rotate(45deg);
+}
+.primitive-letters-page .lesson-bubble[hidden] { display: none; }
+.primitive-letters-page .sound-map {
+    border-color: #d7dee8;
+    background: #fff;
+    color: #1c2430;
+    box-shadow: 0 8px 24px rgba(28, 36, 48, .08);
+}
+.primitive-letters-page .sound-map-profile { background: #f7f9fc; }
+.primitive-letters-page .sound-map-profile figcaption { color: #475569; }
+.primitive-letters-page .sound-map-stage { border-bottom-color: #e2e8f0; }
+/* One table format for every table on this page: gray heading cells
+   (top row, corner, and row labels), white study cells, same borders,
+   padding, alignment, and hover, so nothing distracts from the letters. */
+.primitive-letters-page .article .table td,
+.primitive-letters-page .article .table th {
+    padding: 10px 8px;
+    border: 1px solid #d7dee8;
+    background-color: #fff;
+    text-align: center;
+    vertical-align: middle;
+}
+.primitive-letters-page .article .table thead th,
+.primitive-letters-page .article .table thead td,
+.primitive-letters-page .article .table tbody th,
+.primitive-letters-page .article .table td.doubleright {
+    background-color: #eef2f7;
+    font-weight: 700;
+}
+.primitive-letters-page .article .table td:hover,
+.primitive-letters-page .article .table th:hover { background-color: #e8f0fe; }
+.primitive-letters-page td.diagonalRising {
+    background: linear-gradient(to right bottom, #eef2f7 0%, #eef2f7 49%, #cbd5e1 50%, #cbd5e1 51%, #eef2f7 51.1%, #eef2f7 100%);
+}
+.primitive-letters-page td.diagonalFalling {
+    background: linear-gradient(to right top, #eef2f7 0%, #eef2f7 49%, #cbd5e1 50%, #cbd5e1 51%, #eef2f7 51.1%, #eef2f7 100%);
+}
+.primitive-letters-page .article .table thead td.diagonalRising:hover,
+.primitive-letters-page .article .table thead td.diagonalFalling:hover {
+    background-color: #e8f0fe;
+}
+@media (max-width: 600px) {
+    .primitive-letters-page .lesson-lead { font-size: 1.05em; }
+    .primitive-letters-page .lesson-heading-text h1 { font-size: 28px; }
+}
+
+/* The Step 2 heading in the page replaces the panel's own title. */
+body.primitive-letters-page #sound-map-title {
+  display: none;
+}
+
+/* No figure or table numbers on this beginner page: component.css and
+   default.css prefix captions with a counter ("Fig. 1 - ", "Table 1 - "). */
+.primitive-letters-page .figure figcaption::before,
+.primitive-letters-page .table caption::before {
+    content: none;
+}
+
+/* Figures match the rest of this page (sound-map card, tables, bubble):
+   same border, radius, shadow, and gray caption bar instead of the
+   salmon border/caption from component.css. */
+.primitive-letters-page .figure {
+    padding: 16px;
+    border: 1px solid #d7dee8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(28, 36, 48, .08);
+}
+.primitive-letters-page .figure figcaption {
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #eef2f7;
+    color: #475569;
+    font-size: .85em;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* Hundli pattern canvas a bit smaller (200px -> 160px) so it sits
+   comfortably with the profile and cards; pattern and letter scale
+   together, so their alignment is unchanged. */
+.primitive-letters-page .sound-map-stage-list .sound-glyph {
+    width: min(100%, 160px);
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1;
+}
+.primitive-letters-page .sound-map-stage-list .sound-map-letter,
+.primitive-letters-page .sound-map-stage-list .sound-map-letter-disabled {
+    min-height: 176px;
+}
+
+/* Opening / Lasting / Closing sound are the titles of their groups:
+   centered at the top of each section, over the whole group width,
+   instead of a small caption under the side-view profile. The profile
+   itself keeps its size; only its caption moves up. */
+.primitive-letters-page .sound-map-stage-list .sound-map-stage {
+    position: relative;
+    padding-top: 48px;
+}
+.primitive-letters-page .sound-map-stage-list .sound-map-profile figcaption {
+    position: absolute;
+    top: 14px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    color: #1c2430;
+    font-size: 1.15em;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Section titles centered like the Opening / Lasting / Closing group
+   titles: page title, See the shapes, Tap each sound, Primitive
+   Syllables, table titles, and Letter Names. The speaker and
+   speech-bubble icons stay immediately after the title text, and
+   the whole title-plus-icons group is centered. */
+.primitive-letters-page .lesson-heading-row {
+    justify-content: center;
+}
+.primitive-letters-page .lesson-heading-text h1,
+.primitive-letters-page .lesson-heading-text h4,
+.primitive-letters-page .lesson-step-label,
+.primitive-letters-page .lesson-lead {
+    text-align: center;
+}
+.primitive-letters-page .lesson-lead {
+    margin-left: auto;
+    margin-right: auto;
+}
+.primitive-letters-page .lesson-bubble {
+    margin-left: auto;
+    margin-right: auto;
+}
+.primitive-letters-page .lesson-bubble::before {
+    left: calc(50% - 6px);
+}
+
+/* Every title on this page centered at any width: Primitive Letters,
+   See the shapes, Tap each sound, Primitive Syllables, the table
+   titles, Letter Names, Vowel/Consonant Names. Heading rows span
+   their full column so centering is against the whole section, not
+   the title's own width; Tap each sound additionally matches the
+   sound-map panel width below it (max-width 1000px, centered), so
+   the title sits centered over its group instead of detached at
+   the left of the wider container. */
+body.primitive-letters-page .lesson-heading-row {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+}
+body.primitive-letters-page .lesson-heading-text {
+    flex: 0 1 auto;
+    text-align: center;
+}
+body.primitive-letters-page #step-sounds .lesson-heading-row {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+body.primitive-letters-page .col-md-6 > h4 {
+    text-align: center;
+}
+
+/* Comfortable, even vertical rhythm around Tap each sound and its
+   Opening / Lasting / Closing groups: the same generous gap above
+   each group title and below each group, matching the spacing of
+   the other sections instead of crowding the titles. */
+body.primitive-letters-page #step-sounds .lesson-heading-row {
+    margin-bottom: 24px;
+}
+.primitive-letters-page .sound-map-stage-list .sound-map-stage {
+    padding-top: 68px;
+    padding-bottom: 32px;
+}
+.primitive-letters-page .sound-map-stage-list .sound-map-profile figcaption {
+    top: 24px;
+}
+.primitive-letters-page .sound-map-stage-list .sound-map-stage:last-child {
+    padding-bottom: 12px;
+}
+
+/* Tap each sound columns hug their content instead of stretching to
+   fill the panel, which left a needlessly wide gap between columns
+   in both the 4-column and 2-column layouts. Fixed 216px columns
+   with a small gap, the whole group centered; the profile keeps
+   its size. The 1-column layout is unchanged. */
+@media (min-width: 1200px) {
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage {
+        grid-template-columns: 216px auto;
+        gap: 8px;
+        justify-content: center;
+    }
+    .primitive-letters-page .sound-map-stage-letters {
+        grid-template-columns: repeat(3, 216px);
+        gap: 8px;
+    }
+}
+@media (min-width: 641px) and (max-width: 1199px) {
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage {
+        grid-template-columns: repeat(2, 216px);
+        gap: 8px;
+        justify-content: center;
+    }
+}
+
+/* Overall tighter whitespace on this page: section, panel, figure,
+   table, and card spacing trimmed consistently, titles still
+   centered, nothing cramped. The articulation profile size and
+   canvas are untouched. */
+.primitive-letters-page .container { padding-bottom: 12px; }
+.primitive-letters-page .title-row { margin-bottom: 8px; }
+.primitive-letters-page .lesson-step-heading { margin-top: 4px; }
+.primitive-letters-page .lesson-heading-row { margin: 14px 0 10px; }
+body.primitive-letters-page #step-sounds .lesson-heading-row {
+    margin-bottom: 14px;
+}
+.primitive-letters-page .lesson-bubble { padding: 12px 16px; }
+.primitive-letters-page .sound-map {
+    margin: 12px auto 16px;
+    padding: 16px;
+}
+.primitive-letters-page .sound-map-stage-list .sound-map-stage {
+    padding-top: 56px;
+    padding-bottom: 20px;
+}
+.primitive-letters-page .sound-map-stage-list .sound-map-profile figcaption {
+    top: 16px;
+}
+.primitive-letters-page .sound-map-stage-list .sound-map-stage:last-child {
+    padding-bottom: 8px;
+}
+.primitive-letters-page .sound-map-group + .sound-map-group {
+    margin-top: 14px;
+}
+.primitive-letters-page .sound-map-grid { gap: 8px; }
+.primitive-letters-page .sound-card {
+    min-height: 132px;
+    padding: 10px;
+}
+.primitive-letters-page .figure { padding: 12px; }
+.primitive-letters-page .figure figcaption {
+    margin-top: 8px;
+    padding: 6px 10px;
+}
+.primitive-letters-page .article .table { margin: 0 auto 12px; }
+.primitive-letters-page .article .table td,
+.primitive-letters-page .article .table th { padding: 8px 6px; }
+.primitive-letters-page .table caption { padding: 6px; }
+@media (max-width: 600px) {
+    .primitive-letters-page .lesson-heading-row { margin: 10px 0 8px; }
+    .primitive-letters-page .sound-map { padding: 12px; }
+    .primitive-letters-page .figure { padding: 10px; }
+}
+
+/* Group canvas (Opening / Lasting / Closing containers) a bit
+   tighter inside: less padding above and below the content and
+   inside the letter cards, titles still centered at the top of
+   each group and groups still clearly separated by their divider.
+   The articulation profile size and canvas are untouched. */
+.primitive-letters-page .sound-map-stage-list .sound-map-stage {
+    padding-top: 44px;
+    padding-bottom: 14px;
+}
+.primitive-letters-page .sound-map-stage-list .sound-map-profile figcaption {
+    top: 10px;
+}
+.primitive-letters-page .sound-map-stage-list .sound-map-stage:last-child {
+    padding-bottom: 4px;
+}
+.primitive-letters-page .sound-map-stage-list .sound-map-letter,
+.primitive-letters-page .sound-map-stage-list .sound-map-letter-disabled {
+    min-height: 168px;
+    padding: 4px;
+}
+
+/* Speech Production / Letter Formation figure canvases: the table
+   inside each figure added its own padding and bottom margin on top
+   of the figure padding, so the top and especially bottom whitespace
+   were wider than the left and right. Removing the inner table
+   padding/margin and trimming the first/last row cell padding makes
+   the top and bottom match the sides. Captions and titles unchanged;
+   the articulation profile size and canvas are untouched. */
+.primitive-letters-page .figure.figure-center:not(.nature-sound-figure) {
+    margin-bottom: 12px;
+}
+.primitive-letters-page .figure.figure-center:not(.nature-sound-figure) .table {
+    margin: 0 auto;
+    padding: 0;
+}
+.primitive-letters-page .figure.figure-center:not(.nature-sound-figure) .table > tbody > tr:first-child > td {
+    padding-top: 6px;
+}
+.primitive-letters-page .figure.figure-center:not(.nature-sound-figure) .table > tbody > tr:last-child > th {
+    padding-bottom: 6px;
+}
+
+/* Single primitive consonants in table headings (square, triangle,
+   circle) are drawn in the opening position at the top of their
+   square SVG canvas, so they sat toward the top of the heading cell
+   even though the cell itself is vertically centered. Shift the
+   drawing down to the cell center; the closing forms, drawn at the
+   bottom of the canvas, shift up the same way. Vowel headings and
+   full syllables already fill the canvas and are unchanged. */
+.primitive-letters-page .article .table th .syltab[aria-label="ㅁ"] .table-hangul-svg,
+.primitive-letters-page .article .table th .syltab[aria-label="ㅅ"] .table-hangul-svg,
+.primitive-letters-page .article .table th .syltab[aria-label="ㅇ"] .table-hangul-svg {
+    transform: translateY(31%);
+}
+.primitive-letters-page .article .table th .syltab[aria-label="ᆷ"] .table-hangul-svg,
+.primitive-letters-page .article .table th .syltab[aria-label="ᆺ"] .table-hangul-svg {
+    transform: translateY(-31%);
+}
+
+/* Same lesson format on every module page (lesson-page), matching
+   Primitive Letters: centered titles, icons after the title, unified
+   tables and figures, tight whitespace, no figure/table numbers.
+   The articulation profile size and canvas are untouched. */
+/* Primitive Letters: guided first lesson for absolute beginners.
+   One focus at a time, clean background, stage colors only. */
+body.lesson-page {
+    background: #f7f9fc;
+    color: #1c2430;
+}
+.lesson-page .lesson-lead {
+    max-width: 680px;
+    margin: 6px 0 0;
+    font-size: 1.15em;
+    line-height: 1.55;
+    text-align: left;
+}
+.lesson-page .lesson-step-heading { margin-top: 10px; }
+.lesson-page .lesson-step-label {
+    margin: 0 0 4px;
+    color: #2563eb;
+    font-size: .85em;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-align: left;
+    text-transform: uppercase;
+}
+.lesson-page .lesson-heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 22px 0 16px;
+}
+.lesson-page .lesson-heading-text {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+.lesson-page .lesson-heading-text h1,
+.lesson-page .lesson-heading-text h4 {
+    margin: 0;
+    text-align: left;
+}
+.lesson-page .lesson-help { display: contents; }
+.lesson-page .lesson-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid #d7dee8;
+    border-radius: 999px;
+    background: #fff;
+    color: #2563eb;
+    cursor: pointer;
+}
+.lesson-page .lesson-icon:hover,
+.lesson-page .lesson-icon:focus-visible {
+    border-color: #2563eb;
+    background: #e8f0fe;
+}
+.lesson-page .lesson-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.lesson-page .lesson-bubble {
+    position: relative;
+    flex-basis: 100%;
+    max-width: 560px;
+    margin: 4px auto 0 0;
+    padding: 14px 18px;
+    border: 1px solid #d7dee8;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(28, 36, 48, .08);
+    font-size: 1.05em;
+    line-height: 1.55;
+    text-align: left;
+}
+.lesson-page .lesson-bubble::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 24px;
+    width: 12px;
+    height: 12px;
+    border-top: 1px solid #d7dee8;
+    border-left: 1px solid #d7dee8;
+    background: #fff;
+    transform: rotate(45deg);
+}
+.lesson-page .lesson-bubble[hidden] { display: none; }
+.lesson-page .sound-map {
+    border-color: #d7dee8;
+    background: #fff;
+    color: #1c2430;
+    box-shadow: 0 8px 24px rgba(28, 36, 48, .08);
+}
+.lesson-page .sound-map-profile { background: #f7f9fc; }
+.lesson-page .sound-map-profile figcaption { color: #475569; }
+.lesson-page .sound-map-stage { border-bottom-color: #e2e8f0; }
+/* One table format for every table on this page: gray heading cells
+   (top row, corner, and row labels), white study cells, same borders,
+   padding, alignment, and hover, so nothing distracts from the letters. */
+.lesson-page .article .table td,
+.lesson-page .article .table th {
+    padding: 10px 8px;
+    border: 1px solid #d7dee8;
+    background-color: #fff;
+    text-align: center;
+    vertical-align: middle;
+}
+.lesson-page .article .table thead th,
+.lesson-page .article .table thead td,
+.lesson-page .article .table tbody th,
+.lesson-page .article .table td.doubleright {
+    background-color: #eef2f7;
+    font-weight: 700;
+}
+.lesson-page .article .table td:hover,
+.lesson-page .article .table th:hover { background-color: #e8f0fe; }
+.lesson-page td.diagonalRising {
+    background: linear-gradient(to right bottom, #eef2f7 0%, #eef2f7 49%, #cbd5e1 50%, #cbd5e1 51%, #eef2f7 51.1%, #eef2f7 100%);
+}
+.lesson-page td.diagonalFalling {
+    background: linear-gradient(to right top, #eef2f7 0%, #eef2f7 49%, #cbd5e1 50%, #cbd5e1 51%, #eef2f7 51.1%, #eef2f7 100%);
+}
+.lesson-page .article .table thead td.diagonalRising:hover,
+.lesson-page .article .table thead td.diagonalFalling:hover {
+    background-color: #e8f0fe;
+}
+@media (max-width: 600px) {
+    .lesson-page .lesson-lead { font-size: 1.05em; }
+    .lesson-page .lesson-heading-text h1 { font-size: 28px; }
+}
+
+/* The Step 2 heading in the page replaces the panel's own title. */
+body.lesson-page #sound-map-title {
+  display: none;
+}
+
+/* No figure or table numbers on this beginner page: component.css and
+   default.css prefix captions with a counter ("Fig. 1 - ", "Table 1 - "). */
+.lesson-page .figure figcaption::before,
+.lesson-page .table caption::before {
+    content: none;
+}
+
+/* Figures match the rest of this page (sound-map card, tables, bubble):
+   same border, radius, shadow, and gray caption bar instead of the
+   salmon border/caption from component.css. */
+.lesson-page .figure {
+    padding: 16px;
+    border: 1px solid #d7dee8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(28, 36, 48, .08);
+}
+.lesson-page .figure figcaption {
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #eef2f7;
+    color: #475569;
+    font-size: .85em;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* Hundli pattern canvas a bit smaller (200px -> 160px) so it sits
+   comfortably with the profile and cards; pattern and letter scale
+   together, so their alignment is unchanged. */
+.lesson-page .sound-map-stage-list .sound-glyph {
+    width: min(100%, 160px);
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1;
+}
+.lesson-page .sound-map-stage-list .sound-map-letter,
+.lesson-page .sound-map-stage-list .sound-map-letter-disabled {
+    min-height: 176px;
+}
+
+/* Opening / Lasting / Closing sound are the titles of their groups:
+   centered at the top of each section, over the whole group width,
+   instead of a small caption under the side-view profile. The profile
+   itself keeps its size; only its caption moves up. */
+.lesson-page .sound-map-stage-list .sound-map-stage {
+    position: relative;
+    padding-top: 48px;
+}
+.lesson-page .sound-map-stage-list .sound-map-profile figcaption {
+    position: absolute;
+    top: 14px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    color: #1c2430;
+    font-size: 1.15em;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Section titles centered like the Opening / Lasting / Closing group
+   titles: page title, See the shapes, Tap each sound, Primitive
+   Syllables, table titles, and Letter Names. The speaker and
+   speech-bubble icons stay immediately after the title text, and
+   the whole title-plus-icons group is centered. */
+.lesson-page .lesson-heading-row {
+    justify-content: center;
+}
+.lesson-page .lesson-heading-text h1,
+.lesson-page .lesson-heading-text h4,
+.lesson-page .lesson-step-label,
+.lesson-page .lesson-lead {
+    text-align: center;
+}
+.lesson-page .lesson-lead {
+    margin-left: auto;
+    margin-right: auto;
+}
+.lesson-page .lesson-bubble {
+    margin-left: auto;
+    margin-right: auto;
+}
+.lesson-page .lesson-bubble::before {
+    left: calc(50% - 6px);
+}
+
+/* Every title on this page centered at any width: Primitive Letters,
+   See the shapes, Tap each sound, Primitive Syllables, the table
+   titles, Letter Names, Vowel/Consonant Names. Heading rows span
+   their full column so centering is against the whole section, not
+   the title's own width; Tap each sound additionally matches the
+   sound-map panel width below it (max-width 1000px, centered), so
+   the title sits centered over its group instead of detached at
+   the left of the wider container. */
+body.lesson-page .lesson-heading-row {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+}
+body.lesson-page .lesson-heading-text {
+    flex: 0 1 auto;
+    text-align: center;
+}
+body.lesson-page .lesson-heading-row {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+body.lesson-page .col-md-6 > h4 {
+    text-align: center;
+}
+
+/* Comfortable, even vertical rhythm around Tap each sound and its
+   Opening / Lasting / Closing groups: the same generous gap above
+   each group title and below each group, matching the spacing of
+   the other sections instead of crowding the titles. */
+body.lesson-page .lesson-heading-row {
+    margin-bottom: 24px;
+}
+.lesson-page .sound-map-stage-list .sound-map-stage {
+    padding-top: 68px;
+    padding-bottom: 32px;
+}
+.lesson-page .sound-map-stage-list .sound-map-profile figcaption {
+    top: 24px;
+}
+.lesson-page .sound-map-stage-list .sound-map-stage:last-child {
+    padding-bottom: 12px;
+}
+
+/* Tap each sound columns hug their content instead of stretching to
+   fill the panel, which left a needlessly wide gap between columns
+   in both the 4-column and 2-column layouts. Fixed 216px columns
+   with a small gap, the whole group centered; the profile keeps
+   its size. The 1-column layout is unchanged. */
+@media (min-width: 1200px) {
+    .lesson-page .sound-map-stage-list .sound-map-stage {
+        grid-template-columns: 216px auto;
+        gap: 8px;
+        justify-content: center;
+    }
+    .lesson-page .sound-map-stage-letters {
+        grid-template-columns: repeat(3, 216px);
+        gap: 8px;
+    }
+}
+@media (min-width: 641px) and (max-width: 1199px) {
+    .lesson-page .sound-map-stage-list .sound-map-stage {
+        grid-template-columns: repeat(2, 216px);
+        gap: 8px;
+        justify-content: center;
+    }
+}
+
+/* Overall tighter whitespace on this page: section, panel, figure,
+   table, and card spacing trimmed consistently, titles still
+   centered, nothing cramped. The articulation profile size and
+   canvas are untouched. */
+.lesson-page .container { padding-bottom: 12px; }
+.lesson-page .title-row { margin-bottom: 8px; }
+.lesson-page .lesson-step-heading { margin-top: 4px; }
+.lesson-page .lesson-heading-row { margin: 14px 0 10px; }
+body.lesson-page .lesson-heading-row {
+    margin-bottom: 14px;
+}
+.lesson-page .lesson-bubble { padding: 12px 16px; }
+.lesson-page .sound-map {
+    margin: 12px auto 16px;
+    padding: 16px;
+}
+.lesson-page .sound-map-stage-list .sound-map-stage {
+    padding-top: 56px;
+    padding-bottom: 20px;
+}
+.lesson-page .sound-map-stage-list .sound-map-profile figcaption {
+    top: 16px;
+}
+.lesson-page .sound-map-stage-list .sound-map-stage:last-child {
+    padding-bottom: 8px;
+}
+.lesson-page .sound-map-group + .sound-map-group {
+    margin-top: 14px;
+}
+.lesson-page .sound-map-grid { gap: 8px; }
+.lesson-page .sound-card {
+    min-height: 132px;
+    padding: 10px;
+}
+.lesson-page .figure { padding: 12px; }
+.lesson-page .figure figcaption {
+    margin-top: 8px;
+    padding: 6px 10px;
+}
+.lesson-page .article .table { margin: 0 auto 12px; }
+.lesson-page .article .table td,
+.lesson-page .article .table th { padding: 8px 6px; }
+.lesson-page .table caption { padding: 6px; }
+@media (max-width: 600px) {
+    .lesson-page .lesson-heading-row { margin: 10px 0 8px; }
+    .lesson-page .sound-map { padding: 12px; }
+    .lesson-page .figure { padding: 10px; }
+}
+
+/* Group canvas (Opening / Lasting / Closing containers) a bit
+   tighter inside: less padding above and below the content and
+   inside the letter cards, titles still centered at the top of
+   each group and groups still clearly separated by their divider.
+   The articulation profile size and canvas are untouched. */
+.lesson-page .sound-map-stage-list .sound-map-stage {
+    padding-top: 44px;
+    padding-bottom: 14px;
+}
+.lesson-page .sound-map-stage-list .sound-map-profile figcaption {
+    top: 10px;
+}
+.lesson-page .sound-map-stage-list .sound-map-stage:last-child {
+    padding-bottom: 4px;
+}
+.lesson-page .sound-map-stage-list .sound-map-letter,
+.lesson-page .sound-map-stage-list .sound-map-letter-disabled {
+    min-height: 168px;
+    padding: 4px;
+}
+
+/* Speech Production / Letter Formation figure canvases: the table
+   inside each figure added its own padding and bottom margin on top
+   of the figure padding, so the top and especially bottom whitespace
+   were wider than the left and right. Removing the inner table
+   padding/margin and trimming the first/last row cell padding makes
+   the top and bottom match the sides. Captions and titles unchanged;
+   the articulation profile size and canvas are untouched. */
+.lesson-page .figure.figure-center:not(.nature-sound-figure) {
+    margin-bottom: 12px;
+}
+.lesson-page .figure.figure-center:not(.nature-sound-figure) .table {
+    margin: 0 auto;
+    padding: 0;
+}
+.lesson-page .figure.figure-center:not(.nature-sound-figure) .table > tbody > tr:first-child > td {
+    padding-top: 6px;
+}
+.lesson-page .figure.figure-center:not(.nature-sound-figure) .table > tbody > tr:last-child > th {
+    padding-bottom: 6px;
+}
+
+/* Single primitive consonants in table headings (square, triangle,
+   circle) are drawn in the opening position at the top of their
+   square SVG canvas, so they sat toward the top of the heading cell
+   even though the cell itself is vertically centered. Shift the
+   drawing down to the cell center; the closing forms, drawn at the
+   bottom of the canvas, shift up the same way. Vowel headings and
+   full syllables already fill the canvas and are unchanged. */
+.lesson-page .article .table th .syltab[aria-label="ㅁ"] .table-hangul-svg,
+.lesson-page .article .table th .syltab[aria-label="ㅅ"] .table-hangul-svg,
+.lesson-page .article .table th .syltab[aria-label="ㅇ"] .table-hangul-svg {
+    transform: translateY(31%);
+}
+.lesson-page .article .table th .syltab[aria-label="ᆷ"] .table-hangul-svg,
+.lesson-page .article .table th .syltab[aria-label="ᆺ"] .table-hangul-svg {
+    transform: translateY(-31%);
+}
+
+.lesson-page .sound-map-intro { display: none; }
+.lesson-page .lesson-heading-text h2,
+.lesson-page .lesson-heading-text h3 { margin: 0; text-align: center; }
+.lesson-page h1, .lesson-page h2, .lesson-page h3, .lesson-page h4 { text-align: center; }
+.lesson-page .article > .container p,
+.lesson-page main p { text-align: center; }
+.lesson-page .table caption {
+    padding: 6px;
+    background: #eef2f7;
+    color: #475569;
+    font-size: .9em;
+    font-weight: 700;
+    text-align: center;
+}
+.lesson-page main section { text-align: left; }
+.lesson-page main section p, .lesson-page main section li { text-align: left; }
+.lesson-page .reading-page .step { padding: 10px 0; }
+.lesson-page .sound-card {
+    border-color: #d7dee8;
+    background: #fff;
+    color: #1c2430;
+}
+.lesson-page .sound-card:hover,
+.lesson-page .sound-card:focus-visible {
+    border-color: #2563eb;
+    background: #e8f0fe;
+}
+.lesson-page .sound-card[aria-pressed="true"] {
+    border-color: #2563eb;
+    background: #e8f0fe;
+}
+.lesson-page .sound-glyph { color: #1c2430; }
+.lesson-page .sound-map-group h3 { color: #1c2430; }
+.lesson-page .sound-listen, .lesson-page .sound-map-status { color: #475569; }
+/* Bubble text reads left-aligned, even though page paragraphs center. */
+.lesson-page .article > .container p.lesson-bubble,
+.primitive-letters-page .article > .container p.lesson-bubble,
+.lesson-page p.lesson-bubble { text-align: left; }
+
+/* Language settings in the menu bar. */
+.hundli-settings { position: relative; }
+.hundli-settings-fixed { position: fixed; top: 64px; right: 12px; z-index: 1031; list-style: none; }
+.hundli-settings-button {
+    display: block;
+    padding: 15px;
+    border: 0;
+    background: none;
+    color: #9d9d9d;
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.hundli-settings-button:hover, .hundli-settings-button:focus-visible { color: #fff; }
+.hundli-settings-panel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 1032;
+    min-width: 170px;
+    padding: 8px;
+    border: 1px solid #d7dee8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(28, 36, 48, .18);
+}
+.hundli-settings-panel[hidden] { display: none; }
+.hundli-settings-heading {
+    margin: 4px 8px 8px;
+    color: #475569;
+    font-size: .85em;
+    font-weight: 700;
+    text-align: left;
+}
+.hundli-lang-option {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: #1c2430;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.hundli-lang-option:hover, .hundli-lang-option:focus-visible { background: #e8f0fe; }
+.hundli-lang-option[aria-checked="true"] { background: #e8f0fe; font-weight: 700; }
+.lesson-bubble[dir="rtl"] { text-align: right; }
+
+:is(.derived-closing-table, .composite-closing-table) tbody td:nth-child(5) {
+    position: relative;
+}
+
+:is(.derived-closing-table, .composite-closing-table) tbody td:nth-child(5)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0L100 100M100 0L0 100' fill='none' stroke='%23d92332' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.composite-opening-table .cyltab.condesed {
+    display: inline-flex;
+    vertical-align: middle;
+    letter-spacing: normal;
+    transform: none;
+}
+
+.composite-opening-table .cyltab.condesed .table-hangul-svg path {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1.9px;
+}
+
+.composite-closing-table .syltab.condesed {
+    display: inline-flex;
+    vertical-align: middle;
+    letter-spacing: normal;
+    transform: none;
+}
+
+.composite-closing-table .syltab.condesed .table-hangul-svg path {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1.9px;
+}
+
+.module-page.lesson-page .article table.table.composite-opening-table,
+.module-page.lesson-page .article table.table.composite-closing-table {
+    display: table;
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    overflow: visible;
+}
+
+@media (max-width: 767px) {
+    .lesson-page .article .composite-opening-table td,
+    .lesson-page .article .composite-closing-table td {
+        padding: 6px 2px;
+        text-align: center;
+    }
+
+    .composite-opening-table :is(.syltab, .cyltab),
+    .composite-closing-table .syltab {
+        display: inline-block;
+        width: 100%;
+        max-width: 1.8em;
+        vertical-align: middle;
+        line-height: 0;
+    }
+
+    .composite-opening-table .table-hangul-glyphs,
+    .composite-closing-table .table-hangul-glyphs {
+        width: 100%;
+        min-height: 0;
+    }
+
+    .composite-opening-table .table-hangul-svg,
+    .composite-closing-table .table-hangul-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+}
+
+.module-page.lesson-page .article table.table.wing-letter-table {
+    display: table;
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    overflow: visible;
+}
+
+.module-page.lesson-page .article .wing-letter-table th,
+.module-page.lesson-page .article .wing-letter-table td {
+    height: clamp(60px, 8vw, 72px);
+    text-align: center;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+    .lesson-page .article .wing-letter-table th,
+    .lesson-page .article .wing-letter-table td {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+    .wing-letter-table .table-hangul-glyphs {
+        width: 100%;
+        min-height: 0;
+    }
+
+    .wing-letter-table .table-hangul-svg {
+        width: 100%;
+        max-width: 1.8em;
+        height: auto;
+        aspect-ratio: 1;
+    }
+}
+
+.wing-letter-table .syltab,
+.wing-letter-table .cyltab,
+.wing-letter-table .table-hangul-glyphs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wing-letter-table .table-hangul-svg {
+    flex: none;
+}
+
+/* Give the reference shapes more space in the consonant column headings. */
+.wing-letter-table.consonant-wing-table thead .table-hangul-svg {
+    width: 2.4em;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    stroke-width: 2.5;
+}
+
+.module-page.lesson-page .article .wing-letter-table td:empty {
+    border: none;
+}
+
+.wing-letter-table thead [data-original-text="ㆁ"] .table-hangul-svg,
+.wing-letter-table tbody tr:first-child [data-original-text="ㆁ"] .table-hangul-svg {
+    transform: translateX(25%);
+}
+
+.module-page.lesson-page .article table.table.vowel-composition-table {
+    display: table;
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    overflow: visible;
+}
+
+@media (max-width: 767px) {
+    .lesson-page .article .vowel-composition-table th,
+    .lesson-page .article .vowel-composition-table td {
+        padding-left: 2px;
+        padding-right: 2px;
+        overflow-wrap: anywhere;
+    }
+
+    .vowel-composition-table .table-hangul-glyphs {
+        max-width: 100%;
+        min-height: 0;
+    }
+
+    .vowel-composition-table .table-hangul-svg {
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+}
+
+.vowel-composition-table .table-hangul-svg path {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1.94px;
+}
+
+.vowel-composition-table [data-expanded-vowel] .table-hangul-svg {
+    width: 1.98em;
+    height: auto;
+    max-width: 100%;
+    aspect-ratio: 1;
+}
+
+.vowel-composition-table [data-wide-vowel] .table-hangul-svg {
+    width: 2.232em;
+    height: auto;
+    max-width: 100%;
+    aspect-ratio: 124 / 100;
+}
+
+/* Keep the controls beside the title, with supporting text on its own row. */
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row {
+    column-gap: 4px;
+    row-gap: 6px;
+}
+
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row .lesson-heading-text {
+    display: contents;
+}
+
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row .lesson-heading-text > :is(h1, h2, h3, h4),
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row > :is(h1, h2, h3, h4) {
+    order: 0;
+}
+
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row .lesson-icon {
+    order: 1;
+    flex: none;
+}
+
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row .lesson-lead {
+    order: 2;
+    flex: 0 0 100%;
+    margin: 0;
+}
+
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row .lesson-bubble {
+    order: 3;
+}
+
+/* Keep title controls on the title row at every screen width. */
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row:has(.lesson-icon) {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) 50px 42px;
+    justify-content: center;
+    align-items: center;
+    column-gap: 4px;
+}
+
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row:has(.lesson-icon) .lesson-listen {
+    margin-left: 8px;
+}
+
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row:has(.lesson-icon) .lesson-heading-text > :is(h1, h2, h3, h4),
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row:has(.lesson-icon) > :is(h1, h2, h3, h4) {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row .lesson-listen {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row .lesson-read {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+body:is(.lesson-page, .primitive-letters-page) .lesson-heading-row :is(.lesson-lead, .lesson-bubble) {
+    grid-column: 1 / -1;
+}
+
+/* The navigation clearance used for standalone titles must not squeeze
+   titles that already share a row with their controls. */
+@media (max-width: 767px) {
+    .module-page > .article .title-row .lesson-heading-row:has(.lesson-icon) h1 {
+        padding-inline: 0;
+        overflow-wrap: normal;
+    }
+}
+
+/* Scale the profile canvas and its background together in narrow tables.
+   Bundle markup sets a fixed height to keep captions steady on wide screens. */
+.figure img.articulatespeech,
+.figure img.articulate:not(.vowel-airflow img):not(.vowel-flat-profile img),
+.figure img#base-speech-profile,
+.figure img#raised-speech-profile,
+.figure img[style*="185px"][src*="speech"] {
+    width: 200px;
+    max-width: 100%;
+    height: auto !important;
+    aspect-ratio: 200 / 185;
+    object-fit: contain;
+    object-position: center top;
+    background-size: 100% auto !important;
+}
+
+/* Keep paired figures and their captions in equal columns. */
+.figure table:has(> tbody > tr:first-child > td:first-child img:is(.articulatespeech, .articulate, #base-speech-profile, #raised-speech-profile, [style*="185px"][src*="speech"])):has(> tbody > tr:first-child > td:nth-child(2):last-child > svg):has(> tbody > tr:nth-child(2) > th):not(:has(> tbody > tr:nth-child(3))) {
+    width: 100%;
+    table-layout: fixed;
+    text-align: center;
+}
+@media (min-width: 601px) {
+    .figure table:has(> tbody > tr:first-child > td:first-child img:is(.articulatespeech, .articulate, #base-speech-profile, #raised-speech-profile, [style*="185px"][src*="speech"])):has(> tbody > tr:first-child > td:nth-child(2):last-child > svg):has(> tbody > tr:nth-child(2) > th):not(:has(> tbody > tr:nth-child(3))) {
+        display: table;
+    }
+}
+.figure table:has(> tbody > tr:first-child > td:first-child img:is(.articulatespeech, .articulate, #base-speech-profile, #raised-speech-profile, [style*="185px"][src*="speech"])):has(> tbody > tr:first-child > td:nth-child(2):last-child > svg):has(> tbody > tr:nth-child(2) > th):not(:has(> tbody > tr:nth-child(3))) > tbody > tr:first-child > td:last-child > svg {
+    display: inline-block;
+    width: var(--profile-canvas) !important;
+    height: auto !important;
+    max-width: 100%;
+    aspect-ratio: 1;
+    background-size: 100% 100% !important;
+    vertical-align: middle;
+}
+@media (max-width: 600px) {
+    .figure:has(> table > tbody > tr:first-child > td:first-child img:is(.articulatespeech, .articulate, #base-speech-profile, #raised-speech-profile, [style*="185px"][src*="speech"])):has(> table > tbody > tr:first-child > td:nth-child(2):last-child > svg):not(:has(> table > tbody > tr:nth-child(3))) {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        padding: 8px;
+    }
+    .figure table:has(> tbody > tr:first-child > td:first-child img:is(.articulatespeech, .articulate, #base-speech-profile, #raised-speech-profile, [style*="185px"][src*="speech"])):has(> tbody > tr:first-child > td:nth-child(2):last-child > svg):has(> tbody > tr:nth-child(2) > th):not(:has(> tbody > tr:nth-child(3))) {
+        display: block;
+        width: 100%;
+        max-width: none;
+        margin-inline: auto;
+        overflow: visible;
+
+        > tbody {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            align-items: center;
+        }
+        > tbody > tr { display: contents; }
+        > tbody > tr > :is(td, th) {
+            min-width: 0;
+            height: auto !important;
+            padding: 0;
+            text-align: center;
+        }
+        > tbody > tr:first-child > td:first-child { grid-row: 1; grid-column: 1; }
+        > tbody > tr:nth-child(2) > th:first-child { grid-row: 2; grid-column: 1; }
+        > tbody > tr:first-child > td:last-child { grid-row: 1; grid-column: 2; }
+        > tbody > tr:nth-child(2) > th:last-child { grid-row: 2; grid-column: 2; }
+        > tbody > tr > td > svg {
+            display: block;
+            width: var(--profile-canvas) !important;
+            height: auto !important;
+            aspect-ratio: 1;
+            margin-inline: auto;
+            background-size: 100% 100% !important;
+        }
+    }
+}
+
+/* Fit the profile and three letters in a vertical group on phones. */
+@media (max-width: 640px) {
+    .primitive-letters-page .sound-map-stage-list {
+        overflow-x: visible;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-map-stage {
+        --phone-group-size: clamp(48px, calc((100vh - 132px) / 4), 120px);
+        --phone-group-size: clamp(48px, calc((100dvh - 132px) / 4), 120px);
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+        gap: 8px;
+    }
+    .primitive-letters-page .sound-map-stage-letters {
+        display: contents;
+    }
+    .primitive-letters-page .sound-map-stage-list :is(.sound-map-profile, .sound-map-letter, .sound-map-letter-disabled) {
+        min-width: 0;
+        min-height: 0;
+        padding: 4px;
+    }
+    .primitive-letters-page .sound-map-stage-list .sound-glyph {
+        width: min(100%, var(--phone-group-size));
+        height: auto;
+        min-width: 0;
+        min-height: 0;
+    }
+    .primitive-letters-page .sound-map-stage-list .sagittal-profile {
+        max-width: var(--phone-group-size);
+    }
+}
+
+/* Use the same square canvas for articulation profiles and letter patterns.
+   The artwork keeps its intrinsic proportions inside the canvas. */
+:root {
+    --profile-canvas: min(160px, calc((100vw - 48px) / 2));
+    --articulation-canvas: min(160px, calc((100vw - 48px) / 2));
+}
+@media (max-width: 640px) {
+    :root {
+        /* Reserve the space used by the narrow vowel tables on every page. */
+        --profile-canvas: min(160px, calc((100vw - 112px) / 2), max(48px, calc((100vh - 132px) / 4)));
+        --profile-canvas: min(160px, calc((100vw - 112px) / 2), max(48px, calc((100dvh - 132px) / 4)));
+        --articulation-canvas: min(160px, calc((100vw - 48px) / 2), max(48px, calc((100vh - 132px) / 4)));
+        --articulation-canvas: min(160px, calc((100vw - 48px) / 2), max(48px, calc((100dvh - 132px) / 4)));
+    }
+}
+.figure img.articulatespeech,
+.figure img.articulate:not(.vowel-airflow img):not(.vowel-flat-profile img),
+.figure img#base-speech-profile,
+.figure img#raised-speech-profile,
+.figure img[style*="185px"][src*="speech"],
+.figure svg.letterformation,
+.figure table:has(img:is(.articulatespeech, #base-speech-profile, #raised-speech-profile)) td > svg {
+    box-sizing: border-box;
+    width: var(--articulation-canvas) !important;
+    height: auto !important;
+    max-width: 100%;
+    aspect-ratio: 1;
+}
+.figure img.articulatespeech,
+.figure img.articulate:not(.vowel-airflow img):not(.vowel-flat-profile img),
+.figure img#base-speech-profile,
+.figure img#raised-speech-profile,
+.figure img[style*="185px"][src*="speech"] {
+    object-fit: contain;
+    object-position: center;
+    background-size: 100% auto !important;
+    background-position: center;
+}
+.figure svg.letterformation,
+.figure table:has(img:is(.articulatespeech, #base-speech-profile, #raised-speech-profile)) td > svg {
+    background-size: 100% 100% !important;
+}
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-glyph,
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sagittal-profile {
+    box-sizing: border-box;
+    width: var(--articulation-canvas);
+    height: var(--articulation-canvas);
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    aspect-ratio: 1;
+}
+body.primitive-letters-page .article .sound-map-stage-list .sound-map-profile figcaption {
+    position: absolute;
+    top: auto;
+    bottom: 100%;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    margin: 0 0 2px;
+    padding: 0;
+    background: transparent;
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+    text-align: center;
+}
+body.primitive-letters-page .sound-map-stage-list .sound-map-profile {
+    position: relative;
+    box-sizing: border-box;
+    width: calc(var(--profile-canvas) + 2 * var(--group-card-inset));
+    min-width: 0;
+    max-width: 100%;
+}
+.sound-map-articulation { object-fit: contain; object-position: center; }
+/* Keep both syllable views on the same canvas as the lesson profiles. */
+.nature-sound-figure .syllable-pattern-card {
+    width: var(--articulation-canvas);
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    margin-inline: auto;
+}
+.nature-sound-figure .figuresyllable,
+.nature-sound-figure .syllable-pattern-overlay,
+.nature-sound-figure .speech-lobe-reveal {
+    width: 100%;
+    height: 100%;
+}
+
+/* Animated vowel layers share the profile width and retain their native
+   coordinate system for the pressure and articulation overlays. */
+.figure :is(.vowel-airflow, .vowel-flat-profile) {
+    width: var(--articulation-canvas);
+    max-width: 100%;
+}
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-letter-pattern {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+/* Keep intrinsic SVG dimensions from expanding the card in WebKit. */
+.nature-sound-figure .syllable-pattern-card .figuresyllable {
+    position: absolute;
+    inset: 0;
+}
+
+/* Keep syllable cards square when a lesson table narrows between breakpoints. */
+.nature-sound-figure .syllable-pattern-card {
+    min-height: 0;
+    overflow: hidden;
+}
+@media (min-width: 601px) and (max-width: 767px) {
+    .module-page .article .nature-sound-figure table.table {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+        overflow: visible;
+    }
+}
+
+.nature-sound-figure .syllable-pattern-card {
+    height: var(--articulation-canvas);
+}
+
+/* Give every lesson's sound groups the same compact spacing. */
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list {
+    --group-gap: 8px;
+    --group-card-inset: 4px;
+    gap: 0;
+}
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-map-stage,
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-map-stage:last-child {
+    grid-template-columns: var(--group-card-size) auto;
+    --group-card-size: calc(var(--articulation-canvas) + 2 * var(--group-card-inset));
+    justify-content: center;
+    gap: var(--group-gap);
+    padding: 32px 0 8px;
+    min-width: 0;
+}
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-map-stage-letters {
+    grid-template-columns: repeat(3, var(--group-card-size));
+    gap: var(--group-gap);
+}
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list :is(.sound-map-profile, .sound-map-letter, .sound-map-letter-disabled) {
+    box-sizing: border-box;
+    padding: var(--group-card-inset);
+    margin: 0;
+    min-height: 0;
+}
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-map-profile figcaption {
+    top: 5px;
+    margin: 0;
+}
+@media (min-width: 641px) and (max-width: 1199px) {
+    body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-map-stage,
+    body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-map-stage:last-child {
+        grid-template-columns: repeat(2, var(--group-card-size));
+    }
+}
+@media (max-width: 1199px) {
+    body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-map-stage-letters {
+        display: contents;
+    }
+}
+@media (max-width: 640px) {
+    body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-map-stage,
+    body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-map-stage:last-child {
+        grid-template-columns: var(--group-card-size);
+    }
+}
+
+/* Keep the three primitive sound figures close to their captions. */
+body.primitive-letters-page .sound-map-stage-list .sound-map-stage,
+body.primitive-letters-page .sound-map-stage-list .sound-map-stage:last-child {
+    padding-block: 16px 4px;
+    --group-gap: 4px;
+}
+
+/* Use one compact outer inset for lesson figure canvases. */
+body:is(.lesson-page, .primitive-letters-page) .article figure.figure,
+body:is(.lesson-page, .primitive-letters-page) .article figure.figure.figure-center {
+    --lesson-canvas-inset: 8px;
+    margin: var(--lesson-canvas-inset) auto;
+    padding: var(--lesson-canvas-inset);
+}
+
+/* Match the visible square footprint without changing animated coordinates. */
+body:is(.lesson-page, .primitive-letters-page) .article .figure .vowel-airflow,
+body:is(.lesson-page, .primitive-letters-page) .article .figure .vowel-flat-profile {
+    display: block;
+    margin-inline: auto;
+}
+body:is(.lesson-page, .primitive-letters-page) .article .figure .vowel-airflow {
+    margin-block: calc(var(--articulation-canvas) * 13 / 170);
+}
+body:is(.lesson-page, .primitive-letters-page) .article .figure .vowel-flat-profile {
+    margin-block: calc(var(--articulation-canvas) * 18.6005 / 157.597);
+}
+
+/* Keep table spacing inside figure canvases consistent on every lesson. */
+body:is(.lesson-page, .primitive-letters-page) .article figure.figure:not(.nature-sound-figure) .table {
+    margin: 0 auto;
+    padding: 0;
+}
+body:is(.lesson-page, .primitive-letters-page) .article figure.figure:not(.nature-sound-figure) .table > tbody > tr > :is(td, th) {
+    padding: 4px;
+}
+
+body:is(.lesson-page, .primitive-letters-page) .article figure.figure:not(.nature-sound-figure) .table > tbody > tr:is(:first-child, :last-child) > :is(td, th) {
+    padding: 4px;
+}
+
+/* Explicit heights keep percentage-sized artwork stable in mobile tables. */
+body:is(.lesson-page, .primitive-letters-page) .article .figure .vowel-airflow {
+    height: calc(var(--articulation-canvas) * 144 / 170);
+}
+body:is(.lesson-page, .primitive-letters-page) .article .figure .vowel-flat-profile {
+    height: calc(var(--articulation-canvas) * 120.396 / 157.597);
+}
+
+/* The animated vowel artwork uses a 170-unit viewBox. Match its anatomical
+   scale to the 157.597-unit speech profiles while retaining a square slot. */
+body:is(.lesson-page, .primitive-letters-page) .article .figure .vowel-airflow {
+    width: calc(var(--profile-canvas) * 157.597 / 170);
+    height: auto;
+    aspect-ratio: 170 / 144;
+    margin-block: calc(var(--profile-canvas) * (1 - 157.597 / 170 * 144 / 170) / 2);
+}
+
+body:is(.lesson-page, .primitive-letters-page) .article .figure img:is(.articulatespeech, .articulate, #base-speech-profile, #raised-speech-profile):not(.vowel-airflow img):not(.vowel-flat-profile img),
+body:is(.lesson-page, .primitive-letters-page) .article .figure img[style*="185px"][src*="speech"] {
+    width: var(--profile-canvas) !important;
+}
+body:is(.lesson-page, .primitive-letters-page) .article .figure table:has(img:is(.articulatespeech, #base-speech-profile, #raised-speech-profile)) td > svg {
+    width: var(--profile-canvas) !important;
+}
+body:is(.lesson-page, .primitive-letters-page) .article .figure .vowel-flat-profile {
+    width: var(--profile-canvas);
+    height: calc(var(--profile-canvas) * 120.396 / 157.597);
+    margin-block: calc(var(--profile-canvas) * 18.6005 / 157.597);
+}
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sagittal-profile {
+    /* The speech frames contain the jaw bundle. Overlay it on the head
+       and nasal tract at their shared intrinsic aspect ratio. */
+    background: url("../images/nasaltract.svg") center / 100% auto no-repeat;
+}
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-map-articulation {
+    position: absolute;
+    inset: 0;
+    width: min(100%, var(--profile-canvas));
+    height: min(100%, var(--profile-canvas));
+    margin: auto;
+}
+
+@media (max-width: 640px) {
+    /* Keep multi-row profile tables from allocating unequal column widths. */
+    body:is(.lesson-page, .primitive-letters-page) .article .figure table:has(> tbody > tr:nth-child(3)):has(> tbody > tr > td > img.articulate) {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+}
+
+/* Match the Hundli artwork to the shared speech-profile canvas. */
+body:is(.lesson-page, .primitive-letters-page) .article .figure svg.letterformation,
+body:is(.lesson-page, .primitive-letters-page) .article .nature-sound-figure .syllable-pattern-card {
+    width: var(--profile-canvas) !important;
+    max-width: 100%;
+    height: auto !important;
+    aspect-ratio: 1;
+    background-size: 100% 100%;
+    margin-inline: auto;
+}
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-map-stage,
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-map-stage:last-child {
+    --group-card-size: calc(var(--profile-canvas) + 2 * var(--group-card-inset));
+}
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-glyph,
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sagittal-profile {
+    width: var(--profile-canvas);
+    height: var(--profile-canvas);
+    max-width: 100%;
+}
+
+/* Keep lesson tables inside their containers on narrow screens. */
+@media (max-width: 767px) {
+    /* Diagonal table headings contain floated labels. Stack them in narrow
+       cells so their text cannot extend past the table edge. */
+    body.module-page .article table.table td:is(.diagonalRising, .diagonalFalling, .diagonalCross) > :is(.left, .right) {
+        display: block;
+        float: none;
+        width: auto;
+        max-width: 100%;
+        font-size: clamp(11px, 3.5vw, 16px);
+        overflow-wrap: anywhere;
+    }
+    body.module-page .article table.table .hangul-copy-text {
+        overflow: hidden;
+    }
+    body.module-page .article table.table:not(.figure table):not(.nature-letter-map) {
+        display: table;
+        width: 100%;
+        max-width: 100%;
+        table-layout: fixed;
+        overflow: visible;
+    }
+    body.module-page .article table.table:not(.figure table):not(.nature-letter-map) > tbody > tr > :is(td, th),
+    body.module-page .article table.table:not(.figure table):not(.nature-letter-map) > thead > tr > :is(td, th) {
+        width: auto !important;
+        min-width: 0;
+        padding: 2px;
+        overflow-wrap: anywhere;
+    }
+    body.module-page .article table.table:not(.figure table) .table-hangul-glyphs {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        gap: 0;
+    }
+    body.module-page .article table.table:not(.figure table) .table-hangul-svg {
+        width: 1.8em;
+        max-width: 100%;
+        min-width: 0;
+        height: auto;
+        aspect-ratio: 1;
+        flex: 0 1 auto;
+    }
+    body.module-page .article figure.vowel-sound-figure {
+        container-type: inline-size;
+        --articulation-canvas: min(var(--profile-canvas), calc((100cqw - 32px) / 2));
+    }
+    body.module-page .article .vowel-sound-figure table.table {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+        overflow: visible;
+    }
+    body.module-page .article .vowel-sound-figure table.table > tbody > tr > :is(td, th) {
+        min-width: 0;
+        padding: 4px;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Narration controls on the detailed notes page. */
+.note-narrate {
+  border: 1px solid #b6c5d3;
+  border-radius: 6px;
+  padding: 4px 10px;
+  background: #eef4f8;
+  color: #263747;
+  cursor: pointer;
+}
+.note-narrate.is-playing { background: #d6e6f2; }
+
+/* Compact diagonal labels on the three introductory lesson pages. */
+body.compact-diagonal-headers .article table.table > thead > tr > td:is(.diagonalRising, .diagonalFalling, .diagonalCross) {
+    position: relative;
+    height: 2.5em;
+}
+body.compact-diagonal-headers .article table.table > thead > tr > td:is(.diagonalRising, .diagonalFalling, .diagonalCross) > :is(.left, .right) {
+    position: absolute;
+    float: none;
+    width: auto;
+    line-height: 1.15;
+}
+body.compact-diagonal-headers .article table.table > thead > tr > td:is(.diagonalRising, .diagonalFalling, .diagonalCross) > .left {
+    top: 2px;
+    left: 4px;
+}
+body.compact-diagonal-headers .article table.table > thead > tr > td:is(.diagonalRising, .diagonalFalling, .diagonalCross) > .right {
+    right: 4px;
+    bottom: 2px;
+}
+
+/* Mark the composite vowels requested for comparison. */
+.vowel-composition-table td.vowel-highlight {
+  background: #e3f5f2;
+  box-shadow: inset 0 0 0 3px #007c78;
+}
+
+/* Speech Production and Letter Formation share one layout on every lesson. */
+body:is(.lesson-page, .primitive-letters-page) .article .figure:has(> table > tbody > tr:first-child > td:first-child img):has(> table > tbody > tr:first-child > td:nth-child(2) > svg):has(> table > tbody > tr:nth-child(2) > th:nth-child(2)):not(:has(> table > tbody > tr:nth-child(3))) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(2 * var(--profile-canvas) + 40px);
+  margin-inline: auto;
+  padding: 8px;
+
+  > table {
+    display: table !important;
+    width: 100%;
+    margin: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+    overflow: visible;
+  }
+  > table > tbody { display: table-row-group !important; }
+  > table > tbody > tr { display: table-row !important; }
+  > table > tbody > tr > :is(td, th) {
+    display: table-cell !important;
+    width: 50%;
+    min-width: 0;
+    height: auto !important;
+    padding: 4px !important;
+    text-align: center;
+    vertical-align: middle;
+  }
+  > table > tbody > tr:first-child > td > :is(img, svg) {
+    display: block;
+    width: min(100%, var(--profile-canvas)) !important;
+    max-width: 100%;
+    height: auto !important;
+    aspect-ratio: 1;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+  > table > tbody > tr:nth-child(2) > th {
+    line-height: 1.3;
+    white-space: normal;
+  }
+}
+
+/* Four-artwork comparisons use the same canvas as paired figures. */
+body:is(.lesson-page, .primitive-letters-page) .article .four-figure {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(2 * var(--profile-canvas) + 40px);
+  margin: 8px auto;
+  padding: 8px;
+  container-type: inline-size;
+  --four-canvas: min(var(--profile-canvas), calc((100cqw - 16px) / 2));
+  --articulation-canvas: var(--four-canvas);
+
+  > table {
+    display: table !important;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 0;
+  }
+  > table > tbody > tr > :is(td, th) {
+    box-sizing: border-box;
+    width: 50%;
+    min-width: 0;
+    padding: 4px !important;
+    text-align: center;
+    vertical-align: middle;
+  }
+  > table > tbody > tr > td {
+    height: calc(var(--four-canvas) + 8px);
+  }
+  > table > tbody > tr > td > :is(img, svg.letterformation) {
+    display: block;
+    width: var(--four-canvas) !important;
+    max-width: 100%;
+    height: auto !important;
+    aspect-ratio: 1;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+  > table > tbody > tr > th {
+    line-height: 1.3;
+    white-space: normal;
+  }
+}
+
+/* The animated vowel profiles in Basic Vowels define the anatomical scale.
+   Original SVGs use a 157.597-unit viewBox; aligned ones use 170 units.
+   Keep each drawing proportional inside its existing square layout slot. */
+body:is(.lesson-page, .primitive-letters-page) .article .figure
+  img:is(.articulatespeech, .articulate, #base-speech-profile, #raised-speech-profile, [style*="185px"][src*="speech"]):not(.vowel-airflow img):not(.vowel-flat-profile img):not([src*="aligned-speech"]),
+body:is(.lesson-page, .primitive-letters-page) .article .figure .vowel-flat-profile,
+body:is(.lesson-page, .primitive-letters-page) .sound-map .sagittal-profile {
+  scale: 0.8593;
+}
+body:is(.lesson-page, .primitive-letters-page) .article .figure
+  img[src*="aligned-speech"]:not(.vowel-airflow img):not(.vowel-flat-profile img) {
+  scale: 0.9270;
+}
+
+/* Reduce the pattern and its foreground together; leave the table slots intact. */
+body:is(.lesson-page, .primitive-letters-page) .article .figure:not(.nature-sound-figure) svg.letterformation,
+body:is(.lesson-page, .primitive-letters-page) .article .figure:not(.nature-sound-figure) table:has(img:is(.articulatespeech, .articulate, #base-speech-profile, #raised-speech-profile)) td > svg {
+  scale: 0.8593;
+}
+
+/* Keep the primitive letter cards at the same visual scale as their profiles. */
+body:is(.lesson-page, .primitive-letters-page) .sound-map-stage-list .sound-glyph {
+  scale: 0.8593;
+}

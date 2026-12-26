@@ -1,0 +1,729 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Hangul Acquisition System</title>
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="keywords" content="Hangul, Hundlism, Sejong, acquisition" />
+
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/letter.css" />
+    <link rel="stylesheet" type="text/css" href="css/default.css" />
+    <link rel="stylesheet" type="text/css" href="css/section.css" />
+    <link rel="stylesheet" type="text/css" href="css/component.css" />
+    <link rel="stylesheet" type="text/css" href="css/sound-map.css" />
+    <style>
+      /* Same as derived_vowels.html: the white canvas keeps its
+         own size, border, radius, and fixed left/right padding
+         from the shared CSS. Inside it, the table width itself
+         is proportional to the canvas: the table fills 100% of
+         the canvas inner width, so as the canvas narrows the
+         table narrows in proportion, while the fixed margin
+         stays fixed and the table never touches the border.
+         Fixed layout makes the five cells equal fifths of the
+         table width at every screen width. */
+      body.lesson-page
+        .article
+        figure.figure.figure-center.derived-consonant-table-figure
+        > table.table.derived-consonant-table {
+        box-sizing: border-box;
+        table-layout: fixed;
+        width: 100% !important;
+        max-width: none !important;
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+      }
+      /* Narrow screens: letter.css turns lesson tables into
+         display:block with overflow-x:auto at 767px and below,
+         which breaks the fixed table layout, so the table stops
+         filling the canvas inner width and the cells stop being
+         equal fifths of it. These two tables already fit (fixed
+         layout, five equal columns), so keep them real tables
+         at every width; the fixed canvas margin stays fixed. */
+      @media (max-width: 767px) {
+        body.lesson-page
+          .article
+          figure.figure.figure-center.derived-consonant-table-figure
+          > table.table.derived-consonant-table {
+          display: table !important;
+          overflow-x: visible !important;
+        }
+      }
+      /* The upper, opening table is untouched font text,
+         fifth column ㅇ ᅙ ㅎ included. Only the lower,
+         closing table's fifth column ᆼ ᇹ ᇂ is SVG.
+         It differs from the upper fifth column by only
+         the same difference the other columns show
+         between the tables: closing letters sit low and
+         their ink is about as wide but only about
+         three-fifths as tall as the opening letters
+         (font ink at 24px: ㅇ about 13.7x12.1px against
+         closing neighbours about 14.6x7.0px). So each
+         SVG below is the opening letter's scale widened
+         by about 1.05 and flattened to about 0.59 of
+         its height, then lowered so its bottom stays
+         on the closing neighbours' bottom line. Stroke
+         is a fixed 1.9px via non-scaling-stroke, the
+         neighbouring font stroke thickness, so the
+         flattening cannot thin it away. */
+      .derived-consonant-table .table-hangul-svg {
+        display: block !important;
+        width: 1.65em !important;
+        height: 1.65em !important;
+        overflow: visible !important;
+        fill: none !important;
+        stroke: #020202 !important;
+        stroke-width: 1.9px !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform-origin: center;
+      }
+      .derived-consonant-table .table-hangul-svg path {
+        vector-effect: non-scaling-stroke;
+      }
+      .derived-consonant-table .photab[aria-label="ᆼ"] .table-hangul-svg {
+        transform: translateY(0.68em) scale(0.91, 0.6);
+      }
+      .derived-consonant-table .photab[aria-label="ᇹ"] .table-hangul-svg {
+        transform: translateY(0.66em) scale(0.99, 0.48);
+      }
+      .derived-consonant-table .photab[aria-label="ᇂ"] .table-hangul-svg {
+        transform: translateY(0.72em) scale(0.97, 0.62);
+      }
+    </style>
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="js/modernizr.custom.js"></script>
+
+    <script src="js/HangulConstants.js"></script>
+    <script src="HangulHtmlConstants.js"></script>
+    <script src="js/renderSyllable.js"></script>
+    <script src="js/OriginalLetterPaths.js"></script>
+    <script src="js/LetterSyllable.js"></script>
+    <script src="js/AnimateSyllable.js"></script>
+    <script src="js/DecodeSyllable.js"></script>
+    <script src="js/SpeakSyllable.js"></script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-24C1YDPZTS"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-24C1YDPZTS");
+    </script>
+
+    <object
+      id="svgGraphoneme"
+      data="images/letters.svg"
+      type="image/svg+xml"
+      height="0"
+      width="150"
+    >
+      Your browser doesn't support SVG
+    </object>
+    <link rel="stylesheet" href="css/module-nav.css" />
+    <link rel="stylesheet" href="css/menu-icons.css" />
+    <script src="js/keyword-translations.js"></script>
+    <script src="js/sessions.js"></script>
+    <script src="js/korean-localization.js"></script>
+  </head>
+
+  <body
+    id="page-top"
+    data-spy="scroll"
+    data-target="#myNavbar"
+    data-offset="70"
+    class="module-page lesson-page"
+  >
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button
+            type="button"
+            class="navbar-toggle"
+            aria-label="Toggle navigation"
+            data-toggle="collapse"
+            data-target="#myNavbar"
+          >
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html#page-top"
+            ><img
+              src="images/hundlipattern.svg"
+              style="height: 40px; position: relative; top: -8px"
+          /></a>
+        </div>
+        <div class="collapse navbar-collapse" id="myNavbar">
+          <ul class="nav navbar-nav navbar-right">
+            <li>
+              <a href="index.html#sessions">SESSIONS</a>
+            </li>
+            <li>
+              <a href="index.html#about">ABOUT</a>
+            </li>
+            <li>
+              <a href="index.html#contact">CONTACT</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <nav class="module-top-nav" aria-label="Module navigation">
+      <a
+        class="module-nav-link"
+        rel="prev"
+        href="derived_vowels.html"
+        aria-label="Previous: Derived Vowels"
+        >Previous</a
+      >
+      <a
+        class="module-nav-link"
+        rel="next"
+        href="composite_vowels.html"
+        aria-label="Next: Composite Vowels"
+        >Next</a
+      >
+    </nav>
+
+    <article class="article">
+      <div class="container">
+        <div class="row title-row">
+          <div class="col-md-12 text-center">
+            <a class="anchor" id="primitivesyllables"></a>
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h1>DERIVED CONSONANTS</h1>
+              </div>
+              <div class="lesson-help">
+                <button
+                  class="lesson-icon lesson-listen"
+                  type="button"
+                  data-note="note-derived-consonants-1"
+                  aria-label="Listen to the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="lesson-icon lesson-read"
+                  type="button"
+                  data-note="note-derived-consonants-1"
+                  aria-expanded="false"
+                  aria-controls="note-derived-consonants-1"
+                  aria-label="Read the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v11H9l-5 4z" />
+                    <path d="M8 9h8M8 12.5h5" />
+                  </svg>
+                </button>
+                <p class="lesson-bubble" id="note-derived-consonants-1" hidden>
+                  Tap each letter to hear its sound, and watch how the mouth and
+                  tongue move.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">DERIVED OPENING SOUNDS</h4>
+              </div>
+              <div class="lesson-help">
+                <button
+                  class="lesson-icon lesson-listen"
+                  type="button"
+                  data-note="note-derived-consonants-2"
+                  aria-label="Listen to the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="lesson-icon lesson-read"
+                  type="button"
+                  data-note="note-derived-consonants-2"
+                  aria-expanded="false"
+                  aria-controls="note-derived-consonants-2"
+                  aria-label="Read the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v11H9l-5 4z" />
+                    <path d="M8 9h8M8 12.5h5" />
+                  </svg>
+                </button>
+                <p class="lesson-bubble" id="note-derived-consonants-2" hidden>
+                  The consonant letters of homorganic derivatives add one or two
+                  strokes to their base letters depending on their burst
+                  strength. By the ternary burst strength, continuant, occlusive
+                  and aspirated consonants complete their trilateral airstreams.
+                  For example, ㄷ for [d] and ㅌ for [t] add a horizontal stroke
+                  for a stronger burst to ㄴ for [n] and ㄷ for [d],
+                  respectively. Remarkably, ㅂ breaks a stroke into two pieces
+                  and puts them on top of ㅁ like the horns creatively. ㅍ also
+                  breaks two strokes into twos and puts them beside ㅁ like a
+                  double wing.
+                </p>
+              </div>
+            </div>
+            <figure class="figure figure-center derived-consonant-table-figure">
+              <table class="table derived-consonant-table">
+                <tbody style="text-align: center">
+                  <tr class="doublebottom horizontal">
+                    <td class="vertical">
+                      <span class="syltab">ㅁ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ㅅ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ㄴ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ㆁ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ㅇ</span>
+                    </td>
+                  </tr>
+                  <tr class="horizontal">
+                    <td class="vertical">
+                      <span class="syltab">ㅂ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ㅈ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ㄷ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ㄱ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ᅙ</span>
+                    </td>
+                  </tr>
+                  <tr class="horizontal">
+                    <td class="vertical">
+                      <span class="syltab">ㅍ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ㅊ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ㅌ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ㅋ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ㅎ</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+
+            <figure class="figure figure-center">
+              <table class="table">
+                <tbody style="text-align: center">
+                  <tr>
+                    <td style="border: none">
+                      <img
+                        class="articulatespeech fonleft"
+                        src="images/speech00.svg"
+                      />
+                    </td>
+                    <td style="border: none">
+                      <svg
+                        class="letterformation"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewbox="0 0 100 100"
+                      ></svg>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th style="text-align: center; border: none">
+                      Speech Production
+                    </th>
+                    <th style="text-align: center; border: none">
+                      Letter Formation
+                    </th>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">DERIVED CLOSING SOUNDS</h4>
+              </div>
+              <div class="lesson-help">
+                <button
+                  class="lesson-icon lesson-listen"
+                  type="button"
+                  data-note="note-derived-consonants-3"
+                  aria-label="Listen to the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="lesson-icon lesson-read"
+                  type="button"
+                  data-note="note-derived-consonants-3"
+                  aria-expanded="false"
+                  aria-controls="note-derived-consonants-3"
+                  aria-label="Read the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v11H9l-5 4z" />
+                    <path d="M8 9h8M8 12.5h5" />
+                  </svg>
+                </button>
+                <p class="lesson-bubble" id="note-derived-consonants-3" hidden>
+                  Reverse articulation of an opening sound, if possible, defines
+                  the closing sound whose letter reuses the opening letter. Not
+                  all closing consonants of the homorganic derivatives are
+                  phonetically distinguishable but they are refreshingly
+                  principled. First, closing articulations of the aspirated
+                  nasal consonants (ㅍ, ㅌ, and ㅋ) diminish their phonations
+                  quickly and eliminate the distinctive phonetic features from
+                  their occlusive ones (ㅂ, ㄷ, and ㄱ). Second, like ㅇ and ㅅ,
+                  their closing derivatives behave the same way.
+                </p>
+              </div>
+            </div>
+
+            <figure class="figure figure-center derived-consonant-table-figure">
+              <table
+                class="table derived-consonant-table derived-closing-table"
+              >
+                <tbody style="text-align: center">
+                  <tr class="doublebottom horizontal">
+                    <td class="vertical">
+                      <span class="syltab">ᆷ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ᆺ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ᆫ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ᇰ</span>
+                    </td>
+                    <td class="vertical" aria-disabled="true" aria-label="ᆼ">
+                      <span class="syltab" inert>ᆼ</span>
+                    </td>
+                  </tr>
+                  <tr class="horizontal">
+                    <td class="vertical">
+                      <span class="syltab">ᆸ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ᆽ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ᆮ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ᆨ</span>
+                    </td>
+                    <td class="vertical" aria-disabled="true" aria-label="ᇹ">
+                      <span class="syltab" inert>ᇹ</span>
+                    </td>
+                  </tr>
+                  <tr class="horizontal">
+                    <td class="vertical">
+                      <span class="syltab">ᇁ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ᆾ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ᇀ</span>
+                    </td>
+                    <td class="vertical">
+                      <span class="syltab">ᆿ</span>
+                    </td>
+                    <td class="vertical" aria-disabled="true" aria-label="ᇂ">
+                      <span class="syltab" inert>ᇂ</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+
+            <figure class="figure figure-center">
+              <table class="table">
+                <tbody style="text-align: center">
+                  <tr>
+                    <td style="border: none">
+                      <img
+                        class="articulatespeech fonleft"
+                        src="images/speech00.svg"
+                      />
+                    </td>
+                    <td style="border: none">
+                      <svg
+                        class="letterformation"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewbox="0 0 100 100"
+                      ></svg>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th style="text-align: center; border: none">
+                      Speech Production
+                    </th>
+                    <th style="text-align: center; border: none">
+                      Letter Formation
+                    </th>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </article>
+    <nav class="module-pagination" aria-label="Module navigation">
+      <a
+        class="module-nav-link"
+        rel="prev"
+        href="derived_vowels.html"
+        aria-label="Previous: Derived Vowels"
+        >Previous: Derived Vowels</a
+      >
+      <a
+        class="module-nav-link"
+        rel="next"
+        href="composite_vowels.html"
+        aria-label="Next: Composite Vowels"
+        >Next: Composite Vowels</a
+      >
+    </nav>
+
+    <div id="footer_pane" class="container-fluid">
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <p>Copyright &copy; Taemin Kim 2017</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // One template for every Speech Production + Letter Formation bundle,
+      // on every page: identical layout everywhere. The profile cell has a
+      // generous fixed height (185px) and the image is contained in it, so
+      // the subcaptions below never move when the mouth opens in animation.
+      (function () {
+        function speechLetterBundleHTML(bundle) {
+          var imgClass =
+            (bundle.animated ? "articulatespeech " : "") +
+            (bundle.flipped ? "fonleft" : "");
+          var svgClass = bundle.animated ? "letterformation" : "";
+          return (
+            '<table class="table"><tbody style="text-align: center">' +
+            '<tr><td style="border: none; height: 185px; vertical-align: middle">' +
+            "<img" +
+            (bundle.imgId ? ' id="' + bundle.imgId + '"' : "") +
+            ' class="' +
+            imgClass.trim() +
+            '"' +
+            " style=\"display: block; margin: 0 auto; width: 200px; height: 185px; object-fit: contain; object-position: center top; vertical-align: top; background: url('images/nasaltract.svg') center top no-repeat; background-size: 200px auto; z-index: 99\"" +
+            [" src", '="', bundle.src, '"'].join("") +
+            (bundle.alt ? ' alt="' + bundle.alt + '"' : "") +
+            " /></td>" +
+            '<td style="border: none; height: 185px; vertical-align: middle">' +
+            "<svg" +
+            (bundle.svgId ? ' id="' + bundle.svgId + '"' : "") +
+            ' class="' +
+            svgClass +
+            '"' +
+            " style=\"width: 150px; height: 150px; padding: 0.2em; overflow: visible; fill: none; stroke: #020202; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.7) 100%), url('images/hundlipattern.svg') center center no-repeat; background-size: 150px 150px\"" +
+            ' xmlns="http://www.w3.org/2000/svg" viewbox="-8 -8 116 116"></svg>' +
+            "</td></tr>" +
+            '<tr><th style="text-align: center; border: none">Speech Production</th>' +
+            '<th style="text-align: center; border: none">Letter Formation</th></tr>' +
+            "</tbody></table>"
+          );
+        }
+        document
+          .querySelectorAll("figure.figure-center")
+          .forEach(function (figure) {
+            var img = figure.querySelector(
+              "img.articulatespeech, #base-speech-profile, #raised-speech-profile",
+            );
+            if (!img) return;
+            var svg = figure.querySelector("svg");
+            figure.innerHTML = speechLetterBundleHTML({
+              animated: img.classList.contains("articulatespeech"),
+              flipped: img.classList.contains("fonleft"),
+              imgId: img.id || "",
+              svgId: svg ? svg.id || "" : "",
+              src: img.getAttribute("src") || "images/speech00.svg",
+              alt: img.getAttribute("alt") || "",
+            });
+          });
+      })();
+    </script>
+    <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+
+    <script src="js/sound-map.js"></script>
+    <script>
+      (function () {
+        var LANGS = [
+          ["en", "English", "en-US"],
+          ["ko", "한국어", "ko-KR"],
+          ["ja", "日本語", "ja-JP"],
+          ["es", "Español", "es-ES"],
+          ["zh", "中文", "zh-CN"],
+          ["fr", "Français", "fr-FR"],
+          ["de", "Deutsch", "de-DE"],
+          ["pt", "Português", "pt-BR"],
+          ["hi", "हिन्दी", "hi-IN"],
+          ["ar", "العربية", "ar-SA"],
+        ];
+
+        var lang = window.HundliLocalization.getInitialLanguage();
+        if (
+          !LANGS.some(function (l) {
+            return l[0] === lang;
+          })
+        )
+          lang = "en";
+        function norm(t) {
+          return t.replace(/\s+/g, " ").trim();
+        }
+        var targets = [];
+        document
+          .querySelectorAll(
+            ".lesson-bubble, h1, h2, h3, .lesson-step-label, .lesson-lead, caption",
+          )
+          .forEach(function (el) {
+            var key = norm(el.textContent);
+            var noteLink =
+              el.classList.contains("lesson-bubble") && el.querySelector("a");
+            if (noteLink)
+              key = norm(
+                el.textContent.slice(
+                  0,
+                  el.textContent.indexOf(noteLink.textContent),
+                ),
+              );
+            if (
+              window.HundliKeywords.has(key) ||
+              el.classList.contains("lesson-bubble")
+            ) {
+              targets.push({ el: el, key: key, html: el.innerHTML });
+            }
+          });
+        function apply() {
+          document.documentElement.lang = lang;
+          targets.forEach(function (t) {
+            var tr = lang !== "en" && window.HundliKeywords.get(t.key, lang);
+            if (tr) {
+              t.el.textContent = tr;
+              var link = t.html.match(/<a [^>]*href="([^"]+)"[^>]*>/);
+              if (link && t.el.classList.contains("lesson-bubble")) {
+                var a = document.createElement("a");
+                a.href = link[1];
+                a.textContent =
+                  window.HundliKeywords.get("Detailed notes", lang) ||
+                  "Detailed notes";
+                t.el.appendChild(document.createTextNode(" "));
+                t.el.appendChild(a);
+                t.el.appendChild(document.createTextNode("."));
+              }
+            } else {
+              t.el.innerHTML = t.html;
+            }
+            if (t.el.classList.contains("lesson-bubble")) t.el.dir = "auto";
+          });
+          window.HundliLocalization.apply(lang);
+          document
+            .querySelectorAll(".hundli-lang-option")
+            .forEach(function (b) {
+              b.setAttribute(
+                "aria-checked",
+                String(b.getAttribute("data-lang") === lang),
+              );
+            });
+        }
+        var wrap = document.createElement("li");
+        wrap.className = "hundli-settings";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hundli-settings-button";
+        btn.setAttribute("aria-label", "Language");
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "Language \u25BE";
+        var panel = document.createElement("div");
+        panel.className = "hundli-settings-panel";
+        panel.hidden = true;
+        var heading = document.createElement("p");
+        heading.className = "hundli-settings-heading";
+        heading.textContent = "Language";
+        panel.appendChild(heading);
+        LANGS.forEach(function (l) {
+          var opt = document.createElement("button");
+          opt.type = "button";
+          opt.className = "hundli-lang-option";
+          opt.setAttribute("role", "radio");
+          opt.setAttribute("data-lang", l[0]);
+          opt.textContent = l[1];
+          opt.addEventListener("click", function () {
+            lang = l[0];
+            try {
+              localStorage.setItem("hundli-lang", lang);
+            } catch (e) {}
+            apply();
+            panel.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+          });
+          panel.appendChild(opt);
+        });
+        btn.addEventListener("click", function () {
+          panel.hidden = !panel.hidden;
+          btn.setAttribute("aria-expanded", String(!panel.hidden));
+        });
+        document.addEventListener("click", function (event) {
+          if (!panel.hidden && !wrap.contains(event.target)) {
+            panel.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+          }
+        });
+        wrap.appendChild(btn);
+        wrap.appendChild(panel);
+        var nav = document.querySelector(".navbar-nav");
+        if (nav) nav.appendChild(wrap);
+        else {
+          wrap.classList.add("hundli-settings-fixed");
+          document.body.appendChild(wrap);
+        }
+        apply();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,674 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Hangul Acquisition System</title>
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="keywords" content="Hangul, Hundlism, Sejong, acquisition" />
+
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="css/component.css" />
+    <link rel="stylesheet" type="text/css" href="css/section.css" />
+    <script src="js/modernizr.custom.js"></script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-24C1YDPZTS"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-24C1YDPZTS");
+    </script>
+    <style>
+      /* Language settings in the menu bar. */
+      .hundli-settings {
+        position: relative;
+      }
+      .hundli-settings-fixed {
+        position: fixed;
+        top: 64px;
+        right: 12px;
+        z-index: 1031;
+        list-style: none;
+      }
+      .hundli-settings-button {
+        display: block;
+        padding: 15px;
+        border: 0;
+        background: none;
+        color: #9d9d9d;
+        font: inherit;
+        font-size: 14px;
+        line-height: 20px;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .hundli-settings-button:hover,
+      .hundli-settings-button:focus-visible {
+        color: #fff;
+      }
+      .hundli-settings-panel {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        z-index: 1032;
+        min-width: 170px;
+        padding: 8px;
+        border: 1px solid #d7dee8;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(28, 36, 48, 0.18);
+      }
+      .hundli-settings-panel[hidden] {
+        display: none;
+      }
+      .hundli-settings-heading {
+        margin: 4px 8px 8px;
+        color: #475569;
+        font-size: 0.85em;
+        font-weight: 700;
+        text-align: left;
+      }
+      .hundli-lang-option {
+        display: block;
+        width: 100%;
+        padding: 8px;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        color: #1c2430;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .hundli-lang-option:hover,
+      .hundli-lang-option:focus-visible {
+        background: #e8f0fe;
+      }
+      .hundli-lang-option[aria-checked="true"] {
+        background: #e8f0fe;
+        font-weight: 700;
+      }
+      .lesson-bubble[dir="rtl"] {
+        text-align: right;
+      }
+      /* Hero speaker button: same round icon as the lesson pages. */
+      .home-hero .lesson-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        margin-left: 8px;
+        padding: 0;
+        border: 1px solid #d7dee8;
+        border-radius: 999px;
+        background: #fff;
+        color: #2563eb;
+        vertical-align: middle;
+        cursor: pointer;
+      }
+      .home-hero .lesson-icon:hover,
+      .home-hero .lesson-icon:focus-visible {
+        border-color: #2563eb;
+        background: #e8f0fe;
+      }
+      .home-hero .lesson-icon svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      /* King Sejong section: same speaker / speech-bubble pattern as
+         the lesson pages, kept short and centered. */
+      .sejong-section .lesson-heading-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px 12px;
+        margin: 0 0 10px;
+        text-align: left;
+      }
+      .sejong-section .lesson-heading-text h1 {
+        margin: 0;
+        text-align: left;
+      }
+      .sejong-section .lesson-help {
+        display: contents;
+      }
+      .sejong-section .lesson-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border: 1px solid #d7dee8;
+        border-radius: 999px;
+        background: #fff;
+        color: #2563eb;
+        cursor: pointer;
+      }
+      .sejong-section .lesson-icon:hover,
+      .sejong-section .lesson-icon:focus-visible {
+        border-color: #2563eb;
+        background: #e8f0fe;
+      }
+      .sejong-section .lesson-icon svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .sejong-section .lesson-bubble {
+        position: relative;
+        max-width: 900px;
+        margin: 16px auto 0;
+        padding: 14px 18px;
+        border: 1px solid #d7dee8;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(28, 36, 48, 0.08);
+        font-size: 1.05em;
+        line-height: 1.55;
+        text-align: left;
+      }
+      .sejong-section .lesson-bubble::before {
+        content: "";
+        position: absolute;
+        top: -7px;
+        left: calc(50% - 6px);
+        width: 12px;
+        height: 12px;
+        border-top: 1px solid #d7dee8;
+        border-left: 1px solid #d7dee8;
+        background: #fff;
+        transform: rotate(45deg);
+      }
+      .sejong-section .lesson-bubble[hidden] {
+        display: none;
+      }
+      .sejong-section .lesson-bubble[dir="rtl"] {
+        text-align: right;
+      }
+      .sejong-row {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .sejong-portrait {
+        flex: 0 1 300px;
+        width: 100%;
+        max-width: 300px;
+      }
+      .sejong-hangul-svg {
+        display: inline-flex;
+        vertical-align: -0.08em;
+      }
+      .sejong-hangul-svg svg {
+        width: 0.9em;
+        height: 0.9em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .sejong-copy {
+        flex: 1;
+        min-width: 0;
+      }
+      .sejong-section .lesson-lead {
+        margin: 0;
+        font-size: 1.35em;
+        line-height: 1.6;
+        text-align: left;
+      }
+      /* Generic play-button link to the video channel: simple
+         rounded rectangle and triangle drawn here, no brand asset. */
+      .youtube-link,
+      .book-link {
+        margin: 14px 0 0;
+        font-size: 1.15em;
+        font-weight: 700;
+        text-align: left;
+      }
+      .youtube-link a,
+      .book-link a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #2563eb;
+        text-decoration: none;
+      }
+      .youtube-link a:hover,
+      .youtube-link a:focus-visible {
+        color: #1d4ed8;
+        text-decoration: underline;
+      }
+      .youtube-link svg,
+      .book-link svg {
+        flex: 0 0 auto;
+        width: 34px;
+        height: 24px;
+      }
+      @media (max-width: 700px) {
+        .sejong-row {
+          flex-direction: column;
+          gap: 16px;
+        }
+        .sejong-section .lesson-heading-row {
+          justify-content: center;
+          text-align: center;
+        }
+        .sejong-section .lesson-heading-text h1 {
+          text-align: center;
+        }
+        .sejong-section .lesson-lead {
+          font-size: 1.2em;
+          text-align: center;
+        }
+        .youtube-link,
+        .book-link {
+          text-align: center;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="css/menu-icons.css" />
+    <script src="js/keyword-translations.js"></script>
+    <script src="js/HangulConstants.js"></script>
+    <script src="js/sessions.js"></script>
+    <script src="js/korean-localization.js"></script>
+  </head>
+
+  <body
+    id="page-top"
+    data-spy="scroll"
+    data-target="#myNavbar"
+    data-offset="70"
+  >
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button
+            type="button"
+            class="navbar-toggle"
+            aria-label="Toggle navigation"
+            data-toggle="collapse"
+            data-target="#myNavbar"
+          >
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="#page-top"
+            ><img
+              src="images/hundlipattern.svg"
+              style="height: 40px; position: relative; top: -8px"
+          /></a>
+        </div>
+        <div class="collapse navbar-collapse" id="myNavbar">
+          <ul class="nav navbar-nav navbar-right">
+            <li><a href="#sessions">SESSIONS</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="jumbotron home-hero" aria-labelledby="home-hero-title">
+      <div class="home-hero-inner">
+        <img
+          class="home-hero-stone"
+          src="images/rosetta-stone-wide.png"
+          alt="Rosetta Stone with illuminated Hangul shapes"
+        />
+        <div class="home-hero-copy">
+          <h1 id="home-hero-title">Hangul in 1 hour!</h1>
+          <p id="hero-intro">
+            New to Hangul? Discover the Korean alphabet! With Hangul Wing,
+            explore a visual way to learn letters and build syllables in just 1
+            hour.<br />
+            <br />
+            Master the 9 modules in order — that's it!
+            <button
+              class="lesson-icon lesson-listen"
+              type="button"
+              data-note="hero-intro"
+              aria-label="Listen to the introduction"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </button>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container text-center">
+      <a class="anchor" id="sessions"></a>
+      <div class="row module-grid"></div>
+      <script>
+        HundliSessions.renderCards(document.querySelector(".module-grid"));
+      </script>
+    </div>
+
+    <div class="container">
+      <div class="row title-row">
+        <div class="col-md-12">
+          <a class="anchor" id="about"></a>
+          <p class="about-contact-invitation">
+            <span>Have questions or ideas?</span>
+            <a href="contact.html">Contact us</a>
+          </p>
+          <div class="sejong-section">
+            <div class="sejong-row">
+              <img
+                src="images/KingSejongTheGreat.png"
+                alt="King Sejong the Great"
+                class="img-responsive sejong-portrait"
+              />
+              <div class="sejong-copy">
+                <div class="lesson-heading-row">
+                  <div class="lesson-heading-text">
+                    <h1 aria-label="한글 (Hangul) Inventor">
+                      <span class="sejong-hangul-svg" aria-hidden="true">
+                        <svg
+                          viewBox="0 0 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path d="M 40,5 h 20" />
+                          <path d="M 30,12 h 40" />
+                          <path
+                            d="M 50,19 A20,8 0 1,0 50,35 A20,8 0 1,0 50,19"
+                          />
+                          <path d="M 80,3 v 47" />
+                          <path d="M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19" />
+                          <path
+                            d="M 30,5 v 30 h 40"
+                            transform="translate(0,60)"
+                          />
+                        </svg>
+                        <svg
+                          viewBox="0 0 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path d="M 30,5 h 40 v 30" />
+                          <path d="M 20,50 h 60" />
+                          <path
+                            d="M 30,5 h 40 v 15"
+                            transform="translate(0,60)"
+                          />
+                          <path d="M 30,20 h 40" transform="translate(0,60)" />
+                          <path
+                            d="M 30,20 v 15 h 40"
+                            transform="translate(0,60)"
+                          />
+                        </svg>
+                      </span>
+                      (Hangul) Inventor
+                    </h1>
+                  </div>
+                  <div class="lesson-help">
+                    <button
+                      class="lesson-icon lesson-listen"
+                      type="button"
+                      data-note="note-sejong"
+                      aria-label="Listen to the explanation"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="lesson-icon lesson-read"
+                      type="button"
+                      data-note="note-sejong"
+                      aria-expanded="false"
+                      aria-controls="note-sejong"
+                      aria-label="Read the explanation"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 5h16v11H9l-5 4z" />
+                        <path d="M8 9h8M8 12.5h5" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <p class="lesson-lead">
+                  Congratulations — you can now read Hangul! In 1443, King
+                  Sejong the Great created 훈민정음 (Hunminjeongeum), a phonetic
+                  alphabet whose letters follow the shapes and sounds of speech.
+                  Wishing you all the best, Taemin Kim.
+                </p>
+                <p class="youtube-link">
+                  <a
+                    href="https://www.youtube.com/@hundlihangul4163"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg
+                      viewBox="0 0 34 24"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect
+                        x="1"
+                        y="1"
+                        width="32"
+                        height="22"
+                        rx="6"
+                        fill="#2563eb"
+                      />
+                      <path d="M14 7.5v9l8-4.5z" fill="#fff" />
+                    </svg>
+                    <span class="lesson-step-label"
+                      >Watch lessons on the Hundli Hangul YouTube channel.</span
+                    >
+                  </a>
+                </p>
+                <p class="book-link">
+                  <a
+                    href="https://www.lulu.com/spotlight/learnhangul"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg
+                      viewBox="0 0 34 24"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M17 5C13 2.5 7 2 3 3.5V20c4-1.5 10-1 14 1.5C21 19 27 18.5 31 20V3.5C27 2 21 2.5 17 5z"
+                        fill="#2563eb"
+                      />
+                      <path d="M17 5v16.5" stroke="#fff" stroke-width="1.6" />
+                    </svg>
+                    <span class="lesson-step-label"
+                      >Get the book "한글 - Teaching Sounds".</span
+                    >
+                  </a>
+                </p>
+              </div>
+            </div>
+            <p class="lesson-bubble" id="note-sejong" hidden>
+              King Sejong the Great, the fourth king of Joseon, created 훈민정음
+              (Hunminjeongeum) in 1443 for Korean and its neighbors. Its letters
+              are balanced geometric symbols that follow how speech sounds are
+              made, so the letter and the sound match. This site follows the
+              same idea: learn the principles behind the letters, and the
+              letter–sound mapping becomes clear step by step. Congratulations
+              on mastering Hangul — wishing you all the best, Taemin Kim.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer_pane" class="container-fluid">
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <p>Copyright &copy; 2017 Taemin Kim. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+    <script>
+      (function () {
+        var LANGS = [
+          ["en", "English", "en-US"],
+          ["ko", "한국어", "ko-KR"],
+          ["ja", "日本語", "ja-JP"],
+          ["es", "Español", "es-ES"],
+          ["zh", "中文", "zh-CN"],
+          ["fr", "Français", "fr-FR"],
+          ["de", "Deutsch", "de-DE"],
+          ["pt", "Português", "pt-BR"],
+          ["hi", "हिन्दी", "hi-IN"],
+          ["ar", "العربية", "ar-SA"],
+        ];
+
+        var lang = window.HundliLocalization.getInitialLanguage();
+        if (
+          !LANGS.some(function (l) {
+            return l[0] === lang;
+          })
+        )
+          lang = "en";
+        function norm(t) {
+          return t.replace(/\s+/g, " ").trim();
+        }
+        var targets = [];
+        document
+          .querySelectorAll(
+            ".lesson-bubble, h1, h2, h3, .lesson-step-label, .lesson-lead, caption",
+          )
+          .forEach(function (el) {
+            var key = norm(el.textContent);
+            var noteLink =
+              el.classList.contains("lesson-bubble") && el.querySelector("a");
+            if (noteLink)
+              key = norm(
+                el.textContent.slice(
+                  0,
+                  el.textContent.indexOf(noteLink.textContent),
+                ),
+              );
+            if (
+              window.HundliKeywords.has(key) ||
+              el.classList.contains("lesson-bubble")
+            ) {
+              targets.push({ el: el, key: key, html: el.innerHTML });
+            }
+          });
+        function apply() {
+          document.documentElement.lang = lang;
+          targets.forEach(function (t) {
+            var tr = lang !== "en" && window.HundliKeywords.get(t.key, lang);
+            if (tr) {
+              t.el.textContent = tr;
+              var link = t.html.match(/<a [^>]*href="([^"]+)"[^>]*>/);
+              if (link && t.el.classList.contains("lesson-bubble")) {
+                var a = document.createElement("a");
+                a.href = link[1];
+                a.textContent =
+                  window.HundliKeywords.get("Detailed notes", lang) ||
+                  "Detailed notes";
+                t.el.appendChild(document.createTextNode(" "));
+                t.el.appendChild(a);
+                t.el.appendChild(document.createTextNode("."));
+              }
+            } else {
+              t.el.innerHTML = t.html;
+            }
+            if (t.el.classList.contains("lesson-bubble")) t.el.dir = "auto";
+          });
+          window.HundliLocalization.apply(lang);
+          document
+            .querySelectorAll(".hundli-lang-option")
+            .forEach(function (b) {
+              b.setAttribute(
+                "aria-checked",
+                String(b.getAttribute("data-lang") === lang),
+              );
+            });
+        }
+        var wrap = document.createElement("li");
+        wrap.className = "hundli-settings";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hundli-settings-button";
+        btn.setAttribute("aria-label", "Language");
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "Language \u25BE";
+        var panel = document.createElement("div");
+        panel.className = "hundli-settings-panel";
+        panel.hidden = true;
+        var heading = document.createElement("p");
+        heading.className = "hundli-settings-heading";
+        heading.textContent = "Language";
+        panel.appendChild(heading);
+        LANGS.forEach(function (l) {
+          var opt = document.createElement("button");
+          opt.type = "button";
+          opt.className = "hundli-lang-option";
+          opt.setAttribute("role", "radio");
+          opt.setAttribute("data-lang", l[0]);
+          opt.textContent = l[1];
+          opt.addEventListener("click", function () {
+            lang = l[0];
+            try {
+              localStorage.setItem("hundli-lang", lang);
+            } catch (e) {}
+            apply();
+            panel.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+          });
+          panel.appendChild(opt);
+        });
+        btn.addEventListener("click", function () {
+          panel.hidden = !panel.hidden;
+          btn.setAttribute("aria-expanded", String(!panel.hidden));
+        });
+        document.addEventListener("click", function (event) {
+          if (!panel.hidden && !wrap.contains(event.target)) {
+            panel.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+          }
+        });
+        wrap.appendChild(btn);
+        wrap.appendChild(panel);
+        var nav = document.querySelector(".navbar-nav");
+        if (nav) nav.appendChild(wrap);
+        else {
+          wrap.classList.add("hundli-settings-fixed");
+          document.body.appendChild(wrap);
+        }
+        apply();
+      })();
+    </script>
+  </body>
+</html>

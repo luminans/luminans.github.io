@@ -1,0 +1,112 @@
+.h1 {
+    margin: 30px 0 0;
+    font-size:16px;
+    font-family:serif;
+}            
+
+.container {
+    padding-bottom: 20px;
+}
+
+.home-hero {
+    margin: 0 0 20px;
+    padding: 70px 24px 24px;
+    background: #fff;
+    color: #101010;
+}
+.home-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    align-items: center;
+    gap: clamp(16px, 4vw, 64px);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.home-hero-stone {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 72vh;
+    object-fit: contain;
+}
+.home-hero-copy h1 {
+    margin: 0 0 0.7em;
+    font-size: clamp(32px, 5vw, 76px);
+    font-weight: 800;
+    line-height: 1.08;
+}
+.home-hero-copy p {
+    margin: 0;
+    font-size: clamp(16px, 1.6vw, 24px);
+    line-height: 1.55;
+}
+@media (max-width: 700px) {
+    .home-hero { padding: 60px 16px 20px; }
+    .home-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .home-hero-stone { max-height: 42vh; }
+    .home-hero-copy { text-align: center; }
+    .home-hero-copy h1 { margin-bottom: 0.4em; }
+}
+
+.title-row {   
+    margin-bottom:20px;
+}
+
+.aboutstart:first-child:first-letter {
+    float: left;
+    font-family: serif;
+    font-size: 44px;
+    line-height: 32px;
+    padding-top: 4px;
+    padding-right: 2px;
+    padding-left: 3px;
+}
+
+.crossed {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+}
+
+#contact_pane {
+    background-image: url('../images/pencils.jpg');
+    background-size: cover;
+    /* min-height: 100vh; */
+    padding-bottom: 20px;
+}
+
+#footer_pane {
+    padding-top: 15px;
+    background-color: black;
+    color: grey;
+    padding-bottom: 20px;
+}
+
+a.anchor {
+    display: block;
+    position: relative;
+    top: -50px;
+    visibility: hidden;
+}
+
+.help-block {
+    font-weight: bold;
+    background-color:bisque;
+    color:crimson;
+}
+
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 30px;
+}
+.module-grid::before, .module-grid::after { display: none; }
+.module-card { min-width: 0; }
+@media (max-width: 991px) {
+    .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575px) {
+    .module-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}

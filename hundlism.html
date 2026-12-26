@@ -1,0 +1,741 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="keywords" content="Hangul, Hundlism, Sejong, acquisition" />
+
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/letter.css" />
+    <link rel="stylesheet" type="text/css" href="css/default.css" />
+    <link rel="stylesheet" type="text/css" href="css/section.css" />
+    <link rel="stylesheet" type="text/css" href="css/component.css" />
+    <script src="js/modernizr.custom.js"></script>
+
+    <title>Hangul Acquisition System</title>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-24C1YDPZTS"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-24C1YDPZTS");
+    </script>
+
+    <object
+      id="svgGraphoneme"
+      data="images/letters.svg"
+      type="image/svg+xml"
+      height="0"
+      width="150"
+    >
+      Your browser doesn't support SVG
+    </object>
+    <link rel="stylesheet" type="text/css" href="css/sound-map.css" />
+    <link rel="stylesheet" href="css/module-nav.css" />
+    <link rel="stylesheet" href="css/menu-icons.css" />
+    <script src="js/keyword-translations.js"></script>
+    <script src="js/HangulConstants.js"></script>
+    <script src="js/sessions.js"></script>
+    <script src="js/korean-localization.js"></script>
+  </head>
+
+  <body
+    id="page-top"
+    data-spy="scroll"
+    data-target="#myNavbar"
+    data-offset="70"
+    class="module-page lesson-page"
+  >
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button
+            type="button"
+            class="navbar-toggle"
+            aria-label="Toggle navigation"
+            data-toggle="collapse"
+            data-target="#myNavbar"
+          >
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html#page-top"
+            ><img
+              src="images/hundlipattern.svg"
+              style="height: 40px; position: relative; top: -8px"
+          /></a>
+        </div>
+        <div class="collapse navbar-collapse" id="myNavbar">
+          <ul class="nav navbar-nav navbar-right">
+            <li>
+              <a href="index.html#sessions">SESSIONS</a>
+            </li>
+            <li>
+              <a href="index.html#about">ABOUT</a>
+            </li>
+            <li>
+              <a href="index.html#contact">CONTACT</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <nav class="module-top-nav" aria-label="Module navigation">
+      <a
+        class="module-nav-link"
+        rel="prev"
+        href="index.html#sessions"
+        aria-label="Previous: All sessions"
+        >Previous</a
+      >
+      <a
+        class="module-nav-link"
+        rel="next"
+        href="primitiveletters.html"
+        aria-label="Next: Primitive Letters"
+        >Next</a
+      >
+    </nav>
+
+    <article class="article">
+      <div class="container text-center">
+        <div class="row title-row">
+          <div class="col-md-12">
+            <a class="anchor" id="hundlism"></a>
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h1 class="nature-sound-title">
+                  <span>SOUNDS</span> <span>IN NATURE</span>
+                </h1>
+              </div>
+              <div class="lesson-help">
+                <button
+                  class="lesson-icon lesson-listen"
+                  type="button"
+                  data-note="note-hundlism-1"
+                  aria-label="Listen to the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="lesson-icon lesson-read"
+                  type="button"
+                  data-note="note-hundlism-1"
+                  aria-expanded="false"
+                  aria-controls="note-hundlism-1"
+                  aria-label="Read the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v11H9l-5 4z" />
+                    <path d="M8 9h8M8 12.5h5" />
+                  </svg>
+                </button>
+                <p class="lesson-bubble" id="note-hundlism-1" hidden>
+                  Welcome! Before there are letters, there are sounds. In
+                  nature, a sound opens, lasts for a little while, and then
+                  closes — like a horn, the wind, or your own voice. Every
+                  syllable you speak does the same: it opens, it lasts, and it
+                  closes. Hangul letters were made to follow these natural
+                  shapes of speech, so the letters look like the sounds they
+                  make. Take your time. Look at the two pictures, listen to the
+                  sound, and notice how opening, lasting, and closing fit
+                  together into one syllable.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <figure class="figure figure-center nature-sound-figure">
+              <table class="table">
+                <tbody style="text-align: center">
+                  <tr>
+                    <th colspan="2" style="text-align: center; border: none">
+                      <div class="valve-controls">
+                        <div class="valve-control-row">
+                          <div
+                            id="valve-sound-demo"
+                            class="valve-sound-demo"
+                            role="button"
+                            tabindex="0"
+                            aria-label="Play valve and boat horn"
+                            aria-pressed="false"
+                          >
+                            <svg
+                              id="valve-animation"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="135"
+                              height="70"
+                              viewBox="0 -10 135 70"
+                              aria-hidden="true"
+                            >
+                              <style>
+                                .valve-body {
+                                  fill: #d8d8d8;
+                                }
+                                .valve-handle {
+                                  fill: none;
+                                  stroke: red;
+                                  stroke-width: 5;
+                                  stroke-linecap: round;
+                                  stroke-linejoin: round;
+                                }
+                              </style>
+                              <rect
+                                x="0"
+                                y="0"
+                                width="75"
+                                height="50"
+                                class="valve-body"
+                              />
+                              <g
+                                id="airflow"
+                                fill="none"
+                                stroke="#1677d2"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                                stroke-dasharray="4 8"
+                                opacity="0"
+                              >
+                                <path data-start-y="5" d="M0 5H75" />
+                                <path data-start-y="15" d="M0 15H75" />
+                                <path data-start-y="25" d="M0 25H75" />
+                                <path data-start-y="35" d="M0 35H75" />
+                                <path data-start-y="45" d="M0 45H75" />
+                              </g>
+                              <g class="valve-play-icon" pointer-events="none">
+                                <circle
+                                  cx="27"
+                                  cy="25"
+                                  r="14"
+                                  fill="#fff"
+                                  stroke="#315b75"
+                                  stroke-width="2"
+                                />
+                                <path
+                                  id="valve-play-symbol"
+                                  d="M23 17L35 25L23 33Z"
+                                  fill="#315b75"
+                                />
+                              </g>
+                              <path
+                                id="valve-handle"
+                                d="M75 50V0"
+                                class="valve-handle"
+                                transform="rotate(0 75 50)"
+                              />
+                            </svg>
+                          </div>
+                          <button
+                            type="button"
+                            id="valve-volume"
+                            class="valve-volume"
+                            aria-label="Volume"
+                            aria-expanded="false"
+                            aria-controls="valve-volume-panel"
+                          >
+                            <svg
+                              viewBox="0 0 24 24"
+                              width="24"
+                              height="24"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M3 9h4l5-4v14l-5-4H3z"
+                                fill="currentColor"
+                              />
+                              <path
+                                class="volume-waves"
+                                d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                              />
+                              <path
+                                class="volume-muted"
+                                d="M15 9l6 6m0-6-6 6"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                        <div
+                          id="valve-volume-panel"
+                          class="valve-volume-panel"
+                          hidden
+                        >
+                          <label for="valve-volume-slider"
+                            >Volume
+                            <output
+                              id="valve-volume-value"
+                              for="valve-volume-slider"
+                              >10%</output
+                            ></label
+                          >
+                          <input
+                            id="valve-volume-slider"
+                            type="range"
+                            min="0"
+                            max="100"
+                            step="1"
+                            value="10"
+                          />
+                          <button type="button" id="valve-mute">Mute</button>
+                        </div>
+                      </div>
+                      <audio
+                        id="valve-sound"
+                        src="sounds/HornOpenLastClose45.wav"
+                        preload="auto"
+                        autoplay
+                        loop
+                        hidden
+                      ></audio>
+                      <span
+                        id="valve-sound-status"
+                        class="sr-only"
+                        role="status"
+                        aria-live="polite"
+                      ></span>
+                    </th>
+                  </tr>
+                  <tr>
+                    <td style="border: none">
+                      <div class="syllable-pattern-card speech-phase-card">
+                        <svg
+                          id="speechSyllableFigure"
+                          class="figuresyllable"
+                          viewBox="0 0 300 300"
+                          xmlns="http://www.w3.org/2000/svg"
+                          role="img"
+                          aria-label="Speech syllable: opening, lasting, closing"
+                        >
+                          <style>
+                            #speechSyllableFigure .phase-label {
+                              font-family: Arial, sans-serif;
+                              font-size: 44px;
+                              font-weight: 700;
+                              text-anchor: middle;
+                            }
+                            #speechSyllableFigure
+                              .phase-label[data-phase="opening"] {
+                              fill: #00ffff;
+                            }
+                            #speechSyllableFigure
+                              .phase-label[data-phase="lasting"] {
+                              fill: #0000ff;
+                            }
+                            #speechSyllableFigure
+                              .phase-label[data-phase="closing"] {
+                              fill: #ffff00;
+                            }
+                          </style>
+                          <text
+                            class="phase-label"
+                            data-phase="opening"
+                            x="150"
+                            y="74"
+                          >
+                            Opening
+                          </text>
+                          <text
+                            class="phase-label"
+                            data-phase="lasting"
+                            x="150"
+                            y="162"
+                          >
+                            Lasting
+                          </text>
+                          <text
+                            class="phase-label"
+                            data-phase="closing"
+                            x="150"
+                            y="254"
+                          >
+                            Closing
+                          </text>
+                        </svg>
+                        <img
+                          class="syllable-pattern-overlay"
+                          src="images/hundlipattern.svg"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="speech-lobe-reveal"
+                          id="speech-opening-fill"
+                          src="images/hundli-opening-fill.svg"
+                          data-flow-path="M3.4 25.8 C2.5 22.8 2.1 19.2 2.9 15.8 C3.8 11.4 6.5 8.2 10 5.9 C13.5 3.7 17.2 4.5 20.2 5.6 S23.5 6.6 24.6 6.8"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="speech-lobe-reveal"
+                          id="speech-lasting-fill"
+                          src="images/hundli-lasting-fill.svg"
+                          data-flow-path="M26.4 8.2 C27 11.1 24.6 14.2 21.3 15.6 C17.8 17 14.7 15.3 11.2 16.3 C7.8 17.2 5.5 19.5 4.7 22.3"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="speech-lobe-reveal"
+                          id="speech-closing-fill"
+                          src="images/hundli-closing-fill.svg"
+                          data-flow-path="M9.4 23.6 C12 24.8 15.6 25 19.1 23.2 C22.7 21.4 25.1 18.2 26.3 14.7 C27.4 11.8 27.2 9.2 26.4 8.2"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </td>
+                    <td style="border: none">
+                      <div class="syllable-pattern-card">
+                        <svg
+                          id="graphicSyllableFigure"
+                          class="figuresyllable"
+                          viewBox="0 0 100 100"
+                          xmlns="http://www.w3.org/2000/svg"
+                          aria-hidden="true"
+                        >
+                          <style>
+                            .syllable-part {
+                              fill: none;
+                              stroke: #000;
+                              stroke-linecap: round;
+                              stroke-width: 5;
+                            }
+                          </style>
+                          <g class="phase-part" data-phase="opening">
+                            <path
+                              class="syllable-part"
+                              d="M50 2.5a20 15 0 1 0 0 30 20 15 0 1 0 0-30"
+                            />
+                          </g>
+                          <g class="phase-part" data-phase="lasting">
+                            <path class="syllable-part" d="M20 50h60M85 3v47" />
+                          </g>
+                          <g class="phase-part" data-phase="closing">
+                            <path
+                              class="syllable-part"
+                              d="M50 67.5a20 15 0 1 0 0 30 20 15 0 1 0 0-30"
+                            />
+                          </g>
+                        </svg>
+                        <img
+                          class="syllable-pattern-overlay"
+                          src="images/hundlipattern.svg"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="speech-lobe-reveal graphic-lobe-reveal"
+                          data-phase="opening"
+                          src="images/hundli-opening-fill.svg"
+                          data-flow-path="M3.4 25.8 C2.5 22.8 2.1 19.2 2.9 15.8 C3.8 11.4 6.5 8.2 10 5.9 C13.5 3.7 17.2 4.5 20.2 5.6 S23.5 6.6 24.6 6.8"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="speech-lobe-reveal graphic-lobe-reveal"
+                          data-phase="lasting"
+                          src="images/hundli-lasting-fill.svg"
+                          data-flow-path="M26.4 8.2 C27 11.1 24.6 14.2 21.3 15.6 C17.8 17 14.7 15.3 11.2 16.3 C7.8 17.2 5.5 19.5 4.7 22.3"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="speech-lobe-reveal graphic-lobe-reveal"
+                          data-phase="closing"
+                          src="images/hundli-closing-fill.svg"
+                          data-flow-path="M9.4 23.6 C12 24.8 15.6 25 19.1 23.2 C22.7 21.4 25.1 18.2 26.3 14.7 C27.4 11.8 27.2 9.2 26.4 8.2"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="border: none">(a) Speech Syllable</td>
+                    <td style="border: none">(b) Graphic Syllable</td>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h1 class="text-center">LETTERS IN NATURE</h1>
+              </div>
+              <div class="lesson-help">
+                <button
+                  class="lesson-icon lesson-listen"
+                  type="button"
+                  data-note="note-hundlism-2"
+                  aria-label="Listen to the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="lesson-icon lesson-read"
+                  type="button"
+                  data-note="note-hundlism-2"
+                  aria-expanded="false"
+                  aria-controls="note-hundlism-2"
+                  aria-label="Read the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v11H9l-5 4z" />
+                    <path d="M8 9h8M8 12.5h5" />
+                  </svg>
+                </button>
+                <p class="lesson-bubble" id="note-hundlism-2" hidden>
+                  These simple shapes from nature — a dot, lines, a circle, a
+                  square, and a triangle — become the letters of Hangul. Look
+                  slowly, and follow along one step at a time. There is no
+                  hurry.
+                </p>
+              </div>
+            </div>
+            <table class="table nature-letter-map">
+              <tbody>
+                <tr>
+                  <th scope="row" class="nature-map-heading">
+                    Dot and<br />Lines
+                  </th>
+                  <td>
+                    <div class="nature-map-pair">
+                      <img src="images/primitiveletters_dot.svg" alt="dot" />
+                    </div>
+                  </td>
+                  <td>
+                    <div class="nature-map-pair">
+                      <img
+                        src="images/primitiveletters_horizontal_line.svg"
+                        alt="horizontal line"
+                      />
+                    </div>
+                  </td>
+                  <td>
+                    <div class="nature-map-pair">
+                      <img
+                        src="images/primitiveletters_vertical_line.svg"
+                        alt="vertical line"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="nature-map-heading">
+                    Basic<br />Shapes
+                  </th>
+                  <td>
+                    <div class="nature-map-pair">
+                      <img
+                        src="images/primitiveletters_circle.svg"
+                        alt="circle"
+                      />
+                    </div>
+                  </td>
+                  <td>
+                    <div class="nature-map-pair">
+                      <img
+                        src="images/primitiveletters_square.svg"
+                        alt="square"
+                      />
+                    </div>
+                  </td>
+                  <td>
+                    <div class="nature-map-pair">
+                      <img
+                        src="images/primitiveletters_triangle.svg"
+                        alt="triangle"
+                      />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </article>
+    <nav class="module-pagination" aria-label="Module navigation">
+      <a
+        class="module-nav-link"
+        rel="prev"
+        href="index.html#sessions"
+        aria-label="Previous: All sessions"
+        >Previous: All sessions</a
+      >
+      <a
+        class="module-nav-link"
+        rel="next"
+        href="primitiveletters.html"
+        aria-label="Next: Primitive Letters"
+        >Next: Primitive Letters</a
+      >
+    </nav>
+
+    <div id="footer_pane" class="container-fluid">
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <p>Copyright &copy; Taemin Kim 2017</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+
+    <script src="js/valve-sound.js"></script>
+    <script>
+      (function () {
+        var LANGS = Object.entries(HundliResources.languages).map(
+          function (entry) {
+            return [entry[0], entry[1].name, entry[1].locale];
+          },
+        );
+
+        var lang = window.HundliLocalization.getInitialLanguage();
+        if (
+          !LANGS.some(function (l) {
+            return l[0] === lang;
+          })
+        )
+          lang = "en";
+        function norm(t) {
+          return t.replace(/\s+/g, " ").trim();
+        }
+        var targets = [];
+        document
+          .querySelectorAll(
+            ".lesson-bubble, h1, h2, h3, .lesson-step-label, .lesson-lead, caption",
+          )
+          .forEach(function (el) {
+            var key = norm(el.textContent);
+            var noteLink =
+              el.classList.contains("lesson-bubble") && el.querySelector("a");
+            if (noteLink)
+              key = norm(
+                el.textContent.slice(
+                  0,
+                  el.textContent.indexOf(noteLink.textContent),
+                ),
+              );
+            if (
+              window.HundliKeywords.has(key) ||
+              el.classList.contains("lesson-bubble")
+            ) {
+              targets.push({ el: el, key: key, html: el.innerHTML });
+            }
+          });
+        function apply() {
+          document.documentElement.lang = lang;
+          targets.forEach(function (t) {
+            var tr = lang !== "en" && window.HundliKeywords.get(t.key, lang);
+            if (tr) {
+              t.el.textContent = tr;
+              var link = t.html.match(/<a [^>]*href="([^"]+)"[^>]*>/);
+              if (link && t.el.classList.contains("lesson-bubble")) {
+                var a = document.createElement("a");
+                a.href = link[1];
+                a.textContent =
+                  window.HundliKeywords.get("Detailed notes", lang) ||
+                  "Detailed notes";
+                t.el.appendChild(document.createTextNode(" "));
+                t.el.appendChild(a);
+                t.el.appendChild(document.createTextNode("."));
+              }
+            } else {
+              t.el.innerHTML = t.html;
+            }
+            if (t.el.classList.contains("lesson-bubble")) t.el.dir = "auto";
+          });
+          window.HundliLocalization.apply(lang);
+          document
+            .querySelectorAll(".hundli-lang-option")
+            .forEach(function (b) {
+              b.setAttribute(
+                "aria-checked",
+                String(b.getAttribute("data-lang") === lang),
+              );
+            });
+        }
+        var wrap = document.createElement("li");
+        wrap.className = "hundli-settings";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hundli-settings-button";
+        btn.setAttribute("aria-label", "Language");
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "Language \u25BE";
+        var panel = document.createElement("div");
+        panel.className = "hundli-settings-panel";
+        panel.hidden = true;
+        var heading = document.createElement("p");
+        heading.className = "hundli-settings-heading";
+        heading.textContent = "Language";
+        panel.appendChild(heading);
+        LANGS.forEach(function (l) {
+          var opt = document.createElement("button");
+          opt.type = "button";
+          opt.className = "hundli-lang-option";
+          opt.setAttribute("role", "radio");
+          opt.setAttribute("data-lang", l[0]);
+          opt.textContent = l[1];
+          opt.addEventListener("click", function () {
+            lang = l[0];
+            try {
+              localStorage.setItem("hundli-lang", lang);
+            } catch (e) {}
+            apply();
+            panel.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+          });
+          panel.appendChild(opt);
+        });
+        btn.addEventListener("click", function () {
+          panel.hidden = !panel.hidden;
+          btn.setAttribute("aria-expanded", String(!panel.hidden));
+        });
+        document.addEventListener("click", function (event) {
+          if (!panel.hidden && !wrap.contains(event.target)) {
+            panel.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+          }
+        });
+        wrap.appendChild(btn);
+        wrap.appendChild(panel);
+        var nav = document.querySelector(".navbar-nav");
+        if (nav) nav.appendChild(wrap);
+        else {
+          wrap.classList.add("hundli-settings-fixed");
+          document.body.appendChild(wrap);
+        }
+        apply();
+      })();
+    </script>
+  </body>
+</html>

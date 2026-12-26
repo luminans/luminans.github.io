@@ -1,0 +1,1613 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Hangul Acquisition System</title>
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="keywords" content="Hangul, Hundlism, Sejong, acquisition" />
+
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/letter.css" />
+    <link rel="stylesheet" type="text/css" href="css/default.css" />
+    <link rel="stylesheet" type="text/css" href="css/section.css" />
+    <link rel="stylesheet" type="text/css" href="css/component.css" />
+    <link rel="stylesheet" type="text/css" href="css/sound-map.css" />
+    <style>
+      /* The white canvas keeps its own size, border, radius, and
+         fixed left/right padding from the shared CSS. Inside it,
+         the table width itself is proportional to the canvas:
+         the table fills 100% of the canvas inner width, so as
+         the canvas narrows the table narrows in proportion,
+         while the fixed margin stays fixed and the table never
+         touches the border. */
+      body.lesson-page
+        .article
+        figure.figure.figure-center.derived-vowel-table-figure
+        > table.table.derived-vowel-table {
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: none !important;
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+      }
+      /* Narrow screens: letter.css turns lesson tables into
+         display:block with overflow-x:auto at 767px and below,
+         which breaks the fixed table layout, so the table stops
+         filling the canvas inner width and the cells stop being
+         quarters of it. These two tables already fit (fixed
+         layout, 4 x 25% columns), so keep them real tables at
+         every width; the fixed canvas margin stays fixed. */
+      @media (max-width: 767px) {
+        body.lesson-page
+          .article
+          figure.figure.figure-center.derived-vowel-table-figure
+          > table.table.derived-vowel-table {
+          display: table !important;
+          overflow-x: visible !important;
+        }
+      }
+      /* Use the same double divider width throughout both vowel tables. */
+      body.lesson-page .article .derived-vowel-table .doubleleft {
+        border-left: 4px double #bbb;
+      }
+      body.lesson-page .article .derived-vowel-table .doubleright {
+        border-right: 4px double #bbb;
+      }
+      body.lesson-page .article .derived-vowel-table .doublebottom {
+        border-bottom: 4px double #bbb;
+      }
+    </style>
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="js/modernizr.custom.js"></script>
+
+    <script src="js/HangulConstants.js"></script>
+    <script src="HangulHtmlConstants.js"></script>
+    <script src="js/renderSyllable.js"></script>
+    <script src="js/OriginalLetterPaths.js"></script>
+    <script src="js/LetterSyllable.js"></script>
+    <script src="js/AnimateSyllable.js"></script>
+    <script src="js/DecodeSyllable.js"></script>
+    <script src="js/SpeakSyllable.js"></script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-24C1YDPZTS"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-24C1YDPZTS");
+    </script>
+
+    <object
+      id="svgGraphoneme"
+      data="images/letters.svg"
+      type="image/svg+xml"
+      height="0"
+      width="150"
+    >
+      Your browser doesn't support SVG
+    </object>
+    <link rel="stylesheet" href="css/module-nav.css" />
+    <link rel="stylesheet" href="css/menu-icons.css" />
+    <script src="js/keyword-translations.js"></script>
+    <script src="js/sessions.js"></script>
+    <script src="js/korean-localization.js"></script>
+  </head>
+
+  <body
+    id="page-top"
+    data-spy="scroll"
+    data-target="#myNavbar"
+    data-offset="70"
+    class="module-page lesson-page"
+  >
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button
+            type="button"
+            class="navbar-toggle"
+            aria-label="Toggle navigation"
+            data-toggle="collapse"
+            data-target="#myNavbar"
+          >
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html#page-top"
+            ><img
+              src="images/hundlipattern.svg"
+              style="height: 40px; position: relative; top: -8px"
+          /></a>
+        </div>
+        <div class="collapse navbar-collapse" id="myNavbar">
+          <ul class="nav navbar-nav navbar-right">
+            <li>
+              <a href="index.html#sessions">SESSIONS</a>
+            </li>
+            <li>
+              <a href="index.html#about">ABOUT</a>
+            </li>
+            <li>
+              <a href="index.html#contact">CONTACT</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <nav class="module-top-nav" aria-label="Module navigation">
+      <a
+        class="module-nav-link"
+        rel="prev"
+        href="basic_consonants.html"
+        aria-label="Previous: Basic Consonants"
+        >Previous</a
+      >
+      <a
+        class="module-nav-link"
+        rel="next"
+        href="derived_consonants.html"
+        aria-label="Next: Derived Consonants"
+        >Next</a
+      >
+    </nav>
+
+    <article class="article">
+      <div class="container">
+        <div class="row title-row">
+          <div class="col-md-12 text-center">
+            <a class="anchor" id="primitivesyllables"></a>
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h1>DERIVED VOWELS</h1>
+              </div>
+              <div class="lesson-help">
+                <button
+                  class="lesson-icon lesson-listen"
+                  type="button"
+                  data-note="note-derived-vowels-1"
+                  aria-label="Listen to the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="lesson-icon lesson-read"
+                  type="button"
+                  data-note="note-derived-vowels-1"
+                  aria-expanded="false"
+                  aria-controls="note-derived-vowels-1"
+                  aria-label="Read the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v11H9l-5 4z" />
+                    <path d="M8 9h8M8 12.5h5" />
+                  </svg>
+                </button>
+                <p class="lesson-bubble" id="note-derived-vowels-1" hidden>
+                  The derived vowel letters add a dot or a vertical line to
+                  their base letters. There are two types of iotation depending
+                  on the occurrence of ㅣ: pre-iotation (pre-occurrence of the
+                  sound ㅣ) and post-iotation (post-occurrence of the letter
+                  ㅣ).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center" aria-label="VOWELS WITH ㅣ AFTER">
+                  VOWELS WITH
+                  <span
+                    class="inline-hangul-letter"
+                    style="
+                      position: relative;
+                      display: inline-block;
+                      width: 1.05em;
+                      height: 0.7em;
+                      vertical-align: baseline;
+                    "
+                    aria-hidden="true"
+                  >
+                    <svg
+                      class="table-hangul-svg inline-hangul-svg"
+                      style="
+                        position: absolute;
+                        left: 50%;
+                        bottom: 0;
+                        width: 0.5em;
+                        height: 0.7em;
+                        transform: translateX(-50%);
+                        stroke-width: 10;
+                        overflow: visible;
+                      "
+                      viewBox="72 -0.5 26 54"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M 85,3 v 47" />
+                    </svg>
+                    <span class="hangul-copy-text">ㅣ</span>
+                  </span>
+                  AFTER
+                </h4>
+              </div>
+              <div class="lesson-help">
+                <button
+                  class="lesson-icon lesson-listen"
+                  type="button"
+                  data-note="note-derived-vowels-2"
+                  aria-label="Listen to the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="lesson-icon lesson-read"
+                  type="button"
+                  data-note="note-derived-vowels-2"
+                  aria-expanded="false"
+                  aria-controls="note-derived-vowels-2"
+                  aria-label="Read the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v11H9l-5 4z" />
+                    <path d="M8 9h8M8 12.5h5" />
+                  </svg>
+                </button>
+                <p class="lesson-bubble" id="note-derived-vowels-2" hidden>
+                  The raised tongue back modulates all pictographic vowels
+                  except ㅣ into their post-iotized vowels, whose letters are
+                  denoted by adding ㅣ to the right of their base letters. For
+                  example, ㅐ for [æ] and ㅔ for [e] are the post-iotized vowels
+                  of [ɑ] and [ə], respectively.
+                </p>
+              </div>
+            </div>
+            <figure class="figure figure-center derived-vowel-table-figure">
+              <table
+                class="table derived-vowel-table"
+                style="table-layout: fixed; border-collapse: collapse"
+              >
+                <colgroup>
+                  <col style="width: 25%" />
+                  <col style="width: 25%" />
+                  <col style="width: 25%" />
+                  <col style="width: 25%" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th
+                      colspan="2"
+                      style="
+                        text-align: center;
+                        border: none;
+                        border-right: double 4px #bbb;
+                        border-bottom: double 4px #bbb;
+                      "
+                    >
+                      <a href="basic_vowels.html#basicsyllables"
+                        >Basic Vowels</a
+                      >
+                    </th>
+                    <th
+                      colspan="2"
+                      style="
+                        text-align: center;
+                        border: none;
+                        border-bottom: double 4px #bbb;
+                      "
+                    >
+                      <a href="primitiveletters.html#lasting-sound"
+                        >Primitive Vowels</a
+                      >
+                    </th>
+                  </tr>
+                </thead>
+                <tbody style="text-align: center">
+                  <tr class="horizontal">
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅓ"
+                        aria-label="ㅓ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="35 -23.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 80,19 A1,1 0 1,0 80,21 A1,1 0 1,0 80,19 M 90,3 v 47"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅓ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅏ"
+                        aria-label="ㅏ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="35 -23.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 80,3 v 47 M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅏ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td
+                      class="doubleleft"
+                      style="border-left: double 4px #bbb"
+                    ></td>
+                    <td class="vertical">
+                      <span class="syltab"></span>
+                    </td>
+                  </tr>
+                  <tr class="horizontal">
+                    <td class="vertical" style="border-bottom: double 4px #888">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅜ"
+                        aria-label="ㅜ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="0 0.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 20,45 h 60 M 50,54 A1,1 0 1,0 50,56 A1,1 0 1,0 50,54"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅜ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical" style="border-bottom: double 4px #888">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅗ"
+                        aria-label="ㅗ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="0 -0.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 50,44 A1,1 0 1,0 50,46 A1,1 0 1,0 50,44 M 20,55 h 60"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅗ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td
+                      class="doubleleft vertical"
+                      style="
+                        border-left: double 4px #bbb;
+                        border-bottom: double 4px #888;
+                      "
+                    >
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅡ"
+                        aria-label="ㅡ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="0 0 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M 20,50 h 60" />
+                          </svg>
+                          <span class="hangul-copy-text">ㅡ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical" style="border-bottom: double 4px #888">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㆍ"
+                        aria-label="ㆍ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="0 0 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 50,49 A1,1 0 1,0 50,51 A1,1 0 1,0 50,49"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㆍ</span>
+                        </span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="horizontal">
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅔ"
+                        aria-label="ㅔ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="39.5 -23.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 80,19 A1,1 0 1,0 80,21 A1,1 0 1,0 80,19 M 90,3 v 47 M 100,3 v 47"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅔ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅐ"
+                        aria-label="ㅐ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="40 -23.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 80,3 v 47 M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19 M 100,3 v 47"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅐ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td
+                      colspan="2"
+                      class="doubleleft vertical"
+                      style="border-left: double 4px #bbb"
+                    >
+                      <span class="syltab">Post-iotized</span>
+                    </td>
+                  </tr>
+                  <tr class="horizontal">
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅟ"
+                        aria-label="ㅟ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="5 -22 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 20,45 h 60 M 50,54 A1,1 0 1,0 50,56 A1,1 0 1,0 50,54 M 90,0 v 50"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅟ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅚ"
+                        aria-label="ㅚ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="5 -22.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 50,44 A1,1 0 1,0 50,46 A1,1 0 1,0 50,44 M 20,55 h 60 M 90,0 v 50"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅚ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td
+                      class="doubleleft vertical"
+                      style="border-left: double 4px #bbb"
+                    >
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅢ"
+                        aria-label="ㅢ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="5 -25 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M 20,50 h 60 M 90,0 v 50" />
+                          </svg>
+                          <span class="hangul-copy-text">ㅢ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㆎ"
+                        aria-label="ㆎ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="20 -24.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 50,49 A1,1 0 1,0 50,51 A1,1 0 1,0 50,49 M 90,0 v 50"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㆎ</span>
+                        </span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+            <figure
+              class="figure figure-center"
+              style="display: none !important"
+            >
+              <table class="table">
+                <tbody style="text-align: center">
+                  <tr>
+                    <td style="border: none">
+                      <img
+                        id="raised-speech-profile"
+                        class="fonleft"
+                        style="
+                          width: 200px;
+                          vertical-align: top;
+                          background: url(&quot;images/nasaltract.svg&quot;)
+                            center top no-repeat;
+                          background-size: 200px auto;
+                          z-index: 99;
+                        "
+                        src="images/speech00.svg"
+                        alt="Tongue-root-raised vowel articulation profile"
+                      />
+                    </td>
+                    <td style="border: none">
+                      <svg
+                        id="raised-letter-formation"
+                        style="
+                          width: 150px;
+                          height: 150px;
+                          padding: 0.2em;
+                          overflow: visible;
+                          fill: none;
+                          stroke: #020202;
+                          stroke-width: 4.5;
+                          stroke-linecap: round;
+                          stroke-linejoin: round;
+                          background:
+                            linear-gradient(
+                              to bottom,
+                              rgba(255, 255, 255, 0.7) 0%,
+                              rgba(255, 255, 255, 0.7) 100%
+                            ),
+                            url(&quot;images/hundlipattern.svg&quot;) center
+                              center no-repeat;
+                          background-size: 150px 150px;
+                        "
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewbox="-8 -8 116 116"
+                      ></svg>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th style="text-align: center; border: none">
+                      Speech Production
+                    </th>
+                    <th style="text-align: center; border: none">
+                      Letter Formation
+                    </th>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+            <figure class="figure figure-center">
+              <table class="table">
+                <tbody style="text-align: center">
+                  <tr>
+                    <td style="border: none">
+                      <img
+                        id="base-speech-profile"
+                        class="fonleft"
+                        style="
+                          width: 200px;
+                          vertical-align: top;
+                          background: url(&quot;images/nasaltract.svg&quot;)
+                            center top no-repeat;
+                          background-size: 200px auto;
+                          z-index: 99;
+                        "
+                        src="images/speech00.svg"
+                        alt="Base vowel articulation profile"
+                      />
+                    </td>
+                    <td style="border: none">
+                      <svg
+                        id="base-letter-formation"
+                        style="
+                          width: 150px;
+                          height: 150px;
+                          padding: 0.2em;
+                          overflow: visible;
+                          fill: none;
+                          stroke: #020202;
+                          stroke-width: 4.5;
+                          stroke-linecap: round;
+                          stroke-linejoin: round;
+                          background:
+                            linear-gradient(
+                              to bottom,
+                              rgba(255, 255, 255, 0.7) 0%,
+                              rgba(255, 255, 255, 0.7) 100%
+                            ),
+                            url(&quot;images/hundlipattern.svg&quot;) center
+                              center no-repeat;
+                          background-size: 150px 150px;
+                        "
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewbox="-8 -8 116 116"
+                      ></svg>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th style="text-align: center; border: none">
+                      Speech Production
+                    </th>
+                    <th style="text-align: center; border: none">
+                      Letter Formation
+                    </th>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center" aria-label="VOWELS WITH ㅣ BEFORE">
+                  VOWELS WITH
+                  <span
+                    class="inline-hangul-letter"
+                    style="
+                      position: relative;
+                      display: inline-block;
+                      width: 1.05em;
+                      height: 0.7em;
+                      vertical-align: baseline;
+                    "
+                    aria-hidden="true"
+                  >
+                    <svg
+                      class="table-hangul-svg inline-hangul-svg"
+                      style="
+                        position: absolute;
+                        left: 50%;
+                        bottom: 0;
+                        width: 0.5em;
+                        height: 0.7em;
+                        transform: translateX(-50%);
+                        stroke-width: 10;
+                        overflow: visible;
+                      "
+                      viewBox="72 -0.5 26 54"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M 85,3 v 47" />
+                    </svg>
+                    <span class="hangul-copy-text">ㅣ</span>
+                  </span>
+                  BEFORE
+                </h4>
+              </div>
+              <div class="lesson-help">
+                <button
+                  class="lesson-icon lesson-listen"
+                  type="button"
+                  data-note="note-derived-vowels-3"
+                  aria-label="Listen to the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="lesson-icon lesson-read"
+                  type="button"
+                  data-note="note-derived-vowels-3"
+                  aria-expanded="false"
+                  aria-controls="note-derived-vowels-3"
+                  aria-label="Read the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v11H9l-5 4z" />
+                    <path d="M8 9h8M8 12.5h5" />
+                  </svg>
+                </button>
+                <p class="lesson-bubble" id="note-derived-vowels-3" hidden>
+                  The pre-iotized vowels of simple vowels are their palatal
+                  on-glides with [j], whose letters are denoted by adding a dot
+                  beside the existing dot of their base letters. For example, ㅑ
+                  for [jɑ] and ㅕ for [jə] are the pre-iotized versions of ㅏ
+                  and ㅓ, respectively.
+                </p>
+              </div>
+            </div>
+
+            <figure class="figure figure-center derived-vowel-table-figure">
+              <table
+                class="table derived-vowel-table"
+                style="table-layout: fixed; border-collapse: collapse"
+              >
+                <colgroup>
+                  <col style="width: 25%" />
+                  <col style="width: 25%" />
+                  <col style="width: 25%" />
+                  <col style="width: 25%" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th
+                      colspan="2"
+                      style="
+                        text-align: center;
+                        border: none;
+                        border-right: double 4px #bbb;
+                        border-bottom: double 4px #bbb;
+                      "
+                    >
+                      Pre-iotized Vowels
+                    </th>
+                    <th
+                      colspan="2"
+                      style="
+                        text-align: center;
+                        border: none;
+                        border-bottom: double 4px #bbb;
+                      "
+                    >
+                      <a href="basic_vowels.html#basicsyllables"
+                        >Basic Vowels</a
+                      >
+                    </th>
+                  </tr>
+                </thead>
+                <tbody style="text-align: center">
+                  <tr class="horizontal">
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅕ"
+                        aria-label="ㅕ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="35 -25 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 80,14 A1,1 0 1,0 80,16 A1,1 0 1,0 80,14 M 80,29 A1,1 0 1,0 80,31 A1,1 0 1,0 80,29 M 90,0 v 50"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅕ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅑ"
+                        aria-label="ㅑ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="35 -23.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 80,3 v 47 M 90,14 A1,1 0 1,0 90,16 A1,1 0 1,0 90,14 M 90,29 A1,1 0 1,0 90,31 A1,1 0 1,0 90,29"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅑ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td
+                      class="doubleleft vertical"
+                      style="border-left: double 4px #bbb"
+                    >
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅓ"
+                        aria-label="ㅓ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="35 -23.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 80,19 A1,1 0 1,0 80,21 A1,1 0 1,0 80,19 M 90,3 v 47"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅓ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅏ"
+                        aria-label="ㅏ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="35 -23.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 80,3 v 47 M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅏ</span>
+                        </span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="horizontal">
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅠ"
+                        aria-label="ㅠ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="0 0.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 20,45 h 60 M 42,54 A1,1 0 1,0 42,56 A1,1 0 1,0 42,54 M 58,54 A1,1 0 1,0 58,56 A1,1 0 1,0 58,54"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅠ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅛ"
+                        aria-label="ㅛ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="0 -0.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 42,44 A1,1 0 1,0 42,46 A1,1 0 1,0 42,44 M 58,44 A1,1 0 1,0 58,46 A1,1 0 1,0 58,44 M 20,55 h 60"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅛ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td
+                      class="doubleleft vertical"
+                      style="border-left: double 4px #bbb"
+                    >
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅜ"
+                        aria-label="ㅜ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="0 0.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 20,45 h 60 M 50,54 A1,1 0 1,0 50,56 A1,1 0 1,0 50,54"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅜ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅗ"
+                        aria-label="ㅗ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="0 -0.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 50,44 A1,1 0 1,0 50,46 A1,1 0 1,0 50,44 M 20,55 h 60"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅗ</span>
+                        </span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="horizontal">
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅖ"
+                        aria-label="ㅖ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="39.5 -23.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 80,14 A1,1 0 1,0 80,16 A1,1 0 1,0 80,14 M 80,29 A1,1 0 1,0 80,31 A1,1 0 1,0 80,29 M 90,3 v 47 M 100,3 v 47"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅖ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅒ"
+                        aria-label="ㅒ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="40 -23.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 80,3 v 47 M 90,14 A1,1 0 1,0 90,16 A1,1 0 1,0 90,14 M 90,29 A1,1 0 1,0 90,31 A1,1 0 1,0 90,29 M 100,3 v 47"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅒ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td
+                      class="doubleleft vertical"
+                      style="border-left: double 4px #bbb"
+                    >
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅔ"
+                        aria-label="ㅔ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="39.5 -23.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 80,19 A1,1 0 1,0 80,21 A1,1 0 1,0 80,19 M 90,3 v 47 M 100,3 v 47"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅔ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅐ"
+                        aria-label="ㅐ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="40 -23.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 80,3 v 47 M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19 M 100,3 v 47"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅐ</span>
+                        </span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="horizontal">
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ᆔ"
+                        aria-label="ᆔ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="5 -22 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 20,45 h 60 M 42,54 A1,1 0 1,0 42,56 A1,1 0 1,0 42,54 M 58,54 A1,1 0 1,0 58,56 A1,1 0 1,0 58,54 M 90,0 v 50"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ᆔ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ᆈ"
+                        aria-label="ᆈ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="5 -22.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 42,44 A1,1 0 1,0 42,46 A1,1 0 1,0 42,44 M 58,44 A1,1 0 1,0 58,46 A1,1 0 1,0 58,44 M 20,55 h 60 M 90,0 v 50"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ᆈ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td
+                      class="doubleleft vertical"
+                      style="border-left: double 4px #bbb"
+                    >
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅟ"
+                        aria-label="ㅟ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="5 -22 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 20,45 h 60 M 50,54 A1,1 0 1,0 50,56 A1,1 0 1,0 50,54 M 90,0 v 50"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅟ</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="vertical">
+                      <span
+                        class="syltab"
+                        data-svg-letter-rendered="true"
+                        data-original-text="ㅚ"
+                        aria-label="ㅚ"
+                      >
+                        <span class="table-hangul-glyphs">
+                          <svg
+                            class="table-hangul-svg"
+                            viewBox="5 -22.5 100 100"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M 50,44 A1,1 0 1,0 50,46 A1,1 0 1,0 50,44 M 20,55 h 60 M 90,0 v 50"
+                            />
+                          </svg>
+                          <span class="hangul-copy-text">ㅚ</span>
+                        </span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+
+            <figure class="figure figure-center">
+              <table class="table">
+                <tbody style="text-align: center">
+                  <tr>
+                    <td style="border: none">
+                      <img
+                        class="articulatespeech fonleft"
+                        src="images/speech00.svg"
+                      />
+                    </td>
+                    <td style="border: none">
+                      <svg
+                        class="letterformation"
+                        style="overflow: visible"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewbox="-8 -8 116 116"
+                      ></svg>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th style="text-align: center; border: none">
+                      Speech Production
+                    </th>
+                    <th style="text-align: center; border: none">
+                      Letter Formation
+                    </th>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </article>
+    <nav class="module-pagination" aria-label="Module navigation">
+      <a
+        class="module-nav-link"
+        rel="prev"
+        href="basic_consonants.html"
+        aria-label="Previous: Basic Consonants"
+        >Previous: Basic Consonants</a
+      >
+      <a
+        class="module-nav-link"
+        rel="next"
+        href="derived_consonants.html"
+        aria-label="Next: Derived Consonants"
+        >Next: Derived Consonants</a
+      >
+    </nav>
+
+    <div id="footer_pane" class="container-fluid">
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <p>Copyright &copy; Taemin Kim 2017</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // One template for every Speech Production + Letter Formation bundle,
+      // on every page: identical layout everywhere. The profile cell has a
+      // generous fixed height (185px) and the image is contained in it, so
+      // the subcaptions below never move when the mouth opens in animation.
+      (function () {
+        function speechLetterBundleHTML(bundle) {
+          var imgClass =
+            (bundle.animated ? "articulatespeech " : "") +
+            (bundle.flipped ? "fonleft" : "");
+          var svgClass = bundle.animated ? "letterformation" : "";
+          return (
+            '<table class="table"><tbody style="text-align: center">' +
+            '<tr><td style="border: none; height: 185px; vertical-align: middle">' +
+            "<img" +
+            (bundle.imgId ? ' id="' + bundle.imgId + '"' : "") +
+            ' class="' +
+            imgClass.trim() +
+            '"' +
+            " style=\"display: block; margin: 0 auto; width: 200px; height: 185px; object-fit: contain; object-position: center top; vertical-align: top; background: url('images/nasaltract.svg') center top no-repeat; background-size: 200px auto; z-index: 99\"" +
+            [" src", '="', bundle.src, '"'].join("") +
+            (bundle.alt ? ' alt="' + bundle.alt + '"' : "") +
+            " /></td>" +
+            '<td style="border: none; height: 185px; vertical-align: middle">' +
+            "<svg" +
+            (bundle.svgId ? ' id="' + bundle.svgId + '"' : "") +
+            ' class="' +
+            svgClass +
+            '"' +
+            " style=\"width: 150px; height: 150px; padding: 0.2em; overflow: visible; fill: none; stroke: #020202; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.7) 100%), url('images/hundlipattern.svg') center center no-repeat; background-size: 150px 150px\"" +
+            ' xmlns="http://www.w3.org/2000/svg" viewbox="-8 -8 116 116"></svg>' +
+            "</td></tr>" +
+            '<tr><th style="text-align: center; border: none">Speech Production</th>' +
+            '<th style="text-align: center; border: none">Letter Formation</th></tr>' +
+            "</tbody></table>"
+          );
+        }
+        document
+          .querySelectorAll("figure.figure-center")
+          .forEach(function (figure) {
+            var img = figure.querySelector(
+              "img.articulatespeech, #base-speech-profile, #raised-speech-profile",
+            );
+            if (!img) return;
+            var svg = figure.querySelector("svg");
+            figure.innerHTML = speechLetterBundleHTML({
+              animated: img.classList.contains("articulatespeech"),
+              flipped: img.classList.contains("fonleft"),
+              imgId: img.id || "",
+              svgId: svg ? svg.id || "" : "",
+              src: img.getAttribute("src") || "images/speech00.svg",
+              alt: img.getAttribute("alt") || "",
+            });
+          });
+      })();
+    </script>
+    <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+
+    <script src="js/sound-map.js"></script>
+    <script>
+      (function () {
+        var LANGS = [
+          ["en", "English", "en-US"],
+          ["ko", "한국어", "ko-KR"],
+          ["ja", "日本語", "ja-JP"],
+          ["es", "Español", "es-ES"],
+          ["zh", "中文", "zh-CN"],
+          ["fr", "Français", "fr-FR"],
+          ["de", "Deutsch", "de-DE"],
+          ["pt", "Português", "pt-BR"],
+          ["hi", "हिन्दी", "hi-IN"],
+          ["ar", "العربية", "ar-SA"],
+        ];
+
+        var lang = window.HundliLocalization.getInitialLanguage();
+        if (
+          !LANGS.some(function (l) {
+            return l[0] === lang;
+          })
+        )
+          lang = "en";
+        function norm(t) {
+          return t.replace(/\s+/g, " ").trim();
+        }
+        var targets = [];
+        document
+          .querySelectorAll(
+            ".lesson-bubble, h1, h2, h3, h4, .lesson-step-label, .lesson-lead, caption",
+          )
+          .forEach(function (el) {
+            var key = norm(el.textContent);
+            var noteLink =
+              el.classList.contains("lesson-bubble") && el.querySelector("a");
+            if (noteLink)
+              key = norm(
+                el.textContent.slice(
+                  0,
+                  el.textContent.indexOf(noteLink.textContent),
+                ),
+              );
+            if (
+              window.HundliKeywords.has(key) ||
+              el.classList.contains("lesson-bubble")
+            ) {
+              var hangul = el.querySelector(".inline-hangul-letter");
+              targets.push({
+                el: el,
+                key: key,
+                html: el.innerHTML,
+                hangul: hangul ? hangul.outerHTML : "",
+              });
+            }
+          });
+        function apply() {
+          document.documentElement.lang = lang;
+          targets.forEach(function (t) {
+            var tr = lang !== "en" && window.HundliKeywords.get(t.key, lang);
+            if (t.el.tagName === "H4")
+              t.el.setAttribute("aria-label", tr || t.key);
+            if (tr) {
+              if (t.hangul && tr.indexOf("ㅣ") >= 0) {
+                t.el.innerHTML = tr
+                  .split("ㅣ")
+                  .map(function (part) {
+                    return part
+                      .replace(/&/g, "&amp;")
+                      .replace(/</g, "&lt;")
+                      .replace(/>/g, "&gt;");
+                  })
+                  .join(t.hangul);
+              } else {
+                t.el.textContent = tr;
+              }
+              var link = t.html.match(/<a [^>]*href="([^"]+)"[^>]*>/);
+              if (link && t.el.classList.contains("lesson-bubble")) {
+                var a = document.createElement("a");
+                a.href = link[1];
+                a.textContent =
+                  window.HundliKeywords.get("Detailed notes", lang) ||
+                  "Detailed notes";
+                t.el.appendChild(document.createTextNode(" "));
+                t.el.appendChild(a);
+                t.el.appendChild(document.createTextNode("."));
+              }
+            } else {
+              t.el.innerHTML = t.html;
+            }
+            if (t.el.classList.contains("lesson-bubble")) t.el.dir = "auto";
+          });
+          window.HundliLocalization.apply(lang);
+          document
+            .querySelectorAll(".hundli-lang-option")
+            .forEach(function (b) {
+              b.setAttribute(
+                "aria-checked",
+                String(b.getAttribute("data-lang") === lang),
+              );
+            });
+        }
+        var wrap = document.createElement("li");
+        wrap.className = "hundli-settings";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hundli-settings-button";
+        btn.setAttribute("aria-label", "Language");
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "Language \u25BE";
+        var panel = document.createElement("div");
+        panel.className = "hundli-settings-panel";
+        panel.hidden = true;
+        var heading = document.createElement("p");
+        heading.className = "hundli-settings-heading";
+        heading.textContent = "Language";
+        panel.appendChild(heading);
+        LANGS.forEach(function (l) {
+          var opt = document.createElement("button");
+          opt.type = "button";
+          opt.className = "hundli-lang-option";
+          opt.setAttribute("role", "radio");
+          opt.setAttribute("data-lang", l[0]);
+          opt.textContent = l[1];
+          opt.addEventListener("click", function () {
+            lang = l[0];
+            try {
+              localStorage.setItem("hundli-lang", lang);
+            } catch (e) {}
+            apply();
+            panel.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+          });
+          panel.appendChild(opt);
+        });
+        btn.addEventListener("click", function () {
+          panel.hidden = !panel.hidden;
+          btn.setAttribute("aria-expanded", String(!panel.hidden));
+        });
+        document.addEventListener("click", function (event) {
+          if (!panel.hidden && !wrap.contains(event.target)) {
+            panel.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+          }
+        });
+        wrap.appendChild(btn);
+        wrap.appendChild(panel);
+        var nav = document.querySelector(".navbar-nav");
+        if (nav) nav.appendChild(wrap);
+        else {
+          wrap.classList.add("hundli-settings-fixed");
+          document.body.appendChild(wrap);
+        }
+        apply();
+      })();
+    </script>
+    <script>
+      (function () {
+        // Two stacked bundles below the VOWELS WITH \u3163 AFTER table:
+        // upper bundle = vowel with the tongue root raised, lower bundle
+        // = the same base vowel (tongue root not raised) (e.g. \u3150 vs
+        // \u314f), each with its own Speech Production profile and Letter
+        // Formation. Clicking a post-iotized vowel shows both bundles
+        // (upper post-iotized, lower base) for comparison; clicking a
+        // basic/primitive vowel shows only its single (base) bundle.
+        // Equal vertical strokes in Letter Formation for \u3154/\u3156:
+        // their shared paths (codes 13/29) draw the left stroke
+        // "M 90,0 v 50" but the right "M 100,3 v 47". Match the right
+        // stroke (and the static table letters) until the shared JS
+        // path table is fixed; see AGENT_NOTES.md.
+        if (window.HangulConstants && HangulConstants.letterPaths) {
+          [13, 29].forEach(function (code) {
+            var d = HangulConstants.letterPaths[code];
+            if (d)
+              HangulConstants.letterPaths[code] = d.replace(
+                "M 90,0 v 50",
+                "M 90,3 v 47",
+              );
+          });
+        }
+        // Values: [base letter, base frame, raised letter, raised frame].
+        var PAIRS = {
+          "\u318d": ["\u318d", "02", "\u318e", "0a"],
+          "\u318e": ["\u318d", "02", "\u318e", "0a"],
+          "\u3161": ["\u3161", "03", "\u3162", "0b"],
+          "\u3162": ["\u3161", "03", "\u3162", "0b"],
+          "\u314f": ["\u314f", "04", "\u3150", "0c"],
+          "\u3150": ["\u314f", "04", "\u3150", "0c"],
+          "\u3153": ["\u3153", "05", "\u3154", "0d"],
+          "\u3154": ["\u3153", "05", "\u3154", "0d"],
+          "\u3157": ["\u3157", "06", "\u315a", "0e"],
+          "\u315a": ["\u3157", "06", "\u315a", "0e"],
+          "\u315c": ["\u315c", "07", "\u315f", "0f"],
+          "\u315f": ["\u315c", "07", "\u315f", "0f"],
+        };
+        var baseImg = document.getElementById("base-speech-profile"),
+          raisedImg = document.getElementById("raised-speech-profile"),
+          baseLetter = document.getElementById("base-letter-formation"),
+          raisedLetter = document.getElementById("raised-letter-formation");
+        if (!baseImg || !raisedImg) return;
+        var raisedFigure = raisedImg.closest("figure"),
+          baseFigure = baseImg.closest("figure");
+        function setBundles(showRaised) {
+          // Basic/primitive vowel: only the base bundle. Post-iotized:
+          // both bundles (raised above, base below) for comparison.
+          if (raisedFigure) {
+            if (showRaised) raisedFigure.style.removeProperty("display");
+            else raisedFigure.style.setProperty("display", "none", "important");
+          }
+          if (baseFigure) baseFigure.style.removeProperty("display");
+        }
+        var column = baseImg.closest(".col-md-6");
+        if (!column) return;
+        function showLetter(svg, letter) {
+          if (!svg) return;
+          if (!letter) {
+            while (svg.lastChild) svg.removeChild(svg.lastChild);
+            return;
+          }
+          var syllable = text2syllable(letter);
+          if (syllable)
+            insertPaths4Syllable(
+              svg,
+              syllable[0],
+              syllable[1],
+              syllable[2],
+              null,
+            );
+        }
+        // Default on load/refresh: one bundle only, empty (no default
+        // vowel): blank Letter Formation and the resting speech profile.
+        // The raised bundle appears when a post-iotized vowel is clicked.
+        setBundles(false);
+        baseImg.setAttribute("src", "images/speech00.svg");
+        raisedImg.setAttribute("src", "images/speech00.svg");
+        showLetter(baseLetter, "");
+        showLetter(raisedLetter, "");
+        column.addEventListener("click", function (event) {
+          // A click anywhere in the cell counts, not only on the glyph.
+          var cell = event.target.closest("td"),
+            target =
+              event.target.closest(".syltab") ||
+              (cell && cell.querySelector(".syltab"));
+          if (!target) return;
+          var text = (
+            target.getAttribute("data-original-text") ||
+            target.textContent ||
+            ""
+          ).trim();
+          if (text.length !== 1) return;
+          var pair = PAIRS[text];
+          if (pair) {
+            setBundles(text === pair[2]);
+            baseImg.setAttribute("src", "images/speech" + pair[1] + ".svg");
+            raisedImg.setAttribute("src", "images/speech" + pair[3] + ".svg");
+            showLetter(baseLetter, pair[0]);
+            showLetter(raisedLetter, pair[2]);
+          } else {
+            setBundles(false);
+            baseImg.setAttribute("src", "images/speech00.svg");
+            raisedImg.setAttribute("src", "images/speech00.svg");
+            showLetter(baseLetter, "");
+            showLetter(raisedLetter, "");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

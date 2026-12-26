@@ -1,0 +1,423 @@
+body{
+    text-align: center;
+    font-family: 'Arvo', serif;
+}
+svg {
+    margin: 0;
+}
+
+.cyltab {
+    font-size:24px;
+    text-align:center;
+}
+
+.syltab {
+    cursor:pointer;
+    font-size:24px;
+    text-align:center;
+}
+
+.vowel-figure-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .15em;
+    vertical-align: middle;
+}
+.vowel-figure-label .syltab {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+}
+.vowel-sound-figure .syltab {
+    cursor: default;
+}
+.vowel-figure-label .table-hangul-svg {
+    width: .65em;
+    height: 1em;
+}
+.vowel-figure-label .table-hangul-svg.vowel-horizontal-label {
+    width: 1.26em;
+    height: .45em;
+}
+.vowel-figure-label .table-hangul-svg.vowel-dot-label {
+    width: .36em;
+    height: .36em;
+}
+
+.photab {
+    font-size:24px;
+    text-align:center;
+}
+
+.condesed {
+    display:inline-block;
+    letter-spacing: -0.2em;
+    transform:scale(0.5,1); 
+    -webkit-transform:scale(0.5,1); 
+}
+/* phonetic articulation in the right articulatory profile */
+.articulate {
+    width: 200px;
+    cursor:pointer;
+    vertical-align: top;
+    
+    background: url('../images/nasaltract.svg') center center no-repeat;
+    background-size: 200px auto;
+    background-position: center top;
+}
+
+.vowel-airflow {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+    max-width: 100%;
+    aspect-ratio: 170 / 144;
+    vertical-align: top;
+    line-height: 0;
+}
+.vowel-head,
+.vowel-back {
+    position: absolute;
+    width: 92.704%;
+    height: 83.608%;
+    background: url('../images/vowel-head.svg') center / 100% 100% no-repeat;
+    pointer-events: none;
+    transform-origin: 0 0;
+}
+.vowel-back {
+    background-image: url('../images/vowel-back.svg');
+}
+.vowel-upper-teeth,
+.vowel-lower-teeth {
+    position: absolute;
+    inset: 0;
+    background: url('../images/vowel-upper-teeth.svg') center / 100% 100% no-repeat;
+    pointer-events: none;
+    transform-origin: 0 0;
+}
+.vowel-lower-teeth {
+    background-image: url('../images/vowel-lower-teeth.svg');
+}
+.vowel-airflow .articulate {
+    position: absolute;
+    display: block;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: none;
+}
+.vowel-airflow > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.vowel-flat-profile {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+    max-width: 100%;
+    aspect-ratio: 157.597 / 120.396;
+    vertical-align: top;
+    line-height: 0;
+}
+.vowel-flat-profile .articulate {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-size: 100% auto;
+}
+.vowel-flat-profile > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.articulatespeech {
+    width: 200px;
+    vertical-align: top;
+    
+    background: url('../images/nasaltract.svg') center center no-repeat;
+    background-size: 200px auto;
+    background-position: center top;
+    z-index: 99;
+}
+
+.primitive-letters-page .articulatespeech {
+    height: 168px;
+    object-fit: contain;
+    background-position: center;
+    background-size: 100% auto;
+}
+
+.valve-controls { position: relative; display: inline-block; width: 500px; max-width: 100%; vertical-align: middle; }
+.valve-control-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.valve-volume { position: static; justify-self: center; display: grid; place-items: center; width: 34px; height: 34px; padding: 4px; border: 1px solid #315b75; border-radius: 50%; background: #fff; color: #315b75; cursor: pointer; }
+.valve-volume:focus-visible { outline: 2px solid #1677d2; outline-offset: 2px; }
+.valve-volume .volume-muted, .valve-volume[data-muted="true"] .volume-waves { display: none; }
+.valve-volume[data-muted="true"] .volume-muted { display: initial; }
+
+.valve-volume-panel { position: fixed; z-index: 1000; width: 190px; max-width: calc(100vw - 16px); margin: 0; padding: 12px; background: #fff; color: #315b75; border: 1px solid #a8bac6; border-radius: 6px; box-shadow: 0 3px 10px #0002; text-align: left; }
+.valve-volume-panel[hidden] { display: none; }
+.valve-volume-panel label { display: flex; justify-content: space-between; font-weight: 600; }
+.valve-volume-panel input { display: block; width: 100%; margin: 8px 0; accent-color: #1677d2; }
+.valve-volume-panel button { border: 0; background: transparent; color: #315b75; text-decoration: underline; cursor: pointer; padding: 0; }
+.valve-sound-demo { display: inline-block; max-width: 100%; cursor: pointer; }
+.valve-sound-demo svg { display: block; width: 450px; max-width: 100%; height: auto; pointer-events: none; }
+.valve-sound-demo:focus { outline: none; }
+#valve-sound-demo:focus-visible .valve-play-icon circle { stroke: #1677d2; stroke-width: 4; }
+
+/* phonetic articulation in the left articulatory profile */
+.fonleft {
+    /* flip image horizontally */
+    -webkit-transform:scaleX(-1);
+    -moz-transform:scaleX(-1);
+    -ms-transform:scaleX(-1);
+    -o-transform:scaleX(-1);
+    transform:scaleX(-1);
+
+    filter: FlipH;
+    -ms-filter: "FlipH";
+}
+
+.letterformation {
+    width:150px;
+    height:150px;
+    padding:0.2em;
+    fill:none;
+    stroke:#020202;
+    stroke-width:4.5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+
+    background: linear-gradient(to bottom, rgba(255,255,255,0.7) 0%,rgba(255,255,255,0.7) 100%),  url('../images/hundlipattern.svg') center center no-repeat;
+    background-size: 150px 150px;
+}
+
+.hundlibackground {
+    height:120px;
+
+    background: url('../images/hundlipattern.svg') center center no-repeat;
+    background-size: 120px 120px;
+}
+
+.figuresyllable
+{
+    width: 150px;
+    height: 150px;
+
+    background: linear-gradient(to bottom, rgba(255,255,255,0.7) 0%,rgba(255,255,255,0.7) 100%),  url('../images/hundlipattern.svg') center center no-repeat;
+    background-size: 150px 150px;
+}
+
+.syllable-pattern-card { position: relative; width: 150px; height: 150px; margin: auto; }
+.syllable-pattern-card .figuresyllable { display: block; position: relative; z-index: 1; background: none; }
+.speech-phase-card .figuresyllable { z-index: 4; pointer-events: none; }
+.syllable-pattern-overlay { position: absolute; inset: 0; z-index: 2; width: 150px; height: 150px; opacity: 0.22; pointer-events: none; }
+
+.speech-lobe-reveal {
+    position: absolute;
+    inset: 0;
+    width: 150px;
+    height: 150px;
+    z-index: 3;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.table.nature-letter-map { table-layout: auto; width: auto; max-width: 100%; margin: 0 auto 8px; }
+.nature-letter-map th, .nature-letter-map td { text-align: center; vertical-align: middle; padding: 4px 8px; }
+.nature-map-pair { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.nature-map-pair img { width: 52px; height: 52px; object-fit: contain; }
+
+@media (max-width: 480px) {
+    .nature-map-pair { flex-direction: column; gap: 3px; }
+    .nature-map-pair img { width: 40px; height: 40px; }
+}
+
+#closingthroatysound {
+    width: 200px;
+    background: url('../images/nasaltract.svg') center center no-repeat, url('../images/speech80.svg') center center no-repeat;
+    background-size: 200px auto;
+}
+
+.nature-letter-map .nature-map-heading { text-align: center; font-size: 1.4em; line-height: 1.2; }
+
+
+/* Keep the valve and both syllable views together on small screens. */
+.nature-sound-figure { max-width: 100%; margin: 0 auto 12px; }
+.nature-sound-figure .table { margin-bottom: 0; }
+.nature-sound-figure .table > tbody > tr > td,
+.nature-sound-figure .table > tbody > tr > th { padding: 4px; }
+@media (max-width: 600px) {
+    .nature-sound-figure .table { display: block; width: 100%; }
+    .nature-sound-figure .table > tbody {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: 4px 8px;
+    }
+    .nature-sound-figure .table > tbody > tr { display: contents; }
+    .nature-sound-figure .table > tbody > tr > th { grid-column: 1 / -1; }
+    .nature-sound-figure .table > tbody > tr > td {
+        min-width: 0;
+        padding: 0;
+        font-size: clamp(11px, 3.2vw, 14px);
+        line-height: 1.25;
+    }
+    .nature-sound-figure .syllable-pattern-card {
+        width: min(100%, 150px);
+        height: auto;
+        aspect-ratio: 1;
+    }
+    .nature-sound-figure .figuresyllable,
+    .nature-sound-figure .syllable-pattern-overlay,
+    .nature-sound-figure .speech-lobe-reveal {
+        width: 100%;
+        height: 100%;
+    }
+    .nature-sound-figure .valve-volume { width: 30px; height: 30px; }
+}
+
+
+@media (max-width: 480px) {
+    .nature-sound-title {
+        font-size: clamp(24px, 8vw, 36px);
+        line-height: 1.12;
+        overflow-wrap: anywhere;
+    }
+    .nature-sound-title span { display: block; }
+}
+
+@media (max-width: 600px) {
+    .nature-sound-figure .table > tbody {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+    }
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:first-child { grid-row: 2; }
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:first-child { grid-row: 3; }
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:last-child { grid-row: 4; margin-top: 8px; }
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:last-child { grid-row: 5; }
+    .nature-sound-figure .table > tbody > tr > td { grid-column: 1; }
+    .nature-sound-figure .valve-controls { width: 100%; }
+    .nature-sound-figure .valve-control-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+
+/* Let the syllable canvases fill their columns. */
+.nature-sound-figure { width: 100%; max-width: 480px; padding-left: 0; padding-right: 0; }
+.nature-sound-figure .table { width: 100%; }
+.nature-sound-figure .table > tbody > tr > td { padding-left: 0; padding-right: 0; }
+.nature-sound-figure .syllable-pattern-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0;
+}
+.nature-sound-figure .figuresyllable,
+.nature-sound-figure .syllable-pattern-overlay,
+.nature-sound-figure .speech-lobe-reveal { width: 100%; height: 100%; }
+.nature-sound-figure .valve-controls { width: 100%; }
+.nature-sound-figure .valve-sound-demo { width: 100%; }
+.nature-sound-figure .valve-sound-demo svg { width: 100%; }
+
+
+.nature-sound-figure .table > tbody > tr:last-child > td {
+    font-size: clamp(16px, 4.5vw, 22px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+@media (max-width: 600px) {
+    .nature-sound-figure .table > tbody > tr:last-child > td {
+        font-size: clamp(18px, 5vw, 26px);
+    }
+}
+
+
+@media (min-width: 601px) {
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:first-child,
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:first-child { padding-right: 4px; }
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:last-child,
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:last-child { padding-left: 4px; }
+}
+
+
+/* Match the sound figure's width and caption type. */
+.table.nature-letter-map {
+    width: 100%;
+    max-width: 480px;
+    table-layout: fixed;
+    border: 3px solid #f5bca8;
+    background: #fff;
+    margin: 0 auto 12px;
+}
+.nature-letter-map th, .nature-letter-map td { padding: 4px; vertical-align: middle; }
+.nature-letter-map .nature-map-heading {
+    width: 25%;
+    font-size: clamp(16px, 4.5vw, 22px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+.nature-letter-map .nature-map-pair img { width: 100%; height: auto; max-width: 100%; }
+@media (max-width: 600px) {
+    .nature-letter-map .nature-map-heading { font-size: clamp(18px, 5vw, 26px); }
+}
+
+.table.nature-letter-map > tbody > tr > th.nature-map-heading { vertical-align: middle; }
+
+.nature-sound-figure #graphicSyllableFigure { z-index: 4; pointer-events: none; }
+
+@media (max-width: 600px) {
+    .syllable-playback-figure .table > tbody > tr:nth-child(1) > td:first-child { grid-row: 1; }
+    .syllable-playback-figure .table > tbody > tr:nth-child(2) > td:first-child { grid-row: 2; }
+    .syllable-playback-figure .table > tbody > tr:nth-child(1) > td:last-child { grid-row: 3; margin-top: 8px; }
+    .syllable-playback-figure .table > tbody > tr:nth-child(2) > td:last-child { grid-row: 4; margin-top: 0; }
+}
+@media (min-width: 601px) {
+    .syllable-playback-figure .table > tbody > tr:first-child > td:first-child { padding-right: 4px; }
+    .syllable-playback-figure .table > tbody > tr:first-child > td:last-child { padding-left: 4px; }
+}
+/* Keep wide lesson tables within the mobile viewport. */
+@media (max-width: 767px) {
+    .module-page .article table.table:not(.nature-letter-map) {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+/* The pipe is half its former length at the same drawing scale. */
+.nature-sound-figure .valve-control-row {
+    display: block;
+    position: relative;
+}
+.nature-sound-figure .valve-sound-demo {
+    display: block;
+    width: 64.285714%;
+    margin-inline: auto;
+}
+.nature-sound-figure .valve-volume {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translate(-50%, -15%);
+    z-index: 5;
+}
+@media (min-width: 601px) {
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:first-child,
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:first-child {
+        padding-right: 19px;
+    }
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:last-child,
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:last-child {
+        padding-left: 19px;
+    }
+}
+@media (max-width: 600px) {
+    .nature-sound-figure .valve-control-row { margin-bottom: 32px; }
+    .nature-sound-figure .valve-volume { left: 47.61905%; }
+}
