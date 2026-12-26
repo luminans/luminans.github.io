@@ -70,15 +70,9 @@ var HundliSessions = (function () {
   // Keep word boundaries and accents in localized session titles.
   function formatMenuTitle(title, language) {
     var locale = language.split("-")[0];
-    if (!["en", "es", "fr", "de", "pt"].includes(locale)) {
-      return title;
-    }
+    if (locale !== "en") return title;
     var smallWords = {
       en: ["of", "and", "the"],
-      es: ["de", "del", "y", "las", "los"],
-      fr: ["de", "des", "du", "et", "les"],
-      de: ["und", "der", "die", "das", "von"],
-      pt: ["de", "da", "das", "do", "dos", "e"],
     };
     return title
       .trim()
