@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": "f5f90d9056be698a09f8020aaf24e9a7d442c3db",
+  "revision": "a27ce150e5e18d91a4054147704f8a7e3fb67fd0",
   "files": {
     "CNAME": "b964c76853cf5021106a1fcdcf0a9ff1eca7226c29e6b8d54e272fb4a6d1f117",
     "HangulHtmlConstants.js": "c250a7991c268d3badcc72b1f749112ed3432aaad3046919e710a1c8f37a7876",
@@ -16,7 +16,7 @@
     "css/menu-icons.css": "56f402a10e653f7411166456f8a74420d09a3aacd1cd2fb9ea333c1a8bd0a92c",
     "css/module-nav.css": "6709c047284459acfd432dba334450d735323ea64cabf8524436a8294be8dc68",
     "css/section.css": "9a8e97dc9b6a9f77f8c6f7903dbaca2479c5284005b5c8ec0cc16e8ea4ff694f",
-    "css/sound-map.css": "16800ec2ff3956cd9447b4f5bf76981a641468a636fbcc3119a0402a0371ca75",
+    "css/sound-map.css": "432ac5be71060f0238b69848cdd4aa46a927519c9bdb88ef3e3ec940e9cfe7a0",
     "derived_consonants.html": "4844f2f5da6125567f92b832cb81f32cca76717bea0272d7618304b14be64e6d",
     "derived_vowels.html": "48e8d41878c19184a041c608f64859514527aa6a6f0e48fd6759a91ae96e899c",
     "hangul_wing.html": "60f7fca8837f60a53e71af2db43024b07dae03b43dd09c665aee469c5b5d2fef",
