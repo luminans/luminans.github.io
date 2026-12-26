@@ -273,17 +273,6 @@ var HundliTranslationData = {
       hi: "तीन मूल आरंभिक ध्वनियाँ और ㅅ से बंद चार मूल स्वर अन्य मूल अक्षरांश बनाते हैं।",
       ar: "ثلاثة أصوات فتح بدائية وأربعة حروف متحركة أساسية مغلقة بـ ㅅ تُكوّن مقاطع أساسية أخرى.",
     },
-  "Beginner Reading": {
-    ko: "초보자 읽기",
-    ja: "初心者の読み方",
-    es: "Lectura para principiantes",
-    zh: "初学者阅读",
-    fr: "Lecture pour débutants",
-    de: "Lesen für Anfänger",
-    pt: "Leitura para iniciantes",
-    hi: "शुरुआती पठन",
-    ar: "قراءة للمبتدئين",
-  },
   "Look, listen, and tap. Follow along one step at a time.": {
     ko: "보고, 듣고, 눌러 보세요. 한 단계씩 따라오세요.",
     ja: "見て、聞いて、タップしましょう。1ステップずつ進みましょう。",
@@ -1524,9 +1513,6 @@ var HundliTranslationData = {
   "Next: Basic Vowels →": {
     ko: "다음: 기본 모음 →",
   },
-  "Next: Beginner Reading →": {
-    ko: "다음: 읽기 입문 →",
-  },
   "Next: Composite Consonants →": {
     ko: "다음: 겹자음 →",
   },
@@ -1844,9 +1830,6 @@ var HundliTranslationData = {
   "Hangul Acquisition System": {
     ko: "한글 학습 시스템",
   },
-  "Beginner Reading | Hangul Acquisition System": {
-    ko: "읽기 입문 | 한글 학습 시스템",
-  },
   "Primitive Letters: Detailed Notes | Hangul Acquisition System": {
     ko: "바탕 글자: 자세한 설명 | 한글 학습 시스템",
   },
@@ -2084,7 +2067,6 @@ var HundliKeywordTerms = [
   "Basic Closed Syllables",
   "Basic Open Syllables",
   "Basic Shapes",
-  "Beginner Reading",
   "CLOSING SOUNDS",
   "COMPOSITE VOWELS",
   "CONSONANT WING",
