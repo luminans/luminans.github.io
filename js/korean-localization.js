@@ -265,7 +265,12 @@
       "Primitive Letters: Detailed Notes | Hangul Acquisition System"
         ? "Primitive Letters: Detailed Notes"
         : originalTitle;
-    document.title = get(titleKey, language) || originalTitle;
+    document.title =
+      get(titleKey, language) ||
+      originalTitle
+        .split(" | ")
+        .map((part) => get(part, language) || part)
+        .join(" | ");
     const walker = document.createTreeWalker(
       document.body,
       NodeFilter.SHOW_TEXT,

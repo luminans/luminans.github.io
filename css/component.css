@@ -45,7 +45,7 @@
 
 .figure figcaption {
     font-weight: 700;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 2px;
     font-size: 0.8em;
     padding: .5em;

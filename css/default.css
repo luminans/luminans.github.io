@@ -45,7 +45,7 @@ a:hover {
 
 .table caption {
     font-weight: 700;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 2px;
     font-size: 0.8em;
     padding: .5em;
@@ -177,7 +177,7 @@ table td.doubleright {
 .codrops-top {
 	background: #fff;
 	background: rgba(255,255,255,0.95);
-	text-transform: uppercase;
+	text-transform: none;
 	position: relative;
 	font-size: 0.68em;
 	box-shadow: 1px 0px 2px rgba(0,0,0,0.2);

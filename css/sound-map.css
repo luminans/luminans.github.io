@@ -318,7 +318,7 @@ body.primitive-letters-page {
     font-weight: 800;
     letter-spacing: .14em;
     text-align: left;
-    text-transform: uppercase;
+    text-transform: none;
 }
 .primitive-letters-page .lesson-heading-row {
     display: flex;
@@ -731,7 +731,7 @@ body.lesson-page {
     font-weight: 800;
     letter-spacing: .14em;
     text-align: left;
-    text-transform: uppercase;
+    text-transform: none;
 }
 .lesson-page .lesson-heading-row {
     display: flex;
@@ -1170,7 +1170,7 @@ body.lesson-page .lesson-heading-row {
     font: inherit;
     font-size: 14px;
     line-height: 20px;
-    text-transform: uppercase;
+    text-transform: none;
     cursor: pointer;
 }
 .hundli-settings-button:hover, .hundli-settings-button:focus-visible { color: #fff; }
