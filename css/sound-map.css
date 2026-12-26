@@ -1959,10 +1959,22 @@ body.compact-diagonal-headers .article table.table > thead > tr > td:is(.diagona
     bottom: 2px;
 }
 
-/* Mark the composite vowels requested for comparison. */
-.vowel-composition-table td.vowel-highlight {
-  background: #e3f5f2;
-  box-shadow: inset 0 0 0 3px #007c78;
+/* Give both staggered vowel tables the same square, width-based data cells.
+   Each populated cell spans two half-height rows. */
+.figure:has(> .vowel-composition-table) {
+  container-type: inline-size;
+}
+.lesson-page .article .vowel-composition-table tbody tr {
+  height: 12.5cqw;
+}
+.lesson-page .article .vowel-composition-table tbody td {
+  padding: 0;
+  vertical-align: middle;
+}
+.lesson-page .article .vowel-composition-table td.vowel-highlight,
+.lesson-page .article .vowel-composition-table td.vowel-highlight:hover {
+  background-color: #eee4fa;
+  box-shadow: inset 0 0 0 2px #7544a0;
 }
 
 /* Speech Production and Letter Formation share one layout on every lesson. */
