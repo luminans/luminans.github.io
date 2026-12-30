@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
+      - name: Test release staging
+        run: node --test .github/verify-release.test.mjs
       - name: Verify and stage the release
         run: node .github/verify-release.mjs --stage . "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@v3
