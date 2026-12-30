@@ -34,7 +34,8 @@ async function inventory(root, allowDeploymentFiles = false, directory = "") {
     if (
       !directory &&
       (name === manifestName ||
-        (allowDeploymentFiles && (name === ".git" || name === ".github")))
+        (allowDeploymentFiles &&
+          (name === ".git" || name === ".github" || name === "README.md")))
     )
       continue;
     if (!safePath(name) || entry.isSymbolicLink())
