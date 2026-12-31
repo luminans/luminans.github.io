@@ -98,7 +98,7 @@
   wrap.className = "hundli-settings";
   var link = document.createElement("a");
   link.className = "hundli-settings-button";
-  link.href = "settings.html";
+  link.href = "pages/settings.html";
   link.textContent = window.HundliKeywords.get("Settings", lang) || "Settings";
   link.setAttribute("aria-label", link.textContent);
   wrap.appendChild(link);
