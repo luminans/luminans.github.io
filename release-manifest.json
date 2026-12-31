@@ -4,13 +4,8 @@
   "files": {
     "CNAME": "b964c76853cf5021106a1fcdcf0a9ff1eca7226c29e6b8d54e272fb4a6d1f117",
     "HangulHtmlConstants.js": "7547cd758bcb44ae8743cb0962e74a92a3004f306e9b0138cce3a9cde2e2e77d",
-    "basic_consonants.html": "73d0a6828caf7f1c9028063b72d86280636b5b40d1fc50683d549f0a9645262a",
-    "basic_vowels.html": "cb2bc27fb937c404f172c4ac93f9bb5594628c72b12dbf34510d38a210b3e3ee",
-    "composite_consonants.html": "2b62b2555a0792b6671b8d3c892c2dd1a47a37b250495ef03f4e4478f967d51e",
-    "composite_vowels.html": "a5886a72d9bc7a6597c2b797fcf1d603ba8b6a25a3aeb23244884aad38260f69",
     "config/melo-duration-patch.json": "7b4cdc8e47d889e66f769cc117c91912515b1cb52e78f1cbcd4c6154cdac0618",
     "config/melo-korean-symbols.json": "245d22dfe51f6122510f8732f206f5831b4bb535add46ec97cd9920044a3fd34",
-    "contact.html": "4226d1d4a17a5567b939846a5deb737d60f0db7bc46b81b4945e68ad1ab6d612",
     "css/component.css": "96e6bf1a071e5808feaa8b5430ba29b708f4764ef54197bc2af3cac2766f5290",
     "css/composite-vowels.css": "23b9f49b8462d7a6ca4e26288978a2c61cb76b1f67c2e5a6916a3843faeecdde",
     "css/contact.css": "4c6a3fbf3c37c39dd7187d7abfe4b81bdd640c6c4fe34db2bec5734c57c41c4b",
@@ -28,10 +23,6 @@
     "css/sound-map/responsive-and-controls.css": "01e10014d1e309f89e0dda9fd39f5379e001ee309e07f3729c826a765657dc0f",
     "css/sound-map/wing-layout.css": "79b498a7285ff57b0b7d61fc2c1603cc10c37290628817d31de09f6195ee34e8",
     "css/typography.css": "f02e9af95cb5c1f372205c5874ebcfc3f4058692649a0faab382b757b978bb54",
-    "derived_consonants.html": "31d39ea738a999cefdd75d15e66d68f001505f2db736419129e3ac9f1ae87842",
-    "derived_vowels.html": "afb215ddd2ad0c0b172329f488d5c5244e4e72a506b3982af1b10d1065e96875",
-    "hangul_wing.html": "ae3dfd069047642abe1fa9c372ea5f9cf584d22c6fe826da278415fb32a5d24d",
-    "hundlism.html": "e8e88be1c3ee74228b8a7594afcd2db08080cfcf279cb572e12e63ed484b5524",
     "images/KingSejongTheGreat.png": "9fb8a82339036f4e4926ad321a3f4f26bab167628472834ed94debf406ff31e3",
     "images/aligned-speech00.svg": "7ff6848ca6efc208c34c61da0a0138bcfb1711e71a4a52424aad0bafa9b0aa22",
     "images/aligned-speech01.svg": "6d5c3a484bd2f742f93c07493cdea938cc0b96db4bdef086cbca779ed75121e3",
@@ -120,7 +111,7 @@
     "js/lessons/derived-vowel-figures.js": "c86b91fa2d6a5c45893900aa3f9e949ba3acafbff1c91b616b8a650a09cf7aec",
     "js/lessons/hangul-wing-layout.js": "c05057b75a7ce309229618392369dcaa8fdab32fb189e4dacae9905fb977cab1",
     "js/lessons/heading-help.js": "93b9c116584724def42592cde30ecc6a0991cf4891ebcc450c0549171d6a58e9",
-    "js/lessons/language-menu.js": "77e23c55fa5524e7a8588cc49ff5e3d119b5bd9752438e6069e6af70f45d1def",
+    "js/lessons/language-menu.js": "60ab5374dffe243bb684dee33411a46c54771fe63b6ac797245bebff92edc565",
     "js/lessons/section-redirect.js": "23e46da2ebbb38d562be567187f4b69478b92f787852a265cdb8ee05df061116",
     "js/lessons/speech-letter-bundles.js": "f7f3256e47941e0791393616057633094522915585d9a4d439b65d8a5dc06175",
     "js/renderSyllable.js": "2f139dc4f6c84f97161592dd4f7dd07a7fe963a2e3eebb0c77669d9da2445d35",
@@ -137,8 +128,7 @@
     "models/melo/decoder-fp16.onnx": "59bfda57e4f4562ae1d73fa032e0758932fbb74e32333641b1b945b19afbfa78",
     "models/melo/encoder-fp16.onnx": "db924943246c5aaca71d90c9da0db02f21a3e93cb840964e66beaf4473cb6fd5",
     "pages/contact.html": "4226d1d4a17a5567b939846a5deb737d60f0db7bc46b81b4945e68ad1ab6d612",
-    "primitive_letters_notes.html": "ef30768b7c8eccc99007161b4c56e1cbcbc5bf79e43b234b25a6d08fea4f3613",
-    "primitiveletters.html": "7f7a06a7720a309af6ab1e752f5144b299d739136d8cd92aafafee4b756bd9f1",
+    "pages/settings.html": "7501f7a7dabbbfcbe281c37c63d16ab19fb7c614d2c34a567b5c316d9314348a",
     "sessions/basic_consonants.html": "62d4d9b93435d48b5bce17071a7b7cea0bab09afb7b6d30a29caf4b66a4c6084",
     "sessions/basic_consonants/continued.html": "aed3d0c89367fada4d09f553f14e363690817e1021f335f3e30e03624fbb8c0d",
     "sessions/basic_vowels.html": "dceb834088c1f939fff00813fc5ae4d83268ecd751fb54732c04977b4d4309eb",
@@ -153,7 +143,6 @@
     "sessions/primitive_letters/index.html": "b74867171e0bb8d6897f3287a612507cd85ce5ffe2f4a1eb17c79c87691b8616",
     "sessions/primitive_letters/notes.html": "feea1673e843af82e6f605a8cddad4e6ae335cd590d041bcc2cfe3fc151dd40a",
     "sessions/primitive_letters/syllables-and-names.html": "4b8a84fd6f8a732e26d6482b10dd2d14d62c6df300f0cbec563663341926158d",
-    "settings.html": "dc318f7c171a6c3adb32e578277938c165ff9b7090ba2dccdba78c8077f8024d",
     "sounds/HornOpenLastClose45.wav": "ef71378c5f5494d0877159f1431304ed1046cc29d1c9015dbb12d3138c059f14",
     "sounds/home-intro.wav": "af84d388cccfc0b842be2176a1bec49157595a8960d8b757b0f7a89ef289406d",
     "sounds/home-sejong.wav": "6433d74a327557efda2e38c29995f0f8ab302e05501fcb0b6f51d1b96e44de70",
@@ -277,6 +266,23 @@
       "sounds/sound82.mp3",
       "sounds/soundc1.mp3",
       "sounds/soundc2.mp3"
+    ]
+  },
+  "layoutPreview": {
+    "reason": "Move public pages to subdirectories; upstream staging must be updated before release",
+    "removedRootPages": [
+      "basic_consonants.html",
+      "basic_vowels.html",
+      "composite_consonants.html",
+      "composite_vowels.html",
+      "derived_consonants.html",
+      "derived_vowels.html",
+      "hangul_wing.html",
+      "hundlism.html",
+      "primitive_letters_notes.html",
+      "primitiveletters.html",
+      "contact.html",
+      "settings.html"
     ]
   }
 }
