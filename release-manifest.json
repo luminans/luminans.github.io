@@ -67,6 +67,7 @@
     "images/rosetta-stone-wide.png": "a5d46dadcf3fc91ac113c7a2ccdebd8358c5d6419a27ee42f517bf3eace4d3c5",
     "images/speech00.svg": "1772c686dae0d21373b01ccc9fc1dd5274cfc63be4eb1d5b54983e1116755d28",
     "images/speech01.svg": "47a86cb3c012090f2c1f0ae819a8240b0ca2ff0d57f13ae1a7f56a1334cda55f",
+    "images/speech02-no-dot.svg": "cfdfb810c8b14a28313fb662c2c4b8f5b7f3e63360e93a1d385d229404580395",
     "images/speech02.svg": "b3dd86386aaa3f78c4c064d64d11b699f3187197a3f1271492697878726952dc",
     "images/speech03.svg": "b35a15059733976c4d394d8a8b35290010567b9336fe16406a46d60c404093ab",
     "images/speech04.svg": "09b00ceac5309d23ff98724a5a13a1eb78dbaec0e3aae9d69a3b63df7e612064",
@@ -97,7 +98,7 @@
     "index.html": "3a0d8013b05d2fc529aab70d31a9900a2c17200cafbb89cf1cb496dcac2d9523",
     "js/AnimateSyllable.js": "8ac9efa3c42a89c58f213bd261163b7d67161a101fa952afb8942fc34295093e",
     "js/DecodeSyllable.js": "8e8c871fe51bea8eb15b11de2132e3102dc1932ff5dfdf00577f62b79d1ead58",
-    "js/HangulConstants.js": "821eea97ab1a8a412277e3111a97ed9ea3bb76ba3c607b5b300b9362a489cff2",
+    "js/HangulConstants.js": "d5d6c24c4a5e1c98c9b31fed16377d00645e0922e64b009a29122b595dbe3fc0",
     "js/HangulHtmlConstants.js": "7547cd758bcb44ae8743cb0962e74a92a3004f306e9b0138cce3a9cde2e2e77d",
     "js/LetterSyllable.js": "9a05b6f6fecec24d3a3bfb38540bfb9bfac5b03ae4b9ddf6d495571f89829561",
     "js/MeloPaced.js": "bd33991f2a53a5af03003fcbca2ac81f4f9460056889fe0c352d335fd227ee72",
@@ -283,6 +284,7 @@
       "primitiveletters.html",
       "contact.html",
       "settings.html"
-    ]
+    ],
+    "note": "Retain speech02-no-dot.svg for the source profile generator and catalog."
   }
 }
