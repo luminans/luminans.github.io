@@ -600,6 +600,7 @@ var HundliResources = {
     "rosetta-stone-wide": "images/rosetta-stone-wide.png",
     "speech-00": "images/speech00.svg",
     "speech-01": "images/speech01.svg",
+    "speech-02-no-dot": "images/speech02-no-dot.svg",
     "speech-02": "images/speech02.svg",
     "speech-03": "images/speech03.svg",
     "speech-04": "images/speech04.svg",
