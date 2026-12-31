@@ -77,6 +77,7 @@
     )
       return false;
     const audio = new Audio(HundliResources.sounds[key]);
+    audio.volume = window.HundliVolume.get();
     const current = { button, audio };
     narration = current;
     audio.onended = function () {
@@ -138,9 +139,15 @@
     }
     const utterance = new SpeechSynthesisUtterance(note.textContent.trim());
     utterance.lang = locale;
-    if (matching.length)
+    utterance.volume = window.HundliVolume.get();
+    if (matching.length) {
+      const exact = matching.filter((voice) => voice.lang === locale);
+      const candidates = exact.length ? exact : matching;
       utterance.voice =
-        matching.find((voice) => voice.lang === locale) || matching[0];
+        typeof preferredSpeechVoices === "function"
+          ? preferredSpeechVoices(candidates)[0]
+          : candidates[0];
+    }
     const current = { button, utterance };
     narration = current;
     utterance.onend = function () {
@@ -212,12 +219,6 @@
     "primitive letters module",
     "hangul lessons",
   ]);
-  const languageLabels = Object.fromEntries(
-    Object.keys(speechLocales).map((language) => [
-      language,
-      get("Language", language),
-    ]),
-  );
   const menuOriginals = new WeakMap();
   function translateMenu(language) {
     document
@@ -312,6 +313,19 @@
           el.setAttribute(name, get(source, language) || source);
         }
       });
+    document
+      .querySelectorAll(".module-nav-link[data-nav-title]")
+      .forEach((link) => {
+        const action =
+          link.getAttribute("rel") === "prev" ? "Previous" : "Next";
+        const title = link.getAttribute("data-nav-title");
+        link.setAttribute(
+          "aria-label",
+          (get(action, language) || action) +
+            ": " +
+            (get(title, language) || title),
+        );
+      });
     if (window.HundliSessions) {
       document.querySelectorAll(".module-card").forEach((card) => {
         const title = card.querySelector("h4");
@@ -327,72 +341,36 @@
     });
     const button = document.querySelector(".hundli-settings-button");
     if (button) {
-      const name = names[language] || names.en;
-      button.textContent = name + " ▾";
-      button.setAttribute(
-        "aria-label",
-        (languageLabels[language] || languageLabels.en) + ": " + name,
-      );
+      const label = get("Settings", language) || "Settings";
+      button.textContent = label;
+      button.setAttribute("aria-label", label);
     }
-    const heading = document.querySelector(".hundli-settings-heading");
-    if (heading)
-      heading.textContent = languageLabels[language] || languageLabels.en;
   }
+  function boundedVolume(value) {
+    return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 1;
+  }
+  let volume = 1;
+  try {
+    const saved = localStorage.getItem("hundli-volume");
+    if (saved !== null && saved.trim() !== "")
+      volume = boundedVolume(Number(saved));
+  } catch (error) {}
+  window.HundliVolume = {
+    get() {
+      return volume;
+    },
+    set(value) {
+      volume = boundedVolume(value);
+      try {
+        localStorage.setItem("hundli-volume", String(volume));
+      } catch (error) {}
+      return volume;
+    },
+  };
   window.HundliLocalization = {
     apply,
     getInitialLanguage,
     resolveInitialLanguage,
     translateText,
   };
-  // The detailed notes page has no lesson picker of its own.
-  document.addEventListener("DOMContentLoaded", function () {
-    if (document.querySelector(".hundli-settings-button")) return;
-    const wrap = document.createElement("li");
-    wrap.className = "hundli-settings hundli-settings-fixed";
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "hundli-settings-button";
-    button.setAttribute("aria-expanded", "false");
-    const panel = document.createElement("div");
-    panel.className = "hundli-settings-panel";
-    panel.hidden = true;
-    const heading = document.createElement("p");
-    heading.className = "hundli-settings-heading";
-    panel.appendChild(heading);
-    const language = getInitialLanguage();
-    for (const code of Object.keys(names)) {
-      const option = document.createElement("button");
-      option.type = "button";
-      option.className = "hundli-lang-option";
-      option.textContent = names[code];
-      option.setAttribute("role", "radio");
-      option.setAttribute("data-lang", code);
-      option.setAttribute("aria-checked", String(code === language));
-      option.addEventListener("click", function () {
-        try {
-          localStorage.setItem("hundli-lang", code);
-        } catch (error) {}
-        panel.querySelectorAll("[role=radio]").forEach((item) => {
-          item.setAttribute("aria-checked", String(item === option));
-        });
-        apply(code);
-        panel.hidden = true;
-        button.setAttribute("aria-expanded", "false");
-      });
-      panel.appendChild(option);
-    }
-    button.addEventListener("click", function () {
-      panel.hidden = !panel.hidden;
-      button.setAttribute("aria-expanded", String(!panel.hidden));
-    });
-    document.addEventListener("click", function (event) {
-      if (!wrap.contains(event.target)) {
-        panel.hidden = true;
-        button.setAttribute("aria-expanded", "false");
-      }
-    });
-    wrap.append(button, panel);
-    document.body.appendChild(wrap);
-    apply(language);
-  });
 })();

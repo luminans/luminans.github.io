@@ -1,0 +1,109 @@
+/* Keep the staggered 3:2 letter cells and half-height spacers. */
+body.module-page.lesson-page .article table.table.composite-vowel-spacers {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  border-spacing: 0;
+}
+
+.composite-vowel-spacers > thead {
+  display: block;
+  width: 100%;
+}
+
+.composite-vowel-spacers > thead > tr {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  gap: 0;
+  line-height: 0;
+  border: 0;
+}
+
+.lesson-page .article .composite-vowel-spacers > thead th {
+  display: grid;
+  place-items: center;
+  width: auto;
+  min-width: 0;
+  aspect-ratio: auto;
+  height: auto !important;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  line-height: 0;
+  border-top: 0;
+  border-bottom: 5px double #ddd;
+}
+
+.composite-vowel-spacers .vowel-heading-symbol {
+  width: min(56px, calc(100cqw / 6 - 5px));
+  margin: 0;
+}
+
+.lesson-page .article .composite-vowel-spacers > tbody {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(6, calc(100cqw / 12));
+}
+
+.composite-vowel-spacers > tbody > tr {
+  display: contents;
+}
+
+.lesson-page .article .composite-vowel-spacers > tbody td {
+  min-width: 0;
+  min-height: 0;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+/* Grid items use their own alignment instead of table-cell vertical-align. */
+.composite-vowel-spacers > tbody td:not(:empty) {
+  display: grid;
+  place-items: center;
+}
+
+.composite-vowel-spacers .syltab {
+  font-size: min(24px, calc(100cqw / 12));
+}
+
+.composite-vowel-spacers > tbody > tr:first-child > td:nth-child(1),
+.composite-vowel-spacers > tbody > tr:nth-child(3) > td:first-child,
+.composite-vowel-spacers > tbody > tr:nth-child(5) > td:first-child {
+  grid-column: 1;
+}
+.composite-vowel-spacers > tbody > tr:first-child > td:nth-child(2),
+.composite-vowel-spacers > tbody > tr:nth-child(even) > td:first-child {
+  grid-column: 2;
+}
+.composite-vowel-spacers > tbody > tr:first-child > td:nth-child(3),
+.composite-vowel-spacers > tbody > tr:is(:nth-child(3), :nth-child(5)) > td:nth-child(2) {
+  grid-column: 3;
+}
+.composite-vowel-spacers > tbody > tr:first-child > td:nth-child(4),
+.composite-vowel-spacers > tbody > tr:nth-child(even) > td:nth-child(2) {
+  grid-column: 4;
+}
+
+.composite-vowel-spacers > tbody > tr:first-child > td:nth-child(odd) {
+  grid-row: 1 / span 2;
+}
+.composite-vowel-spacers > tbody > tr:first-child > td:nth-child(even) {
+  grid-row: 1;
+}
+.composite-vowel-spacers > tbody > tr:nth-child(2) > td {
+  grid-row: 2 / span 2;
+}
+.composite-vowel-spacers > tbody > tr:nth-child(3) > td {
+  grid-row: 3 / span 2;
+}
+.composite-vowel-spacers > tbody > tr:nth-child(4) > td {
+  grid-row: 4 / span 2;
+}
+.composite-vowel-spacers > tbody > tr:nth-child(5) > td {
+  grid-row: 5 / span 2;
+}
+.composite-vowel-spacers > tbody > tr:nth-child(6) > td {
+  grid-row: 6;
+}

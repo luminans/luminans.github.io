@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+                        class="vowel-wing-art"
+                        viewBox="19.515 28.854 16.951 16.951"
+                       
+                       
+                      >
+                        <g transform="translate(20.5512,-119.764)">
+                          <g transform="translate(0.708661,-0.708661)">
+                            <path
+                              d="M0 158.04 A7.08661 7.08661 0 1 1 14.17 158.04 A7.08661 7.08661 0 1 1 -0 158.04 Z"
+                              fill="#000000"
+                              stroke="#000000"
+                              stroke-width="0.24"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                          <g transform="translate(-1.4988E-015,-12.7559)">
+                            <path
+                              d="M0 163.71 A1.41732 1.41732 0 0 1 2.83 163.71 A1.41732 1.41732 0 1 1 0 163.71 Z"
+                              fill="#ff0000"
+                              stroke="none"
+                            />
+                          </g>
+                        </g>
+                      </svg>

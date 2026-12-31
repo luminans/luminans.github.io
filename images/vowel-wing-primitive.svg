@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+                        class="vowel-wing-art"
+                        viewBox="133.649 29.483 16.17 16.17"
+                       
+                       
+                      >
+                        <g transform="translate(148.819,-120.473) scale(-1,1)">
+                          <g transform="translate(172.216,150.956) rotate(90)">
+                            <path
+                              d="M0 165.13 L14.17 165.13"
+                              fill="none"
+                              stroke="#7030a0"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                          <g transform="translate(-1.9984E-015,-7.08661)">
+                            <path
+                              d="M0 165.13 L14.17 165.13"
+                              fill="none"
+                              stroke="#0000ff"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                          <g transform="translate(4.96063,-4.96063)">
+                            <path
+                              d="M0 163 A2.12598 2.12598 0 0 1 4.25 163 A2.12598 2.12598 0 0 1 0 163 Z"
+                              fill="#ff0000"
+                              stroke="none"
+                            />
+                          </g>
+                        </g>
+                      </svg>

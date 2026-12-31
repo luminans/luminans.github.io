@@ -1,0 +1,48 @@
+/* Move complete paired sections together without resizing their canvases. */
+@media (min-width: 992px) {
+  .article .paired-lesson-sections > .col-md-6 {
+    --pair-inset: max(0px, calc((100% - 360px) / 4));
+  }
+  .article .paired-lesson-sections > .col-md-6:first-child {
+    translate: var(--pair-inset) 0;
+  }
+  .article .paired-lesson-sections > .col-md-6:last-child {
+    translate: calc(-1 * var(--pair-inset)) 0;
+  }
+  /* Keep the Wing and reference centers aligned even when only one page
+     needs a vertical scrollbar. The paired row has 32px of outer gutters. */
+  .article:is([data-sound-map="hangul-wing"], [data-sound-map="composite-consonants"])
+    .paired-lesson-sections > .col-md-6 {
+    --pair-inset: max(0px, calc(50% - (100vw - 32px) / 8 - 90px));
+  }
+}
+
+/* Match the unpaired names table to the reference syllable canvas width. */
+body.lesson-page .article[data-sound-map="basic-consonants"] .basic-consonant-names-pair > .col-md-6 > table.table:not(:has(+ figure.figure-center .letterformation)) {
+  display: table !important;
+  box-sizing: border-box;
+  width: min(100%, calc(2 * var(--profile-canvas) + 40px)) !important;
+  max-width: 100%;
+  margin-inline: auto;
+  table-layout: fixed;
+}
+/* Center the reference article on the viewport, as in Derived Vowels. */
+body.lesson-page .article[data-sound-map="basic-consonants"] {
+  width: 100%;
+  max-width: none;
+}
+body.lesson-page .article[data-sound-map="basic-consonants"] > .container {
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+
+/* Center the paired reference and Wing articles on the viewport. */
+body.lesson-page .article:is([data-sound-map="hangul-wing"], [data-sound-map="composite-consonants"]) {
+  width: 100%;
+  max-width: none;
+}
+body.lesson-page .article:is([data-sound-map="hangul-wing"], [data-sound-map="composite-consonants"]) > .container {
+  max-width: 100%;
+  margin-inline: auto;
+}

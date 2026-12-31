@@ -4,6 +4,46 @@
 // Original paths from images/letters.svg also work when this page is opened via file://.
 var primitiveLetterPaths = originalLetterPaths || {};
 
+// CSS transforms can change the visible stroke size when the lesson reflows.
+// Measure the canvas in screen pixels and keep the ink at the reference width.
+var letterCanvasObserver = null,
+  letterCanvasResizeBound = false;
+
+function updateLetterCanvasStroke(svg) {
+  if (!svg.clientWidth) return;
+  var width = svg.getBoundingClientRect().width;
+  if (width)
+    svg.style.setProperty(
+      "--letter-stroke-unit",
+      (HangulConstants.lettering.screenStroke * 100) / width,
+    );
+}
+
+function observeLetterCanvas(svg) {
+  updateLetterCanvasStroke(svg);
+  if (typeof ResizeObserver === "function") {
+    if (!letterCanvasObserver)
+      letterCanvasObserver = new ResizeObserver(function (entries) {
+        entries.forEach(function (entry) {
+          updateLetterCanvasStroke(entry.target);
+        });
+      });
+    letterCanvasObserver.observe(svg);
+  }
+  if (
+    !letterCanvasResizeBound &&
+    typeof window !== "undefined" &&
+    window.addEventListener
+  ) {
+    window.addEventListener("resize", function () {
+      document
+        .querySelectorAll("svg[data-letter-canvas]")
+        .forEach(updateLetterCanvasStroke);
+    });
+    letterCanvasResizeBound = true;
+  }
+}
+
 function splitPath(path) {
   "use strict";
 
@@ -102,10 +142,49 @@ function makePaths4Syllable(opening, lasting, closing) {
   }
   syllable.forEach(function (letter) {
     var code = parseInt(letter[0], 10),
-      str_path = code ? primitiveLetterPaths[code] : null,
+      str_path =
+        code === 2
+          ? HangulConstants.lettering.primitiveDot
+          : code
+            ? primitiveLetterPaths[code]
+            : null,
       letter_subpaths = str_path ? makeSVGPaths(str_path, letter[1]) : [];
     letter_subpaths.forEach(function (letter_subpath) {
       letter_subpath.setAttribute("data-speech-stage", letter[2]);
+      if (letter[2] === "lasting") {
+        var style = HangulConstants.lettering;
+        letter_subpath.setAttribute("stroke-width", style.primitiveStroke);
+        // Match the primitive card's horizontal line and vertical line.
+        if (code === 3)
+          letter_subpath.setAttribute(
+            "transform",
+            "translate(50,50) scale(" +
+              style.primitiveScale +
+              ") translate(-50,-50)",
+          );
+        else if (code === 1)
+          letter_subpath.setAttribute("transform", "translate(-2,0)");
+        else if (code === 2)
+          letter_subpath.setAttribute(
+            "transform",
+            "translate(50,50) scale(" +
+              style.primitiveScale +
+              ") translate(-50,-50)",
+          );
+        if (code === 2 || code === 3) {
+          letter_subpath.setAttribute(
+            "stroke-width",
+            style.primitiveStroke / style.primitiveScale,
+          );
+          letter_subpath.setAttribute(
+            "style",
+            "--letter-stage-scale:" + style.primitiveScale,
+          );
+        }
+        if (code === 2) {
+          letter_subpath.setAttribute("data-primitive-dot", "");
+        }
+      }
       subpaths.push(letter_subpath);
     });
   });
@@ -171,9 +250,16 @@ function fitLetterStages(paths) {
           return e.y + e.height;
         }),
       ),
-      // Include room for the visible stroke around the path.
-      scale = Math.min(1, 40 / (right - left + 6), 18 / (bottom - top + 6)),
-      centerY = stage === "opening" ? 17 : 83,
+      style = HangulConstants.lettering,
+      // Use the reference card's scale for a primitive. Fit wider compounds
+      // as a group so that every distinguishing stroke remains visible.
+      scale = Math.min(
+        style.primitiveScale,
+        40 / Math.max(1, right - left),
+        24 / Math.max(1, bottom - top),
+      ),
+      centerY =
+        stage === "opening" ? style.openingCenterY : style.closingCenterY,
       transform =
         "translate(50," +
         centerY +
@@ -186,11 +272,20 @@ function fitLetterStages(paths) {
         ") ";
     entries.forEach(function (entry) {
       entry.path.setAttribute("transform", transform + entry.original);
+      entry.path.setAttribute("stroke-width", style.primitiveStroke / scale);
+      entry.path.setAttribute("style", "--letter-stage-scale:" + scale);
     });
   });
 }
 
-function insertPaths4Syllable(svg, opening, lasting, closing, playback) {
+function insertPaths4Syllable(
+  svg,
+  opening,
+  lasting,
+  closing,
+  playback,
+  writtenClosing,
+) {
   "use strict";
 
   var subpaths = makePaths4Syllable(opening, lasting, closing),
@@ -205,11 +300,35 @@ function insertPaths4Syllable(svg, opening, lasting, closing, playback) {
           )
         : null;
 
+  // All formations use the same 100-unit Hundli canvas, including bundles
+  // created dynamically and the separate base/raised vowel figures.
+  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("data-letter-canvas", "");
+  observeLetterCanvas(svg);
+
+  // The table may use a doubled or archaic written form for a plain sound.
+  // Copy its paths so Letter Formation preserves the selected glyph exactly.
+  if (writtenClosing) {
+    subpaths = subpaths.filter(function (path) {
+      return path.getAttribute("data-speech-stage") !== "closing";
+    });
+    Array.from(writtenClosing.querySelectorAll("path")).forEach(
+      function (path) {
+        var copy = path.cloneNode(true);
+        copy.setAttribute("data-speech-stage", "closing");
+        subpaths.push(copy);
+      },
+    );
+  }
+
   while (svg.lastChild) {
     svg.removeChild(svg.lastChild);
   }
 
   subpaths.forEach(function (subpath) {
+    // A dashed path can still paint a round cap or a fill before its cue.
+    // Keep every stroke hidden until its own drawing animation starts.
+    subpath.setAttribute("visibility", "hidden");
     svg.appendChild(subpath);
   });
 
@@ -259,6 +378,7 @@ function insertPaths4Syllable(svg, opening, lasting, closing, playback) {
           function () {
             if (clock.generation !== soundPlaybackGeneration) return;
             var path = stroke.path;
+            path.setAttribute("visibility", "visible");
             path.style.transition = "none";
             path.setAttribute(
               "stroke-dashoffset",

@@ -1,0 +1,93 @@
+/* Wing tables align with the outer reference table and figure edges. */
+body.lesson-page .article:has(.wing-letter-table) > .container {
+  max-width: 100%;
+}
+
+body.lesson-page .article table.table.wing-letter-table:has(+ figure.figure-center .letterformation) {
+  display: table !important;
+  table-layout: fixed;
+  padding: 0;
+  width: min(100%, calc(2 * var(--profile-canvas) + 40px)) !important;
+  max-width: 100% !important;
+  margin-inline: auto;
+}
+
+/* Copyable transparent labels must not extend the table's scroll area. */
+.wing-letter-table .hangul-copy-text {
+  overflow: hidden;
+}
+
+/* Match unused cells in the final Consonant Wing row to the page. */
+body.lesson-page .article .consonant-wing-table tbody tr:last-child > td:empty {
+  background-color: var(--lesson-page-background);
+}
+
+/* The final full consonant row ends in one line. The letter cells below
+   retain their own borders, leaving two distinct lines between the rows. */
+body.lesson-page .article .consonant-wing-table tbody tr:nth-last-child(2) {
+  border-bottom: 1px solid #d7dee8;
+}
+
+body.lesson-page .article .consonant-wing-table tbody tr:last-child .syltab {
+  position: relative;
+  border-top-color: transparent;
+}
+
+body.lesson-page .article .consonant-wing-table tbody tr:last-child .syltab::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  border-top: 1px solid #d7dee8;
+  pointer-events: none;
+}
+
+/* Reserve the reference row's height for artwork and cell padding. */
+body.lesson-page .article .wing-letter-table {
+  --wing-row-height: clamp(60px, 8vw, 72px);
+}
+
+body.lesson-page .article .consonant-wing-table thead .table-hangul-svg {
+  width: 2.4em;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+body.lesson-page .article .consonant-wing-table thead .table-hangul-glyphs {
+  height: calc(var(--wing-row-height) - 22px);
+}
+
+body.lesson-page .article .consonant-wing-table thead [data-original-text="ㆁ"] .table-hangul-svg {
+  /* Match the square's right stroke, 15 viewBox units right of center. */
+  transform: translateX(calc(100% * 15 / 66));
+}
+
+/* Keep the reference heading shapes at their shared size on narrow screens. */
+body.lesson-page .article table.table.wing-letter-table thead th {
+  padding-inline: 0;
+}
+
+@media (max-width: 767px) {
+  body.lesson-page .article .consonant-wing-table thead .table-hangul-svg {
+    width: min(1.8em, calc((100vw - 100px) / 5)) !important;
+    max-width: none !important;
+    flex: none !important;
+  }
+}
+
+/* Give the Wing figure and table the same outer width. */
+body.lesson-page .article[data-sound-map="hangul-wing"] .col-md-6 > figure.figure-center:has(.letterformation) {
+  box-sizing: border-box;
+  width: min(100%, calc(2 * var(--profile-canvas) + 40px)) !important;
+  max-width: 100% !important;
+  margin-inline: auto;
+}
+/* On small screens the reference canvases fill their available column. */
+@media (max-width: 600px) {
+  body.lesson-page .article[data-sound-map="hangul-wing"] table.table.wing-letter-table:has(+ figure.figure-center .letterformation),
+  body.lesson-page .article[data-sound-map="hangul-wing"] .col-md-6 > figure.figure-center:has(.letterformation) {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

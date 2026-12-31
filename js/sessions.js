@@ -3,42 +3,42 @@ var HundliSessions = (function () {
   "use strict";
   var entries = [
     {
-      href: "hundlism.html",
+      href: "sessions/hundlism.html",
       title: "Hundlism",
       icon: '<img src="images/hundlipattern.svg" height="75px" />',
       description:
         "Hundlism condenses phonetics and Hangul design into trilayered process and reality.",
     },
     {
-      href: "primitiveletters.html",
+      href: "sessions/primitive_letters/index.html",
       title: "Primitive Letters",
       icon: '<table align="center">\r\n              <tbody style="text-align: center">\r\n                <tr>\r\n                  <td>\r\n                    <img\r\n                      src="images/primitiveletters_dot.svg"\r\n                      style="margin: 3px"\r\n                      height="35px"\r\n                    />\r\n                  </td>\r\n                  <td>\r\n                    <img\r\n                      src="images/primitiveletters_horizontal_line.svg"\r\n                      style="margin: 3px"\r\n                      height="35px"\r\n                    />\r\n                  </td>\r\n                  <td>\r\n                    <img\r\n                      src="images/primitiveletters_vertical_line.svg"\r\n                      style="margin: 3px"\r\n                      height="35px"\r\n                    />\r\n                  </td>\r\n                </tr>\r\n                <tr>\r\n                  <td>\r\n                    <img\r\n                      src="images/primitiveletters_circle.svg"\r\n                      style="margin: 3px"\r\n                      height="35px"\r\n                    />\r\n                  </td>\r\n                  <td>\r\n                    <img\r\n                      src="images/primitiveletters_square.svg"\r\n                      style="margin: 3px"\r\n                      height="35px"\r\n                    />\r\n                  </td>\r\n                  <td>\r\n                    <img\r\n                      src="images/primitiveletters_triangle.svg"\r\n                      style="margin: 3px"\r\n                      height="35px"\r\n                    />\r\n                  </td>\r\n                </tr>\r\n              </tbody>\r\n            </table>',
       description:
         "The primitive letters compose primitive syllables with the dot, lines, and basic shapes.",
     },
     {
-      href: "basic_vowels.html",
+      href: "sessions/basic_vowels.html",
       title: "Basic Vowels",
       icon: '<img src="images/basicvowels.svg" height="75px" />',
       description:
         "Cooing vowel letters outline their emotional directions with a dot and line.",
     },
     {
-      href: "basic_consonants.html",
+      href: "sessions/basic_consonants.html",
       title: "Basic Consonants",
       icon: '<img src="images/basicconsonants.svg" height="75px" />',
       description:
         "Tongue consonant letters outline the tongue shapes when making their sounds.",
     },
     {
-      href: "derived_vowels.html",
+      href: "sessions/derived_vowels.html",
       title: "Derived Vowels",
       icon: '<img src="images/derivedvowels.svg" height="75px" />',
       description:
         "The derived vowels with the tongue back raised add a dot or a vertical line to their base letters.",
     },
     {
-      href: "derived_consonants.html",
+      href: "sessions/derived_consonants.html",
       title: "Derived Consonants",
       // Windows-rendered icon artwork avoids platform-dependent SVG font fallback.
       icon: '<img src="images/derivedconsonants-icon.png" height="75px" />',
@@ -46,20 +46,20 @@ var HundliSessions = (function () {
         "Derivative consonants with stronger airflow add one or two strokes to thier base letters.",
     },
     {
-      href: "composite_vowels.html",
+      href: "sessions/composite_vowels.html",
       title: "Composite Vowels",
       icon: '<img src="images/compositevowels-icon.png" height="75px" />',
       description:
         "A composite vowel forms a big vowel as its sound forms a complex vowel.",
     },
     {
-      href: "composite_consonants.html",
+      href: "sessions/composite_consonants.html",
       title: "Tense Consonants",
       icon: '<img src="images/compositeconsonants.svg" height="75px" />',
       description: "All tensed consonants put their base letters side by side.",
     },
     {
-      href: "hangul_wing.html",
+      href: "sessions/hangul_wing.html",
       title: "Hangul Wing",
       icon: '<img src="images/graduateicon.svg" height="75px" />',
       description:
@@ -88,15 +88,15 @@ var HundliSessions = (function () {
   }
 
   var sessionMenuOrder = [
-    "hundlism.html",
-    "primitiveletters.html",
-    "basic_vowels.html",
-    "basic_consonants.html",
-    "derived_vowels.html",
-    "derived_consonants.html",
-    "composite_vowels.html",
-    "composite_consonants.html",
-    "hangul_wing.html",
+    "sessions/hundlism.html",
+    "sessions/primitive_letters/index.html",
+    "sessions/basic_vowels.html",
+    "sessions/basic_consonants.html",
+    "sessions/derived_vowels.html",
+    "sessions/derived_consonants.html",
+    "sessions/composite_vowels.html",
+    "sessions/composite_consonants.html",
+    "sessions/hangul_wing.html",
   ];
 
   function orderSessions(list) {
@@ -200,6 +200,72 @@ var HundliSessions = (function () {
     item.appendChild(menu);
   }
 
+  // Align the fixed bar with the bottom of the banner, preserving the gap
+  // above the first session icon.
+  function alignHomeSessions() {
+    var hero = document.querySelector(".home-hero");
+    var icon = document.querySelector(".module-grid .module-card > a");
+    var bar = document.querySelector(".navbar-fixed-top");
+    if (!hero || !icon || !bar) return false;
+    window.scrollBy({
+      top:
+        hero.getBoundingClientRect().bottom -
+        bar.getBoundingClientRect().bottom,
+      behavior: "instant",
+    });
+    return true;
+  }
+
+  function installHomeSessionsNavigation() {
+    var hero = document.querySelector(".home-hero");
+    var link = document.querySelector('.navbar-nav a[href="#sessions"]');
+    if (!hero || !link) return;
+    link.addEventListener("click", function (event) {
+      if (
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey ||
+        event.button > 0
+      )
+        return;
+      event.preventDefault();
+      if (window.location.hash !== "#sessions")
+        window.history.pushState(null, "", "#sessions");
+      var panel = document.querySelector("#myNavbar");
+      if (panel && window.jQuery) {
+        var menu = window.jQuery(panel);
+        if (panel.classList.contains("collapsing")) {
+          if (panel.getAttribute("aria-expanded") === "true") {
+            menu.one("shown.bs.collapse", function () {
+              menu
+                .one("hidden.bs.collapse", alignHomeSessions)
+                .collapse("hide");
+            });
+          } else {
+            menu.one("hidden.bs.collapse", alignHomeSessions);
+          }
+          return;
+        }
+        if (panel.classList.contains("in")) {
+          menu.one("hidden.bs.collapse", alignHomeSessions).collapse("hide");
+          return;
+        }
+      }
+      alignHomeSessions();
+    });
+    function alignHash() {
+      if (window.location.hash === "#sessions") alignHomeSessions();
+    }
+    window.addEventListener("hashchange", alignHash);
+    window.addEventListener("load", alignHash);
+    // Browser history restoration can scroll after load and pageshow.
+    window.addEventListener("pageshow", function () {
+      window.setTimeout(alignHash, 0);
+    });
+  }
+
   function installMobileNavigation() {
     var toggle = document.querySelector(".navbar-toggle[data-target]");
     if (!toggle || !toggle.getAttribute) return;
@@ -221,11 +287,14 @@ var HundliSessions = (function () {
     document.addEventListener("DOMContentLoaded", function () {
       installMenu();
       installMobileNavigation();
+      installHomeSessionsNavigation();
     });
   }
   return {
     renderCards: renderCards,
     installMenu: installMenu,
+    alignHomeSessions: alignHomeSessions,
+    installHomeSessionsNavigation: installHomeSessionsNavigation,
     installMobileNavigation: installMobileNavigation,
     orderSessions: orderSessions,
     formatMenuTitle: formatMenuTitle,

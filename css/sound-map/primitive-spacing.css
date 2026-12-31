@@ -1,0 +1,197 @@
+/* Match the visible artwork in the paired Speech Production / Letter Formation
+   figure. Its canvas is at most two profile slots plus 40px wide, and its
+   table has a 9px inset on each side. */
+body.primitive-letters-page .article > .container:has(> .sound-map) {
+  container-type: inline-size;
+  container-name: primitive-sounds-layout;
+}
+
+body.primitive-letters-page .sound-map:has(.sound-map-stage-list) {
+  --reference-width: min(calc(100cqw - 30px), calc(2 * var(--profile-canvas) + 40px));
+  --reference-cell: calc((var(--reference-width) - 18px) / 2);
+  --profile-art: calc(var(--profile-canvas) * .8593);
+  --pattern-art: calc(var(--profile-canvas) * var(--paired-pattern-scale));
+  --reference-gap: calc(var(--reference-cell) - var(--profile-canvas) * .76005);
+  --reference-left: calc(9px + var(--reference-cell) / 2 - var(--profile-art) / 2);
+  --reference-right: calc(9px + var(--reference-cell) / 2 - var(--pattern-art) / 2);
+  box-sizing: border-box;
+  width: var(--reference-width);
+  max-width: 100%;
+  padding-inline: var(--reference-left) var(--reference-right);
+}
+
+body.primitive-letters-page .sound-map-stage-list .sound-map-stage,
+body.primitive-letters-page .sound-map-stage-list .sound-map-stage:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: var(--reference-gap);
+  row-gap: var(--group-gap);
+}
+
+body.primitive-letters-page .sound-map-stage-list .sound-map-stage-letters {
+  display: contents;
+}
+
+body.primitive-letters-page .sound-map-stage-list .sound-map-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: var(--profile-art);
+}
+
+body.primitive-letters-page .sound-map-stage-list :is(.sound-map-letter, .sound-map-letter-disabled) {
+  grid-template-columns: minmax(0, 1fr);
+  width: var(--pattern-art);
+  min-height: calc(var(--group-card-size) + 2px);
+}
+
+body.primitive-letters-page .sound-map-stage-list .sound-map-stage :is(.sagittal-profile, .sound-glyph) {
+  width: var(--group-card-size);
+  max-width: none;
+  justify-self: center;
+}
+
+/* At the desktop artwork size the full row needs 670.24px, including the
+   existing outer spacing and gaps. Use the available container width. */
+@container primitive-sounds-layout (width > 670.24px) {
+  body.primitive-letters-page .sound-map:has(.sound-map-stage-list) {
+    width: calc(var(--reference-width) + 2 * (var(--pattern-art) + var(--reference-gap)));
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1199px) {
+  body.primitive-letters-page .sound-map-stage-list .sound-map-stage {
+    align-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  body.primitive-letters-page .sound-map:has(.sound-map-stage-list) {
+    width: calc(var(--profile-art) + 2 * var(--reference-left));
+    padding-inline: var(--reference-left);
+  }
+}
+
+@media (max-width: 600px) {
+  body.primitive-letters-page .sound-map:has(.sound-map-stage-list) {
+    --reference-width: 100cqw;
+  }
+}
+
+/* Keep name labels compact while allowing natural wrapping at word boundaries. */
+body.primitive-letters-page .primitive-name-table .doubleright {
+  width: 1%;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+body.primitive-letters-page:lang(en) .primitive-name-label {
+  display: block;
+  width: 100%;
+  max-width: 76px;
+  text-wrap: balance;
+  margin-inline: auto;
+  white-space: normal;
+}
+
+/* Match vowel-name data cells to the four-column syllable tables above. */
+body.primitive-letters-page .col-md-6:has(> :is(.primitive-vowel-name-table, .primitive-consonant-name-table)) {
+  container-type: inline-size;
+}
+body.primitive-letters-page .article :is(.primitive-vowel-name-table, .primitive-consonant-name-table) {
+  --syllable-reference: min(100cqw, 360px);
+  --syllable-cell: calc((var(--syllable-reference) - 1px) / 4);
+  display: table;
+  width: min(100%, calc(3 * var(--syllable-cell) + 96px)) !important;
+  max-width: 100%;
+  margin-inline: auto;
+}
+body.primitive-letters-page :is(.primitive-vowel-name-table, .primitive-consonant-name-table) :is(thead, tbody) {
+  display: block;
+}
+body.primitive-letters-page :is(.primitive-vowel-name-table, .primitive-consonant-name-table) tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, var(--syllable-cell));
+}
+body.primitive-letters-page :is(.primitive-vowel-name-table, .primitive-consonant-name-table) :is(th, td) {
+  width: auto !important;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  body.primitive-letters-page .article :is(.primitive-vowel-name-table, .primitive-consonant-name-table) {
+    --syllable-reference: 100cqw;
+  }
+}
+
+/* Keep two-syllable consonant names on one line inside their cells. */
+body.primitive-letters-page .primitive-consonant-name-table tbody td:not(:first-child) {
+  padding-inline: 2px !important;
+}
+body.primitive-letters-page .primitive-consonant-name-table .syltab,
+body.primitive-letters-page .primitive-consonant-name-table .table-hangul-glyphs {
+  display: inline-flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+body.primitive-letters-page .primitive-consonant-name-table .table-hangul-svg {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+}
+
+body.primitive-letters-page :is(.primitive-vowel-name-table, .primitive-consonant-name-table) .doubleright {
+  padding-inline: 2px !important;
+}
+
+/* Keep the name-table headings close to their borders, with even clearance. */
+body.primitive-letters-page .primitive-name-table > thead > tr {
+  padding-block: 0;
+}
+body.primitive-letters-page .primitive-name-table > thead > tr > th {
+  display: grid;
+  place-items: center;
+  padding-block: 2px !important;
+}
+/* The single vowel-name row is both first and last. Its horizontal class
+   otherwise adds a second top border beneath the double heading divider.
+   Match the first and last consonant rows without changing their borders. */
+body.primitive-letters-page .primitive-vowel-name-table > tbody > tr {
+  border-top: 0;
+}
+@media (max-width: 360px) {
+  body.primitive-letters-page :is(.primitive-vowel-name-table, .primitive-consonant-name-table) .primitive-name-label {
+    font-size: 10px;
+  }
+}
+
+/* Match name tables to the complete syllable canvases above. */
+body.primitive-letters-page .article .primitive-names-pair > .col-md-6 > table.primitive-name-table {
+  width: min(100%, calc(2 * var(--profile-canvas) + 40px)) !important;
+}
+@media (max-width: 600px) {
+  body.primitive-letters-page .article .primitive-names-pair > .col-md-6 > table.primitive-name-table {
+    width: 100% !important;
+  }
+}
+body.primitive-letters-page .primitive-consonant-name-table .table-hangul-glyphs {
+  gap: 0;
+}
+
+/* Bring the two syllables closer while retaining a visible ink gap. */
+body.primitive-letters-page .primitive-consonant-name-table .table-hangul-glyphs svg + svg {
+  margin-inline-start: -6px;
+}
+
+/* Use the same pair spacing for the full consonant names in Basic Consonants. */
+body.lesson-page .basic-consonant-names-pair [data-play-syllables] .table-hangul-glyphs {
+  gap: 0;
+  flex-wrap: nowrap;
+}
+body.lesson-page .basic-consonant-names-pair [data-play-syllables] .table-hangul-glyphs svg + svg {
+  margin-inline-start: -6px;
+}

@@ -1,0 +1,912 @@
+<!doctype html>
+<html>
+  <head>
+    <base href="../" />
+    <title>Basic Consonants | Hangul Acquisition System</title>
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="keywords" content="Hangul, Hundlism, Sejong, acquisition" />
+
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/letter.css" />
+    <link rel="stylesheet" type="text/css" href="css/default.css" />
+    <link rel="stylesheet" type="text/css" href="css/section.css" />
+    <link rel="stylesheet" type="text/css" href="css/component.css" />
+    <link rel="stylesheet" type="text/css" href="css/sound-map.css" />
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script
+      type="text/javascript"
+      src="vendor/modernizr/modernizr.custom.js"
+    ></script>
+
+    <script src="js/HangulConstants.js"></script>
+    <script src="js/HangulHtmlConstants.js"></script>
+    <script src="js/MeloPaced.js"></script>
+    <script src="js/renderSyllable.js"></script>
+    <script src="js/SyllablePlayback.js"></script>
+    <script src="js/OriginalLetterPaths.js"></script>
+    <script src="js/LetterSyllable.js"></script>
+    <script src="js/AnimateSyllable.js"></script>
+    <script src="js/DecodeSyllable.js"></script>
+    <script src="js/SpeakSyllable.js"></script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-24C1YDPZTS"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-24C1YDPZTS");
+    </script>
+
+    <object
+      id="svgGraphoneme"
+      data="images/letters.svg"
+      type="image/svg+xml"
+      height="0"
+      width="150"
+    >
+      Your browser doesn't support SVG
+    </object>
+    <link rel="stylesheet" href="css/module-nav.css" />
+    <link rel="stylesheet" href="css/menu-icons.css" />
+    <script src="js/translations/explanations.js"></script>
+    <script src="js/translations/interface.js"></script>
+    <script src="js/translations/vowels.js"></script>
+    <script src="js/translations/consonants-and-syllables.js"></script>
+    <script src="js/keyword-translations.js"></script>
+    <script src="js/sessions.js"></script>
+    <script src="js/korean-localization.js"></script>
+    <link rel="stylesheet" href="css/typography.css" />
+  </head>
+
+  <body
+    id="page-top"
+    data-spy="scroll"
+    data-target="#myNavbar"
+    data-offset="70"
+    class="module-page lesson-page compact-diagonal-headers"
+  >
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button
+            type="button"
+            class="navbar-toggle"
+            aria-label="Toggle navigation"
+            data-toggle="collapse"
+            data-target="#myNavbar"
+          >
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html#page-top"
+            ><img
+              src="images/hundlipattern.svg"
+              style="height: 40px; position: relative; top: -8px"
+          /></a>
+        </div>
+        <div class="collapse navbar-collapse" id="myNavbar">
+          <ul class="nav navbar-nav navbar-right">
+            <li>
+              <a href="index.html#sessions">Sessions</a>
+            </li>
+            <li>
+              <a href="index.html#about">About</a>
+            </li>
+            <li>
+              <a href="index.html#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <nav class="module-top-nav" aria-label="Module navigation">
+      <a
+        data-nav-title="Basic Vowels"
+        class="module-nav-link"
+        rel="prev"
+        href="sessions/basic_vowels.html"
+        aria-label="Previous: Basic Vowels"
+        ><span class="module-nav-label">Previous</span></a
+      >
+      <a
+        data-nav-title="Derived Vowels"
+        class="module-nav-link"
+        rel="next"
+        href="sessions/derived_vowels.html"
+        aria-label="Next: Derived Vowels"
+        ><span class="module-nav-label">Next</span></a
+      >
+    </nav>
+
+    <article class="article" data-sound-map="basic-consonants">
+      <nav class="lesson-section-nav" aria-label="Lesson sections">
+        <a href="sessions/basic_consonants.html" aria-current="page"
+          >Basic Consonants</a
+        >
+        <a href="sessions/basic_consonants.html#consonant-closed-variants"
+          >Consonant Names</a
+        >
+      </nav>
+
+      <div class="container">
+        <div class="row title-row">
+          <div class="col-md-12">
+            <a class="anchor" id="sessions"></a>
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h1>Basic Consonants</h1>
+              </div>
+              <div
+                class="lesson-help"
+                data-lesson-controls="note-basic-consonants-1"
+              >
+                <p class="lesson-bubble" id="note-basic-consonants-1" hidden>
+                  Tap each letter to hear its sound, and watch how the mouth and
+                  tongue move.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row paired-lesson-sections">
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Opening Sounds</h4>
+              </div>
+              <div
+                class="lesson-help"
+                data-lesson-controls="note-basic-consonants-2"
+              >
+                <p class="lesson-bubble" id="note-basic-consonants-2" hidden>
+                  ㄴ raises the tongue tip, ㄹ bends the tongue, and ㆁ raises
+                  its back.
+                </p>
+              </div>
+            </div>
+
+            <figure
+              class="figure figure-center four-figure"
+              id="openingconsonants"
+            >
+              <table class="table">
+                <tbody style="text-align: center">
+                  <tr>
+                    <th style="text-align: center; border: none">(a) ㄴ</th>
+                    <th
+                      style="text-align: center; border: none"
+                      class="figure-caption"
+                    >
+                      Letter Formation
+                    </th>
+                  </tr>
+                  <tr>
+                    <td style="border: none">
+                      <img
+                        class="articulate fonleft"
+                        id="fonleft83"
+                        src="images/speech83.svg"
+                      />
+                    </td>
+                    <td style="border: none">
+                      <svg
+                        class="letterformation"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewbox="0 0 100 100"
+                      ></svg>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="border: none">
+                      <img
+                        class="articulate fonleft"
+                        id="fonleft8f"
+                        src="images/speech8f.svg"
+                      />
+                    </td>
+                    <td style="border: none">
+                      <img
+                        class="articulate fonleft"
+                        id="fonleft84"
+                        src="images/speech84.svg"
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <th style="text-align: center; border: none">(b) ㄹ</th>
+                    <th style="text-align: center; border: none">(c) ㆁ</th>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Closing Sounds</h4>
+              </div>
+              <div
+                class="lesson-help"
+                data-lesson-controls="note-basic-consonants-3"
+              >
+                <p class="lesson-bubble" id="note-basic-consonants-3" hidden>
+                  At the end of a syllable, ㄴ and ㆁ send air through the nose.
+                  ㄹ lets air pass along the tongue’s sides.
+                </p>
+              </div>
+            </div>
+            <figure class="figure figure-center four-figure">
+              <table class="table">
+                <tbody style="text-align: center">
+                  <tr>
+                    <th style="text-align: center; border: none">(a) ᆫ</th>
+                    <th
+                      style="text-align: center; border: none"
+                      class="figure-caption"
+                    >
+                      Letter Formation
+                    </th>
+                  </tr>
+                  <tr>
+                    <td style="border: none">
+                      <img
+                        class="articulate fonleft"
+                        id="fonleftc3"
+                        src="images/speech83.svg"
+                      />
+                    </td>
+                    <td style="border: none">
+                      <svg
+                        class="letterformation"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewbox="0 0 100 100"
+                      ></svg>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="border: none">
+                      <img
+                        class="articulate fonleft"
+                        id="fonleftcf"
+                        src="images/speech8f.svg"
+                      />
+                    </td>
+                    <td style="border: none">
+                      <img
+                        class="articulate fonleft"
+                        id="fonleftc4"
+                        src="images/speech84.svg"
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <th style="text-align: center; border: none">(b) ᆯ</th>
+                    <th style="text-align: center; border: none">(c) ᇰ</th>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="row title-row">
+          <div class="col-md-12 text-center">
+            <a class="anchor" id="primitivesyllables"></a>
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h1>Basic Syllables</h1>
+              </div>
+              <div
+                class="lesson-help"
+                data-lesson-controls="note-basic-consonants-4"
+              >
+                <p class="lesson-bubble" id="note-basic-consonants-4" hidden>
+                  Tap a syllable to hear it. Look at how the opening, lasting,
+                  and closing sounds fit together.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row paired-lesson-sections">
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Basic Open Syllables</h4>
+              </div>
+              <div
+                class="lesson-help"
+                data-lesson-controls="note-basic-consonants-5"
+              >
+                <p class="lesson-bubble" id="note-basic-consonants-5" hidden>
+                  Tap a syllable to hear it. Look at how the opening, lasting,
+                  and closing sounds fit together.
+                </p>
+              </div>
+            </div>
+            <table class="table">
+              <thead>
+                <tr class="doublebottom horizontal">
+                  <th class="vertical">
+                    <span class="syltab">ㄴ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㄹ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㆁ</span>
+                  </th>
+                  <td class="doubleleft vertical diagonalRising">
+                    <span class="left">Open.</span>
+                    <span class="right">Last.</span>
+                  </td>
+                </tr>
+              </thead>
+              <tbody style="text-align: center">
+                <tr>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">ㆍ</span>
+                  </th>
+                </tr>
+                <tr>
+                  <td class="vertical">
+                    <span class="syltab">니</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">리</span>
+                  </td>
+                  <td class="vertical">
+                    <!-- Needed speech recording: ᅌᅵ (speech-mp3/sound840100.mp3). Currently composed from existing sounds. -->
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">ㅣ</span>
+                  </th>
+                </tr>
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab">느</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">르</span>
+                  </td>
+                  <td class="vertical">
+                    <!-- Needed speech recording: ᅌᅳ (speech-mp3/sound840300.mp3). Currently composed from existing sounds. -->
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">ㅡ</span>
+                  </th>
+                </tr>
+              </tbody>
+            </table>
+
+            <figure class="figure figure-center">
+              <img
+                class="articulatespeech fonleft"
+                src="images/speech00.svg"
+              /><svg class="letterformation"></svg>
+              <figcaption>Speech Production · Letter Formation</figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Basic Closed Syllables</h4>
+              </div>
+              <div
+                class="lesson-help"
+                data-lesson-controls="note-basic-consonants-6"
+              >
+                <p class="lesson-bubble" id="note-basic-consonants-6" hidden>
+                  Tap a syllable to hear it. Look at how the opening, lasting,
+                  and closing sounds fit together.
+                </p>
+              </div>
+            </div>
+            <table class="table">
+              <thead>
+                <tr class="doublebottom horizontal">
+                  <th class="vertical">
+                    <span class="syltab">ㆍ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅡ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅣ</span>
+                  </th>
+                  <td class="doubleleft vertical diagonalRising">
+                    <span class="left">Last.</span>
+                    <span class="right">Clos.</span>
+                  </td>
+                </tr>
+              </thead>
+              <tbody style="text-align: center">
+                <tr>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">은</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">인</span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">ᆫ</span>
+                  </th>
+                </tr>
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">을</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">일</span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">ᆯ</span>
+                  </th>
+                </tr>
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">ᇰ</span>
+                  </th>
+                </tr>
+              </tbody>
+            </table>
+
+            <figure class="figure figure-center">
+              <img
+                class="articulatespeech fonleft"
+                src="images/speech00.svg"
+              /><svg class="letterformation"></svg>
+              <figcaption>Speech Production · Letter Formation</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <a class="anchor" id="consonant-closed-variants"></a>
+      <div class="container">
+        <div class="row paired-lesson-sections">
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Closed Syllables by ㄴ</h4>
+              </div>
+              <div
+                class="lesson-help"
+                data-lesson-controls="note-basic-consonants-7"
+              >
+                <p class="lesson-bubble" id="note-basic-consonants-7" hidden>
+                  Tap a syllable to hear it. Look at how the opening, lasting,
+                  and closing sounds fit together.
+                </p>
+              </div>
+            </div>
+
+            <table class="table">
+              <thead>
+                <tr class="doublebottom horizontal">
+                  <th class="vertical">
+                    <span class="syltab">ㄴ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㄹ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㆁ</span>
+                  </th>
+                  <td class="doubleleft vertical diagonalRising">
+                    <span class="left">Open.</span>
+                    <span class="right">Rhym.</span>
+                  </td>
+                </tr>
+              </thead>
+              <tbody style="text-align: center">
+                <tr>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </th>
+                </tr>
+                <tr>
+                  <td class="vertical">
+                    <span class="syltab">닌</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">린</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">인</span>
+                  </th>
+                </tr>
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab">는</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">른</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">은</span>
+                  </th>
+                </tr>
+              </tbody>
+            </table>
+
+            <figure class="figure figure-center">
+              <img
+                class="articulatespeech fonleft"
+                src="images/speech00.svg"
+              /><svg class="letterformation"></svg>
+              <figcaption>Speech Production · Letter Formation</figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Closed Syllables by ㄹ</h4>
+              </div>
+              <div
+                class="lesson-help"
+                data-lesson-controls="note-basic-consonants-8"
+              >
+                <p class="lesson-bubble" id="note-basic-consonants-8" hidden>
+                  Tap a syllable to hear it. Look at how the opening, lasting,
+                  and closing sounds fit together.
+                </p>
+              </div>
+            </div>
+
+            <table class="table">
+              <thead>
+                <tr class="doublebottom horizontal">
+                  <th class="vertical">
+                    <span class="syltab">ㄴ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㄹ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㆁ</span>
+                  </th>
+                  <td class="doubleleft vertical diagonalRising">
+                    <span class="left">Open.</span>
+                    <span class="right">Rhym.</span>
+                  </td>
+                </tr>
+              </thead>
+              <tbody style="text-align: center">
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </th>
+                </tr>
+                <tr>
+                  <td class="vertical">
+                    <span class="syltab">닐</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">릴</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">일</span>
+                  </th>
+                </tr>
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab">늘</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">를</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">을</span>
+                  </th>
+                </tr>
+              </tbody>
+            </table>
+
+            <figure class="figure figure-center">
+              <img
+                class="articulatespeech fonleft"
+                src="images/speech00.svg"
+              /><svg class="letterformation"></svg>
+              <figcaption>Speech Production · Letter Formation</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="row paired-lesson-sections basic-consonant-names-pair">
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Closed Syllables by ㆁ</h4>
+              </div>
+              <div
+                class="lesson-help"
+                data-lesson-controls="note-basic-consonants-9"
+              >
+                <p class="lesson-bubble" id="note-basic-consonants-9" hidden>
+                  Tap a syllable to hear it. Look at how the opening, lasting,
+                  and closing sounds fit together.
+                </p>
+              </div>
+            </div>
+
+            <table class="table">
+              <thead>
+                <tr class="doublebottom horizontal">
+                  <th class="vertical">
+                    <span class="syltab">ㄴ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㄹ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㆁ</span>
+                  </th>
+                  <td class="doubleleft vertical diagonalRising">
+                    <span class="left">Open.</span>
+                    <span class="right">Rhym.</span>
+                  </td>
+                </tr>
+              </thead>
+              <tbody style="text-align: center">
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span
+                      class="syltab"
+                      data-syllable-text="ᅌᆞᇰ"
+                      aria-label="ᅌᆞᇰ"
+                      ><font face="새굴림">&#xF15F;</font></span
+                    >
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </th>
+                </tr>
+                <tr>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </th>
+                </tr>
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab" data-speech-syllable
+                      ><font face="새굴림"></font></span
+                    >
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </th>
+                </tr>
+              </tbody>
+            </table>
+
+            <figure class="figure figure-center">
+              <img
+                class="articulatespeech fonleft"
+                src="images/speech00.svg"
+              /><svg class="letterformation"></svg>
+              <figcaption>Speech Production · Letter Formation</figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Consonant Names</h4>
+              </div>
+              <div
+                class="lesson-help"
+                data-lesson-controls="note-basic-consonants-10"
+              >
+                <p class="lesson-bubble" id="note-basic-consonants-10" hidden>
+                  The basic consonant names include their opening and closing
+                  sounds.
+                </p>
+              </div>
+            </div>
+            <table class="table">
+              <thead>
+                <tr class="doublebottom horizontal">
+                  <th class="doubleright vertical">Basic Consonants</th>
+                  <th class="vertical">
+                    <span class="syltab">ㄴ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㄹ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㆁ</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody style="text-align: center">
+                <tr>
+                  <td class="doubleright vertical">Consonant Names</td>
+                  <td class="vertical">
+                    <span class="syltab" data-play-syllables>느은</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab" data-play-syllables>르을</span>
+                  </td>
+                  <td class="vertical">
+                    <!-- The first syllable needs a dedicated ᅌᅳ speech recording (speech-mp3/sound840300.mp3). -->
+                    <span
+                      class="syltab"
+                      data-play-syllables
+                      data-syllable-text="ᅌᅳ으ᇰ"
+                      ><font face="새굴림"></font></span
+                    >
+                  </td>
+                </tr>
+                <tr class="horizontal">
+                  <td class="doubleright vertical">Short Names</td>
+                  <td class="vertical">
+                    <span class="syltab" data-speech-syllable>는</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab" data-speech-syllable>를</span>
+                  </td>
+                  <td class="vertical">
+                    <span
+                      class="syltab"
+                      data-speech-syllable
+                      data-syllable-text="ᅌᅳᇰ"
+                      aria-label="ᅌᅳᇰ"
+                      ><font face="새굴림"></font></span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Notes on ㆁ*</h4>
+              </div>
+              <div
+                class="lesson-help"
+                data-lesson-controls="note-basic-consonants-11"
+              >
+                <p class="lesson-bubble" id="note-basic-consonants-11" hidden>
+                  ㆁ is an old letter for the “ng” sound. Today, final ㅇ
+                  represents this sound.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <nav class="module-pagination" aria-label="Module navigation">
+      <a
+        data-nav-title="Basic Vowels"
+        class="module-nav-link"
+        rel="prev"
+        href="sessions/basic_vowels.html"
+        aria-label="Previous: Basic Vowels"
+        ><span class="module-nav-label">Basic Vowels</span></a
+      >
+      <a
+        data-nav-title="Derived Vowels"
+        class="module-nav-link"
+        rel="next"
+        href="sessions/derived_vowels.html"
+        aria-label="Next: Derived Vowels"
+        ><span class="module-nav-label">Derived Vowels</span></a
+      >
+    </nav>
+
+    <div id="footer_pane" class="container-fluid">
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <p>Copyright &copy; 2017 Taemin Kim. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/lessons/heading-help.js"></script>
+    <script src="js/lessons/speech-letter-bundles.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+
+    <script src="js/sound-map.js"></script>
+    <script src="js/lessons/language-menu.js"></script>
+  </body>
+</html>

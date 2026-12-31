@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+                        class="vowel-wing-art"
+                        viewBox="76.245 28.775 17.591 17.591"
+                       
+                       
+                      >
+                        <g transform="translate(77.2441,-119.764)">
+                          <g
+                            transform="translate(9.92126,-5.66929) scale(-1,1)"
+                          >
+                            <path
+                              d="M0 163 A2.12598 2.12598 0 0 1 4.25 163 A2.12598 2.12598 0 0 1 -0 163 Z"
+                              fill="#ff0000"
+                              stroke="none"
+                            />
+                          </g>
+                          <g
+                            transform="translate(-149.539,150.956) rotate(-90) scale(-1,1)"
+                          >
+                            <path
+                              d="M0 165.13 L12.76 165.13"
+                              fill="none"
+                              stroke="#7030a0"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                          <g
+                            transform="translate(-165.129,150.956) rotate(-90) scale(-1,1)"
+                          >
+                            <path
+                              d="M0 165.13 L12.76 165.13"
+                              fill="none"
+                              stroke="#7030a0"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                          <g
+                            transform="translate(14.1732,-15.5906) scale(-1,1)"
+                          >
+                            <path
+                              d="M0 165.13 L12.76 165.13"
+                              fill="none"
+                              stroke="#0000ff"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                          <g
+                            transform="translate(14.1732,2.84217E-014) scale(-1,1)"
+                          >
+                            <path
+                              d="M0 165.13 L12.76 165.13"
+                              fill="none"
+                              stroke="#0000ff"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                        </g>
+                      </svg>

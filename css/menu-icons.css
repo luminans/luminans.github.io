@@ -1,11 +1,12 @@
 /* Decorative menu icons retain the visible text and accessible link names. */
 .navbar-nav a[href$="#sessions"]::before,
-.navbar-nav > li > a[href="basic_vowels.html"]::before,
-.navbar-nav > li > a[href="basic_consonants.html"]::before,
-.navbar-nav > li > a[href="primitiveletters.html"]::before,
+.navbar-nav > li > a[href$="basic_vowels.html"]::before,
+.navbar-nav > li > a[href$="basic_consonants.html"]::before,
+.navbar-nav > li > a[href$="primitiveletters.html"]::before,
+.navbar-nav > li > a[href$="sessions/primitive_letters/index.html"]::before,
 .navbar-nav a[href$="#about"]::before,
 .navbar-nav a[href$="#contact"]::before,
-.navbar-nav a[href="contact.html"]::before,
+.navbar-nav a[href$="contact.html"]::before,
 .hundli-settings-button::before {
   content: "";
   display: inline-block;
@@ -19,20 +20,21 @@
 }
 
 .navbar-nav a[href$="#sessions"],
-.navbar-nav > li > a[href="basic_vowels.html"],
-.navbar-nav > li > a[href="basic_consonants.html"],
-.navbar-nav > li > a[href="primitiveletters.html"] {
+.navbar-nav > li > a[href$="basic_vowels.html"],
+.navbar-nav > li > a[href$="basic_consonants.html"],
+.navbar-nav > li > a[href$="primitiveletters.html"],
+.navbar-nav > li > a[href$="sessions/primitive_letters/index.html"] {
   --menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 6c-3-3-7-3-10-2v14c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2zm0 0v14'/%3E%3C/svg%3E");
 }
 .navbar-nav a[href$="#about"] {
   --menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6m0-10v1'/%3E%3C/svg%3E");
 }
 .navbar-nav a[href$="#contact"],
-.navbar-nav a[href="contact.html"] {
+.navbar-nav a[href$="contact.html"] {
   --menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='2'/%3E%3Cpath d='m3 7 9 7 9-7'/%3E%3C/svg%3E");
 }
 .hundli-settings-button {
-  --menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='9'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E");
+  --menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M9 3h6l.6 3 2.5 1.5L21 6.6l3 5.2-2.4 2 .1 2.9 2.3 1.8-3 5.2-3-1-2.4 1.4L15 27H9l-.6-3-2.5-1.5L3 23.4l-3-5.2 2.4-2-.1-2.9L0 11.5l3-5.2 3 1L8.4 6z' transform='translate(3 2) scale(.75)'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
 }
 /* Settings on the standalone detailed-notes page. */
 .hundli-settings-fixed {
@@ -393,4 +395,41 @@
     gap: 0;
     padding: 4px;
   }
+  /* Fit two-line session titles within the 44px touch target in landscape. */
+  html body .sessions-menu a {
+    font-size: 14px !important;
+    line-height: 1.1 !important;
+  }
+}
+
+.settings-page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+}
+.settings-page section {
+  margin: 1.5rem 0;
+}
+.settings-page [data-settings-languages] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: .5rem;
+}
+.settings-page .hundli-lang-option {
+  min-height: 44px;
+  padding: .6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .5rem;
+  background: #fff;
+  text-align: start;
+}
+.settings-page .hundli-lang-option[aria-checked="true"] {
+  background: #e8f0fe;
+  border-color: #4569a4;
+  font-weight: 700;
+}
+.settings-page input[type="range"] {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
 }

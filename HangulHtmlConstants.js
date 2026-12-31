@@ -86,6 +86,7 @@ HangulHtmlConstants.lessonMaps = {
   },
   "primitive-letters": {
     title: "Primitive Sounds and Letters",
+    omitStageCaptions: true,
     profileOrientation: "left",
     stageLists: {
       opening: [

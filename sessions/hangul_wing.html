@@ -1,0 +1,969 @@
+<!doctype html>
+<html>
+  <head>
+    <base href="../" />
+    <title>Hangul Wing | Hangul Acquisition System</title>
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="keywords" content="Hangul, Hundlism, Sejong, acquisition" />
+
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/letter.css" />
+    <link rel="stylesheet" type="text/css" href="css/default.css" />
+    <link rel="stylesheet" type="text/css" href="css/section.css" />
+    <link rel="stylesheet" type="text/css" href="css/component.css" />
+    <link rel="stylesheet" type="text/css" href="css/sound-map.css" />
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script
+      type="text/javascript"
+      src="vendor/modernizr/modernizr.custom.js"
+    ></script>
+
+    <script src="js/HangulConstants.js"></script>
+    <script src="js/HangulHtmlConstants.js"></script>
+    <script src="js/MeloPaced.js"></script>
+    <script src="js/renderSyllable.js"></script>
+    <script src="js/SyllablePlayback.js"></script>
+    <script src="js/OriginalLetterPaths.js"></script>
+    <script src="js/LetterSyllable.js"></script>
+    <script src="js/AnimateSyllable.js"></script>
+    <script src="js/DecodeSyllable.js"></script>
+    <script src="js/SpeakSyllable.js"></script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-24C1YDPZTS"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-24C1YDPZTS");
+    </script>
+
+    <object
+      id="svgGraphoneme"
+      data="images/letters.svg"
+      type="image/svg+xml"
+      height="0"
+      width="150"
+    >
+      Your browser doesn't support SVG
+    </object>
+    <link rel="stylesheet" href="css/module-nav.css" />
+    <link rel="stylesheet" href="css/menu-icons.css" />
+    <script src="js/translations/explanations.js"></script>
+    <script src="js/translations/interface.js"></script>
+    <script src="js/translations/vowels.js"></script>
+    <script src="js/translations/consonants-and-syllables.js"></script>
+    <script src="js/keyword-translations.js"></script>
+    <script src="js/sessions.js"></script>
+    <script src="js/korean-localization.js"></script>
+    <link rel="stylesheet" href="css/typography.css" />
+  </head>
+
+  <body
+    id="page-top"
+    data-spy="scroll"
+    data-target="#myNavbar"
+    data-offset="70"
+    class="module-page lesson-page"
+  >
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button
+            type="button"
+            class="navbar-toggle"
+            aria-label="Toggle navigation"
+            data-toggle="collapse"
+            data-target="#myNavbar"
+          >
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html#page-top"
+            ><img
+              src="images/hundlipattern.svg"
+              style="height: 40px; position: relative; top: -8px"
+          /></a>
+        </div>
+        <div class="collapse navbar-collapse" id="myNavbar">
+          <ul class="nav navbar-nav navbar-right">
+            <li>
+              <a href="index.html#sessions">Sessions</a>
+            </li>
+            <li>
+              <a href="index.html#about">About</a>
+            </li>
+            <li>
+              <a href="index.html#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <nav class="module-top-nav" aria-label="Module navigation">
+      <a
+        data-nav-title="Composite Consonants"
+        class="module-nav-link"
+        rel="prev"
+        href="sessions/composite_consonants.html"
+        aria-label="Previous: Composite Consonants"
+        ><span class="module-nav-label">Previous</span></a
+      >
+    </nav>
+
+    <article class="article" data-sound-map="hangul-wing">
+      <div class="container">
+        <div class="row title-row">
+          <div class="col-md-12 text-center">
+            <a class="anchor" id="hangulwing"></a>
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h1>Hangul Wing</h1>
+              </div>
+              <div class="lesson-help">
+                <button
+                  class="lesson-icon lesson-listen"
+                  type="button"
+                  data-note="note-hangul-wing-1"
+                  aria-label="Listen to the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="lesson-icon lesson-read"
+                  type="button"
+                  data-note="note-hangul-wing-1"
+                  aria-expanded="false"
+                  aria-controls="note-hangul-wing-1"
+                  aria-label="Read the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v11H9l-5 4z" />
+                    <path d="M8 9h8M8 12.5h5" />
+                  </svg>
+                </button>
+                <p class="lesson-bubble" id="note-hangul-wing-1" hidden>
+                  Hangul Wing cubistically organizes important letters in
+                  compact vowel and consonant tables according to the Hangul
+                  formation process. Like a fixed wing, it illustrates three
+                  different forms of graphic syllables with its Hangul name at
+                  the fuselage and cubistically unfolds the multi-dimensional
+                  phoneme spaces on both wings. The vowel table preceding the
+                  consonant table emphasizes its significance in a syllable.
+                  Letter names remind us their phonetic values and syllabic
+                  compositions. Opening and closing sounds are named by open and
+                  closed syllables combining them with ㅡ before and after,
+                  respectively.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row paired-lesson-sections">
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Vowel Wing</h4>
+              </div>
+              <div class="lesson-help">
+                <button
+                  class="lesson-icon lesson-listen"
+                  type="button"
+                  data-note="note-hangul-wing-2"
+                  aria-label="Listen to the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="lesson-icon lesson-read"
+                  type="button"
+                  data-note="note-hangul-wing-2"
+                  aria-expanded="false"
+                  aria-controls="note-hangul-wing-2"
+                  aria-label="Read the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v11H9l-5 4z" />
+                    <path d="M8 9h8M8 12.5h5" />
+                  </svg>
+                </button>
+                <p class="lesson-bubble" id="note-hangul-wing-2" hidden>
+                  A vowel pictograph (⚫) bears a derived vowel letter by adding
+                  a dot or vertical line (ㆎ) to it and a composite vowel letter
+                  combines two graphemes (●●). Note that as a graphic syllable
+                  for /i/ reminds us of the derived vowel. The dot and vertical
+                  line in remind us the letter designs for pre-iotized and
+                  post-iotized vowels, respectively.
+                </p>
+              </div>
+            </div>
+            <table class="table wing-letter-table">
+              <thead>
+                <tr>
+                  <th colspan="2" class="vertical">
+                    <span
+                      class="cyltab vowel-wing-symbol"
+                      role="img"
+                      aria-label="Pre-iotized"
+                    >
+                      <svg
+                        class="vowel-wing-art"
+                        viewBox="19.515 28.854 16.951 16.951"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <g transform="translate(20.5512,-119.764)">
+                          <g transform="translate(0.708661,-0.708661)">
+                            <path
+                              d="M0 158.04 A7.08661 7.08661 0 1 1 14.17 158.04 A7.08661 7.08661 0 1 1 -0 158.04 Z"
+                              fill="#000000"
+                              stroke="#000000"
+                              stroke-width="0.24"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                          <g transform="translate(-1.4988E-015,-12.7559)">
+                            <path
+                              d="M0 163.71 A1.41732 1.41732 0 0 1 2.83 163.71 A1.41732 1.41732 0 1 1 0 163.71 Z"
+                              fill="#ff0000"
+                              stroke="none"
+                            />
+                          </g>
+                        </g>
+                      </svg>
+                      <span class="hangul-copy-text">Pre-iotized</span>
+                    </span>
+                  </th>
+                  <th colspan="2" class="doubleleft vertical">
+                    <span
+                      class="cyltab vowel-wing-symbol"
+                      role="img"
+                      aria-label="Basic"
+                    >
+                      <svg
+                        class="vowel-wing-art"
+                        viewBox="76.245 28.775 17.591 17.591"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <g transform="translate(77.2441,-119.764)">
+                          <g
+                            transform="translate(9.92126,-5.66929) scale(-1,1)"
+                          >
+                            <path
+                              d="M0 163 A2.12598 2.12598 0 0 1 4.25 163 A2.12598 2.12598 0 0 1 -0 163 Z"
+                              fill="#ff0000"
+                              stroke="none"
+                            />
+                          </g>
+                          <g
+                            transform="translate(-149.539,150.956) rotate(-90) scale(-1,1)"
+                          >
+                            <path
+                              d="M0 165.13 L12.76 165.13"
+                              fill="none"
+                              stroke="#7030a0"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                          <g
+                            transform="translate(-165.129,150.956) rotate(-90) scale(-1,1)"
+                          >
+                            <path
+                              d="M0 165.13 L12.76 165.13"
+                              fill="none"
+                              stroke="#7030a0"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                          <g
+                            transform="translate(14.1732,-15.5906) scale(-1,1)"
+                          >
+                            <path
+                              d="M0 165.13 L12.76 165.13"
+                              fill="none"
+                              stroke="#0000ff"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                          <g
+                            transform="translate(14.1732,2.84217E-014) scale(-1,1)"
+                          >
+                            <path
+                              d="M0 165.13 L12.76 165.13"
+                              fill="none"
+                              stroke="#0000ff"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                        </g>
+                      </svg>
+                      <span class="hangul-copy-text">Basic</span>
+                    </span>
+                  </th>
+                  <th colspan="2" class="doubleleft vertical">
+                    <span
+                      class="cyltab vowel-wing-symbol"
+                      role="img"
+                      aria-label="Primitive"
+                    >
+                      <svg
+                        class="vowel-wing-art"
+                        viewBox="133.649 29.483 16.17 16.17"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <g transform="translate(148.819,-120.473) scale(-1,1)">
+                          <g transform="translate(172.216,150.956) rotate(90)">
+                            <path
+                              d="M0 165.13 L14.17 165.13"
+                              fill="none"
+                              stroke="#7030a0"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                          <g transform="translate(-1.9984E-015,-7.08661)">
+                            <path
+                              d="M0 165.13 L14.17 165.13"
+                              fill="none"
+                              stroke="#0000ff"
+                              stroke-width="1"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                          <g transform="translate(4.96063,-4.96063)">
+                            <path
+                              d="M0 163 A2.12598 2.12598 0 0 1 4.25 163 A2.12598 2.12598 0 0 1 0 163 Z"
+                              fill="#ff0000"
+                              stroke="none"
+                            />
+                          </g>
+                        </g>
+                      </svg>
+                      <span class="hangul-copy-text">Primitive</span>
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody style="text-align: center">
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab">ㅕ</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">ㅑ</span>
+                  </td>
+                  <td class="doubleleft vertical">
+                    <span class="syltab">ㅓ</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">ㅏ</span>
+                  </td>
+                  <td class="doubleleft vertical">
+                    <span class="syltab">ㅣ</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"></span>
+                  </td>
+                </tr>
+                <tr class="doublebottom horizontal">
+                  <td class="vertical">
+                    <span class="syltab">ㅠ</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">ㅛ</span>
+                  </td>
+                  <td class="doubleleft vertical">
+                    <span class="syltab">ㅜ</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">ㅗ</span>
+                  </td>
+                  <td class="doubleleft vertical">
+                    <span class="syltab">ㅡ</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">ㆍ</span>
+                  </td>
+                </tr>
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span
+                      class="syltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ㅖ"
+                      aria-label="ㅖ"
+                    >
+                      <span class="table-hangul-glyphs">
+                        <svg
+                          class="table-hangul-svg"
+                          viewBox="39.5 -23.5 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M 80,14 A1,1 0 1,0 80,16 A1,1 0 1,0 80,14 M 80,29 A1,1 0 1,0 80,31 A1,1 0 1,0 80,29 M 90,3 v 47 M 100,3 v 47"
+                          />
+                        </svg>
+                        <span class="hangul-copy-text">ㅖ</span>
+                      </span>
+                    </span>
+                  </td>
+                  <td class="vertical">
+                    <span
+                      class="syltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ㅒ"
+                      aria-label="ㅒ"
+                    >
+                      <span class="table-hangul-glyphs">
+                        <svg
+                          class="table-hangul-svg"
+                          viewBox="40 -23.5 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M 80,3 v 47 M 90,14 A1,1 0 1,0 90,16 A1,1 0 1,0 90,14 M 90,29 A1,1 0 1,0 90,31 A1,1 0 1,0 90,29 M 100,3 v 47"
+                          />
+                        </svg>
+                        <span class="hangul-copy-text">ㅒ</span>
+                      </span>
+                    </span>
+                  </td>
+                  <td class="doubleleft vertical">
+                    <span
+                      class="syltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ㅔ"
+                      aria-label="ㅔ"
+                    >
+                      <span class="table-hangul-glyphs">
+                        <svg
+                          class="table-hangul-svg"
+                          viewBox="39.5 -23.5 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M 80,19 A1,1 0 1,0 80,21 A1,1 0 1,0 80,19 M 90,3 v 47 M 100,3 v 47"
+                          />
+                        </svg>
+                        <span class="hangul-copy-text">ㅔ</span>
+                      </span>
+                    </span>
+                  </td>
+                  <td class="vertical">
+                    <span
+                      class="syltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ㅐ"
+                      aria-label="ㅐ"
+                    >
+                      <span class="table-hangul-glyphs">
+                        <svg
+                          class="table-hangul-svg"
+                          viewBox="40 -23.5 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M 80,3 v 47 M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19 M 100,3 v 47"
+                          />
+                        </svg>
+                        <span class="hangul-copy-text">ㅐ</span>
+                      </span>
+                    </span>
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span
+                      class="cyltab vowel-wing-symbol"
+                      role="img"
+                      aria-label="Post-iotized"
+                    >
+                      <svg
+                        class="vowel-wing-art"
+                        viewBox="0 0 17 17"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="7.5" cy="8.5" r="7.5" fill="#000000" />
+                        <path
+                          d="M16 1 V16"
+                          fill="none"
+                          stroke="#0000ff"
+                          stroke-width="1"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                      <span class="hangul-copy-text">Post-iotized</span>
+                    </span>
+                  </td>
+                </tr>
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span
+                      class="syltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ᆔ"
+                      aria-label="ᆔ"
+                    >
+                      <span class="table-hangul-glyphs">
+                        <svg
+                          class="table-hangul-svg"
+                          viewBox="5 -22 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M 20,45 h 60 M 42,54 A1,1 0 1,0 42,56 A1,1 0 1,0 42,54 M 58,54 A1,1 0 1,0 58,56 A1,1 0 1,0 58,54 M 90,0 v 50"
+                          />
+                        </svg>
+                        <span class="hangul-copy-text">ᆔ</span>
+                      </span>
+                    </span>
+                  </td>
+                  <td class="vertical">
+                    <span
+                      class="syltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ᆈ"
+                      aria-label="ᆈ"
+                    >
+                      <span class="table-hangul-glyphs">
+                        <svg
+                          class="table-hangul-svg"
+                          viewBox="5 -22.5 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M 42,44 A1,1 0 1,0 42,46 A1,1 0 1,0 42,44 M 58,44 A1,1 0 1,0 58,46 A1,1 0 1,0 58,44 M 20,55 h 60 M 90,0 v 50"
+                          />
+                        </svg>
+                        <span class="hangul-copy-text">ᆈ</span>
+                      </span>
+                    </span>
+                  </td>
+                  <td class="doubleleft vertical">
+                    <span
+                      class="syltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ㅟ"
+                      aria-label="ㅟ"
+                    >
+                      <span class="table-hangul-glyphs">
+                        <svg
+                          class="table-hangul-svg"
+                          viewBox="5 -22 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M 20,45 h 60 M 50,54 A1,1 0 1,0 50,56 A1,1 0 1,0 50,54 M 90,0 v 50"
+                          />
+                        </svg>
+                        <span class="hangul-copy-text">ㅟ</span>
+                      </span>
+                    </span>
+                  </td>
+                  <td class="vertical">
+                    <span
+                      class="syltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ㅚ"
+                      aria-label="ㅚ"
+                    >
+                      <span class="table-hangul-glyphs">
+                        <svg
+                          class="table-hangul-svg"
+                          viewBox="5 -22.5 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M 50,44 A1,1 0 1,0 50,46 A1,1 0 1,0 50,44 M 20,55 h 60 M 90,0 v 50"
+                          />
+                        </svg>
+                        <span class="hangul-copy-text">ㅚ</span>
+                      </span>
+                    </span>
+                  </td>
+                  <td class="vertical">
+                    <span
+                      class="syltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ㅢ"
+                      aria-label="ㅢ"
+                    >
+                      <span class="table-hangul-glyphs">
+                        <svg
+                          class="table-hangul-svg"
+                          viewBox="5 -25 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path d="M 20,50 h 60 M 90,0 v 50" />
+                        </svg>
+                        <span class="hangul-copy-text">ㅢ</span>
+                      </span>
+                    </span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">ㆎ</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <figure class="figure figure-center">
+              <table class="table">
+                <tbody style="text-align: center">
+                  <tr>
+                    <td style="border: none">
+                      <img
+                        class="articulatespeech fonleft"
+                        src="images/speech00.svg"
+                      />
+                    </td>
+                    <td style="border: none">
+                      <svg
+                        class="letterformation"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewbox="0 0 100 100"
+                      ></svg>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th
+                      style="text-align: center; border: none"
+                      class="figure-caption"
+                    >
+                      Speech Production
+                    </th>
+                    <th
+                      style="text-align: center; border: none"
+                      class="figure-caption"
+                    >
+                      Letter Formation
+                    </th>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Consonant Wing</h4>
+              </div>
+              <div class="lesson-help">
+                <button
+                  class="lesson-icon lesson-listen"
+                  type="button"
+                  data-note="note-hangul-wing-3"
+                  aria-label="Listen to the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="lesson-icon lesson-read"
+                  type="button"
+                  data-note="note-hangul-wing-3"
+                  aria-expanded="false"
+                  aria-controls="note-hangul-wing-3"
+                  aria-label="Read the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v11H9l-5 4z" />
+                    <path d="M8 9h8M8 12.5h5" />
+                  </svg>
+                </button>
+                <p class="lesson-bubble" id="note-hangul-wing-3" hidden>
+                  A consonant pictograph (ㅇ) bears a derivative letter (ㆆ) by
+                  adding a stroke on it and a composite consonant letter
+                  combines two graphemes (ㆀ). For example, ㅎ denotes the
+                  second derivative of ㅇ by the burst strength and the
+                  homogeneous digraph of a lax sound denotes its tensed sound.
+                </p>
+              </div>
+            </div>
+
+            <table class="table wing-letter-table consonant-wing-table">
+              <colgroup>
+                <col span="10" style="width: 10%" />
+              </colgroup>
+              <thead>
+                <tr class="doublebottom">
+                  <th colspan="2" class="vertical">
+                    <span
+                      class="cyltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ㅁ"
+                      aria-label="ㅁ"
+                      ><span class="table-hangul-glyphs"
+                        ><svg
+                          class="table-hangul-svg"
+                          viewBox="0 0 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path d="M 35,5 h 30 v 30 h -30 Z" /></svg
+                        ><span class="hangul-copy-text">ㅁ</span></span
+                      ></span
+                    >
+                  </th>
+                  <th colspan="2" class="vertical">
+                    <span
+                      class="cyltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ㅅ"
+                      aria-label="ㅅ"
+                      ><span class="table-hangul-glyphs"
+                        ><svg
+                          class="table-hangul-svg"
+                          viewBox="0 0 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path d="M 50,5 30,35 H 70 Z" /></svg
+                        ><span class="hangul-copy-text">ㅅ</span></span
+                      ></span
+                    >
+                  </th>
+                  <th colspan="2" class="vertical">
+                    <span
+                      class="cyltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ㄴ"
+                      aria-label="ㄴ"
+                      ><span class="table-hangul-glyphs"
+                        ><svg
+                          class="table-hangul-svg"
+                          viewBox="0 0 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path d="M 35,5 v 30 h 30" /></svg
+                        ><span class="hangul-copy-text">ㄴ</span></span
+                      ></span
+                    >
+                  </th>
+                  <th colspan="2" class="vertical">
+                    <span
+                      class="cyltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ㆁ"
+                      aria-label="ㆁ"
+                      ><span class="table-hangul-glyphs"
+                        ><svg
+                          class="table-hangul-svg"
+                          viewBox="0 0 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path d="M 50,5 v 30" /></svg
+                        ><span class="hangul-copy-text">ㆁ</span></span
+                      ></span
+                    >
+                  </th>
+                  <th colspan="2" class="vertical">
+                    <span
+                      class="cyltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ㅇ"
+                      aria-label="ㅇ"
+                      ><span class="table-hangul-glyphs"
+                        ><svg
+                          class="table-hangul-svg"
+                          viewBox="0 0 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M 50,5 A 15,15 0 1,0 50,35 A 15,15 0 1,0 50,5 Z"
+                          /></svg
+                        ><span class="hangul-copy-text">ㅇ</span></span
+                      ></span
+                    >
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody style="text-align: center">
+                <tr class="horizontal">
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㅁ</span>
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㅅ</span>
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㄴ</span>
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span
+                      class="syltab"
+                      data-svg-letter-rendered="true"
+                      data-original-text="ㆁ"
+                      aria-label="ㆁ"
+                      ><span class="table-hangul-glyphs"
+                        ><svg
+                          class="table-hangul-svg"
+                          viewBox="0 -30 100 100"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path d="M 50,5 v 30" /></svg
+                        ><span class="hangul-copy-text">ㆁ</span></span
+                      ></span
+                    >
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㅇ</span>
+                  </td>
+                </tr>
+                <tr class="horizontal">
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㅂ</span>
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㅈ</span>
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㄷ</span>
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㄱ</span>
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ᅙ</span>
+                  </td>
+                </tr>
+                <tr class="doublebottom horizontal">
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㅍ</span>
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㅊ</span>
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㅌ</span>
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㅋ</span>
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㅎ</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2"></td>
+                  <td colspan="3"></td>
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㄹ</span>
+                  </td>
+                  <td colspan="2" class="vertical">
+                    <span class="syltab">ㆁ</span>
+                  </td>
+                  <td colspan="1"></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <figure class="figure figure-center">
+              <table class="table">
+                <tbody style="text-align: center">
+                  <tr>
+                    <td style="border: none">
+                      <img
+                        class="articulatespeech fonleft"
+                        src="images/speech00.svg"
+                      />
+                    </td>
+                    <td style="border: none">
+                      <svg
+                        class="letterformation"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewbox="0 0 100 100"
+                      ></svg>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th
+                      style="text-align: center; border: none"
+                      class="figure-caption"
+                    >
+                      Speech Production
+                    </th>
+                    <th
+                      style="text-align: center; border: none"
+                      class="figure-caption"
+                    >
+                      Letter Formation
+                    </th>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </article>
+    <nav class="module-pagination" aria-label="Module navigation">
+      <a
+        data-nav-title="Composite Consonants"
+        class="module-nav-link"
+        rel="prev"
+        href="sessions/composite_consonants.html"
+        aria-label="Previous: Composite Consonants"
+        ><span class="module-nav-label">Composite Consonants</span></a
+      >
+    </nav>
+
+    <div id="footer_pane" class="container-fluid">
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <p>Copyright &copy; 2017 Taemin Kim. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/lessons/speech-letter-bundles.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+
+    <script src="js/sound-map.js"></script>
+    <script src="js/lessons/language-menu.js"></script>
+    <script src="js/lessons/hangul-wing-layout.js"></script>
+  </body>
+</html>
