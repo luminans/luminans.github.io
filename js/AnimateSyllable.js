@@ -29,6 +29,10 @@ function animate(svg) {
     delay = $(path).attr("data-delay");
     duration = $(path).attr("data-duration");
     length = $(path).attr("stroke-dashoffset");
+    $(path).css(
+      "animation",
+      "letter-stroke-reveal 0s " + delay + "ms forwards",
+    );
     $(path)
       .css(
         "transition",

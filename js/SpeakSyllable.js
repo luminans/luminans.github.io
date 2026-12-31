@@ -1,6 +1,19 @@
 /* Prefer a Korean voice and report failures so callers can use recordings. */
 var activeKoreanSpeech = null;
 
+// Use the same preferred voice ordering for narration and syllable reading.
+function preferredSpeechVoices(voices) {
+  function priority(voice) {
+    if (/heami/i.test(voice.name)) return 0;
+    if (/zira|aria|jenny|samantha|female|여성/i.test(voice.name)) return 1;
+    if (/google/i.test(voice.name)) return 2;
+    return 3;
+  }
+  return voices.slice().sort(function (a, b) {
+    return priority(a) - priority(b);
+  });
+}
+
 function stopKoreanSpeech() {
   if (!activeKoreanSpeech || !window.speechSynthesis) return;
   activeKoreanSpeech = null;
@@ -15,21 +28,16 @@ function speak(text, onError, onEnd) {
     var voices = synth.getVoices().filter(function (voice) {
       return /^ko(?:-|_)/i.test(voice.lang);
     });
-    function priority(voice) {
-      if (/heami/i.test(voice.name)) return 0;
-      if (/google/i.test(voice.name)) return 1;
-      return 2;
-    }
-    voices.sort(function (a, b) {
-      return priority(a) - priority(b);
-    });
+    voices = preferredSpeechVoices(voices);
     if (!voices.length) return false;
     var index = 0;
     function queueVoice() {
       var msg = new SpeechSynthesisUtterance(text);
       msg.lang = HangulConstants.voice.language;
       msg.voice = voices[index];
-      msg.volume = HangulConstants.voice.volume;
+      msg.volume =
+        HangulConstants.voice.volume *
+        (typeof lessonVolume === "number" ? lessonVolume : 1);
       msg.rate = HangulConstants.voice.rate;
       msg.pitch = HangulConstants.voice.pitch;
       activeKoreanSpeech = msg;

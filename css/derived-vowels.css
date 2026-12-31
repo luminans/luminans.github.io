@@ -1,0 +1,155 @@
+/* The white canvas keeps its own size, border, radius, and
+   fixed left/right padding from the shared CSS. Inside it,
+   the table width itself is proportional to the canvas:
+   the table fills 100% of the canvas inner width, so as
+   the canvas narrows the table narrows in proportion,
+   while the fixed margin stays fixed and the table never
+   touches the border. */
+body.lesson-page
+  .article
+  figure.figure.figure-center.derived-vowel-table-figure
+  > table.table.derived-vowel-table {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+/* Narrow screens: letter.css turns lesson tables into
+   display:block with overflow-x:auto at 767px and below,
+   which breaks the fixed table layout, so the table stops
+   filling the canvas inner width and the cells stop being
+   quarters of it. These two tables already fit (fixed
+   layout, 4 x 25% columns), so keep them real tables at
+   every width; the fixed canvas margin stays fixed. */
+@media (max-width: 767px) {
+  body.lesson-page
+    .article
+    figure.figure.figure-center.derived-vowel-table-figure
+    > table.table.derived-vowel-table {
+    display: table !important;
+    overflow-x: visible !important;
+  }
+  .derived-vowel-table :is(th, td) {
+    min-width: 0;
+    padding: 2px;
+    overflow-wrap: anywhere;
+  }
+  .derived-vowel-table .table-hangul-glyphs {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+  }
+  .derived-vowel-table .table-hangul-svg {
+    width: min(1.8em, 100%);
+    height: auto;
+    aspect-ratio: 1;
+    flex: 0 1 auto;
+  }
+}
+/* Use the same double divider width throughout both vowel tables. */
+.derived-vowel-table-figure ~ figure [id$="-letter-formation"] {
+  max-width: 100%;
+  height: auto !important;
+  aspect-ratio: 1;
+  overflow: hidden !important;
+}
+body.lesson-page .article .derived-vowel-table .doubleleft {
+  border-left: 4px double #bbb;
+}
+body.lesson-page .article .derived-vowel-table .doubleright {
+  border-right: 4px double #bbb;
+}
+body.lesson-page .article .derived-vowel-table .doublebottom {
+  border-bottom: 4px double #bbb;
+}
+
+/* Keep each comparison and its controls together. */
+.derived-vowel-sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 -15px;
+}
+.derived-vowel-sections > .row {
+  min-width: 0;
+  margin: 0;
+}
+.derived-vowel-sections > .row > .col-md-6 {
+  float: none;
+  width: 100%;
+}
+/* Match the Derived Consonants column breakpoint. */
+@media (min-width: 992px) {
+  .derived-vowel-sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* The white canvas keeps its own size, border, radius, and
+   fixed left/right padding from the shared CSS. Inside it,
+   the table width itself is proportional to the canvas:
+   the table fills 100% of the canvas inner width, so as
+   the canvas narrows the table narrows in proportion,
+   while the fixed margin stays fixed and the table never
+   touches the border. */
+body.lesson-page
+  .article
+  figure.figure.figure-center.derived-vowel-table-figure
+  > table.table.derived-vowel-table {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+/* Narrow screens: letter.css turns lesson tables into
+   display:block with overflow-x:auto at 767px and below,
+   which breaks the fixed table layout, so the table stops
+   filling the canvas inner width and the cells stop being
+   quarters of it. These two tables already fit (fixed
+   layout, 4 x 25% columns), so keep them real tables at
+   every width; the fixed canvas margin stays fixed. */
+@media (max-width: 767px) {
+  body.lesson-page
+    .article
+    figure.figure.figure-center.derived-vowel-table-figure
+    > table.table.derived-vowel-table {
+    display: table !important;
+    overflow-x: visible !important;
+  }
+}
+/* Use the same double divider width throughout both vowel tables. */
+body.lesson-page .article .derived-vowel-table .doubleleft {
+  border-left: 4px double #bbb;
+}
+body.lesson-page .article .derived-vowel-table .doubleright {
+  border-right: 4px double #bbb;
+}
+body.lesson-page .article .derived-vowel-table .doublebottom {
+  border-bottom: 4px double #bbb;
+}
+
+/* Match the Basic Consonants paired row while keeping the two lessons stacked on narrow screens. */
+@media (min-width: 992px) {
+  .derived-vowel-sections > .row {
+    --pair-inset: max(0px, calc((100% - 360px) / 4));
+  }
+  .derived-vowel-sections > .row:first-child {
+    translate: var(--pair-inset) 0;
+  }
+  .derived-vowel-sections > .row:last-child {
+    translate: calc(-1 * var(--pair-inset)) 0;
+  }
+}
+/* Use the same outer canvas width as Basic Consonants at every breakpoint. */
+body.lesson-page .article .derived-vowel-sections > .row > .col-md-6 > figure.figure.figure-center {
+  box-sizing: border-box;
+  width: min(100%, calc(2 * var(--profile-canvas) + 40px)) !important;
+  max-width: 100% !important;
+  margin-inline: auto;
+}

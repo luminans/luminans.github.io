@@ -1,0 +1,922 @@
+<!doctype html>
+<html>
+  <head>
+    <base href="../../" />
+    <title>Primitive Letters | Hangul Acquisition System</title>
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="keywords" content="Hangul, Hundlism, Sejong, acquisition" />
+
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/letter.css" />
+    <link rel="stylesheet" type="text/css" href="css/default.css" />
+    <link rel="stylesheet" type="text/css" href="css/section.css" />
+    <link rel="stylesheet" type="text/css" href="css/component.css" />
+    <link rel="stylesheet" type="text/css" href="css/sound-map.css" />
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script
+      type="text/javascript"
+      src="vendor/modernizr/modernizr.custom.js"
+    ></script>
+
+    <script src="js/HangulConstants.js"></script>
+    <script src="js/HangulHtmlConstants.js"></script>
+    <script src="js/MeloPaced.js"></script>
+    <script src="js/renderSyllable.js"></script>
+    <script src="js/SyllablePlayback.js"></script>
+    <script src="js/OriginalLetterPaths.js"></script>
+    <script src="js/LetterSyllable.js"></script>
+    <script src="js/AnimateSyllable.js"></script>
+    <script src="js/DecodeSyllable.js"></script>
+    <script src="js/SpeakSyllable.js"></script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-24C1YDPZTS"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-24C1YDPZTS");
+    </script>
+
+    <object
+      id="svgGraphoneme"
+      data="images/letters.svg"
+      type="image/svg+xml"
+      height="0"
+      width="150"
+    >
+      Your browser doesn't support SVG
+    </object>
+    <link rel="stylesheet" href="css/module-nav.css" />
+    <link rel="stylesheet" href="css/menu-icons.css" />
+    <script src="js/translations/explanations.js"></script>
+    <script src="js/translations/interface.js"></script>
+    <script src="js/translations/vowels.js"></script>
+    <script src="js/translations/consonants-and-syllables.js"></script>
+    <script src="js/keyword-translations.js"></script>
+    <script src="js/sessions.js"></script>
+    <script src="js/korean-localization.js"></script>
+    <link rel="stylesheet" href="css/typography.css" />
+  </head>
+
+  <body
+    id="page-top"
+    class="module-page primitive-letters-page compact-diagonal-headers"
+    data-spy="scroll"
+    data-target="#myNavbar"
+    data-offset="70"
+  >
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button
+            type="button"
+            class="navbar-toggle"
+            aria-label="Toggle navigation"
+            data-toggle="collapse"
+            data-target="#myNavbar"
+          >
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html#page-top"
+            ><img
+              src="images/hundlipattern.svg"
+              style="height: 40px; position: relative; top: -8px"
+          /></a>
+        </div>
+        <div class="collapse navbar-collapse" id="myNavbar">
+          <ul class="nav navbar-nav navbar-right">
+            <li>
+              <a href="index.html#sessions">Sessions</a>
+            </li>
+            <li>
+              <a href="index.html#about">About</a>
+            </li>
+            <li>
+              <a href="index.html#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <nav class="module-top-nav" aria-label="Module navigation">
+      <a
+        data-nav-title="Hundlism"
+        class="module-nav-link"
+        rel="prev"
+        href="sessions/hundlism.html"
+        aria-label="Previous: Hundlism"
+        ><span class="module-nav-label">Previous</span></a
+      >
+      <a
+        data-nav-title="Basic Vowels"
+        class="module-nav-link"
+        rel="next"
+        href="sessions/basic_vowels.html"
+        aria-label="Next: Basic Vowels"
+        ><span class="module-nav-label">Next</span></a
+      >
+    </nav>
+
+    <article class="article" data-sound-map="primitive-letters">
+      <nav class="lesson-section-nav" aria-label="Lesson sections">
+        <a href="sessions/primitive_letters/index.html" aria-current="page"
+          >Primitive Letters</a
+        >
+        <a
+          href="sessions/primitive_letters/index.html#primitive-closed-variants"
+          >Primitive Syllables</a
+        >
+      </nav>
+
+      <div class="container">
+        <div class="row title-row">
+          <div class="col-md-12">
+            <a class="anchor" id="sessions"></a>
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h1>Primitive Letters</h1>
+              </div>
+              <div class="lesson-help" data-lesson-controls="note-intro">
+                <p class="lesson-bubble" id="note-intro" hidden>
+                  One syllable is built from three sounds. Follow along: make a
+                  syllable, practice the three primitive sounds, then build all
+                  27 syllables. No test &mdash; just look, listen, and tap.
+                  <a href="sessions/primitive_letters/notes.html"
+                    >Detailed notes</a
+                  >.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row lesson-step-heading" id="step-shapes">
+          <div class="col-md-12">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Make a syllable</h4>
+              </div>
+              <div class="lesson-help" data-lesson-controls="note-shapes">
+                <p class="lesson-bubble" id="note-shapes" hidden>
+                  A dot and lines make the vowels. A square, a triangle, and a
+                  circle make the consonants. Every syllable below is built from
+                  these shapes, in the order opening, lasting, closing.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row speech-graphic-feature">
+          <div class="col-md-12">
+            <figure
+              class="figure figure-center nature-sound-figure syllable-playback-figure"
+            >
+              <table class="table">
+                <tbody style="text-align: center">
+                  <tr>
+                    <td style="border: none">
+                      <div class="syllable-pattern-card speech-phase-card">
+                        <svg
+                          id="speechSyllableFigure"
+                          class="figuresyllable"
+                          viewBox="0 0 300 300"
+                          xmlns="http://www.w3.org/2000/svg"
+                          role="img"
+                          aria-label="Speech syllable: opening, lasting, closing"
+                        >
+                          <style>
+                            #speechSyllableFigure .phase-label {
+                              font-family: Arial, sans-serif;
+                              font-size: 44px;
+                              font-weight: 700;
+                              text-anchor: middle;
+                            }
+                            #speechSyllableFigure
+                              .phase-label[data-phase="opening"] {
+                              fill: #00ffff;
+                            }
+                            #speechSyllableFigure
+                              .phase-label[data-phase="lasting"] {
+                              fill: #0000ff;
+                            }
+                            #speechSyllableFigure
+                              .phase-label[data-phase="closing"] {
+                              fill: #ffff00;
+                            }
+                          </style>
+                          <text
+                            class="phase-label"
+                            data-phase="opening"
+                            x="150"
+                            y="74"
+                          >
+                            Opening
+                          </text>
+                          <text
+                            class="phase-label"
+                            data-phase="lasting"
+                            x="150"
+                            y="162"
+                          >
+                            Lasting
+                          </text>
+                          <text
+                            class="phase-label"
+                            data-phase="closing"
+                            x="150"
+                            y="254"
+                          >
+                            Closing
+                          </text>
+                        </svg>
+                        <img
+                          class="syllable-pattern-overlay"
+                          src="images/hundlipattern.svg"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="speech-lobe-reveal"
+                          id="speech-opening-fill"
+                          src="images/hundli-opening-fill.svg"
+                          data-flow-path="M3.4 25.8 C2.5 22.8 2.1 19.2 2.9 15.8 C3.8 11.4 6.5 8.2 10 5.9 C13.5 3.7 17.2 4.5 20.2 5.6 S23.5 6.6 24.6 6.8"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="speech-lobe-reveal"
+                          id="speech-lasting-fill"
+                          src="images/hundli-lasting-fill.svg"
+                          data-flow-path="M26.4 8.2 C27 11.1 24.6 14.2 21.3 15.6 C17.8 17 14.7 15.3 11.2 16.3 C7.8 17.2 5.5 19.5 4.7 22.3"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="speech-lobe-reveal"
+                          id="speech-closing-fill"
+                          src="images/hundli-closing-fill.svg"
+                          data-flow-path="M9.4 23.6 C12 24.8 15.6 25 19.1 23.2 C22.7 21.4 25.1 18.2 26.3 14.7 C27.4 11.8 27.2 9.2 26.4 8.2"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </td>
+                    <td style="border: none">
+                      <div class="syllable-pattern-card">
+                        <svg
+                          id="graphicSyllableFigure"
+                          class="figuresyllable"
+                          viewBox="0 0 100 100"
+                          xmlns="http://www.w3.org/2000/svg"
+                          aria-hidden="true"
+                        >
+                          <style>
+                            .syllable-part {
+                              fill: none;
+                              stroke: #000;
+                              stroke-linecap: round;
+                              stroke-width: 5;
+                            }
+                          </style>
+                          <g class="phase-part" data-phase="opening">
+                            <path
+                              class="syllable-part"
+                              d="M50 2.5a20 15 0 1 0 0 30 20 15 0 1 0 0-30"
+                            />
+                          </g>
+                          <g class="phase-part" data-phase="lasting">
+                            <path class="syllable-part" d="M20 50h60M85 3v47" />
+                          </g>
+                          <g class="phase-part" data-phase="closing">
+                            <path
+                              class="syllable-part"
+                              d="M50 67.5a20 15 0 1 0 0 30 20 15 0 1 0 0-30"
+                            />
+                          </g>
+                        </svg>
+                        <img
+                          class="syllable-pattern-overlay"
+                          src="images/hundlipattern.svg"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="speech-lobe-reveal graphic-lobe-reveal"
+                          data-phase="opening"
+                          src="images/hundli-opening-fill.svg"
+                          data-flow-path="M3.4 25.8 C2.5 22.8 2.1 19.2 2.9 15.8 C3.8 11.4 6.5 8.2 10 5.9 C13.5 3.7 17.2 4.5 20.2 5.6 S23.5 6.6 24.6 6.8"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="speech-lobe-reveal graphic-lobe-reveal"
+                          data-phase="lasting"
+                          src="images/hundli-lasting-fill.svg"
+                          data-flow-path="M26.4 8.2 C27 11.1 24.6 14.2 21.3 15.6 C17.8 17 14.7 15.3 11.2 16.3 C7.8 17.2 5.5 19.5 4.7 22.3"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <img
+                          class="speech-lobe-reveal graphic-lobe-reveal"
+                          data-phase="closing"
+                          src="images/hundli-closing-fill.svg"
+                          data-flow-path="M9.4 23.6 C12 24.8 15.6 25 19.1 23.2 C22.7 21.4 25.1 18.2 26.3 14.7 C27.4 11.8 27.2 9.2 26.4 8.2"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="border: none" class="figure-caption">
+                      Speech Syllable
+                    </td>
+                    <td style="border: none" class="figure-caption">
+                      Graphic Syllable
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <div class="col-md-12 lesson-step-heading" id="step-sounds">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Three primitive sounds</h4>
+              </div>
+              <div class="lesson-help" data-lesson-controls="note-sounds">
+                <p class="lesson-bubble" id="note-sounds" hidden>
+                  Three opening sounds, three lasting sounds, three closing
+                  sounds. Tap one at a time and watch the mouth and tongue.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="row title-row">
+          <div class="col-md-12 text-center">
+            <a class="anchor" id="primitivesyllables"></a>
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h1>Primitive Syllables</h1>
+              </div>
+              <div class="lesson-help" data-lesson-controls="note-build">
+                <p class="lesson-bubble" id="note-build" hidden>
+                  3 opening sounds &times; 3 lasting sounds &times; 3 closing
+                  sounds make 27 syllables. Go one table at a time, top to
+                  bottom, and tap a syllable to hear it and see how it is
+                  formed.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row paired-lesson-sections">
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Primitive Open Syllables</h4>
+              </div>
+              <div class="lesson-help" data-lesson-controls="note-open">
+                <p class="lesson-bubble" id="note-open" hidden>
+                  Start here: opening + lasting, with nothing closing the
+                  syllable. That makes the first 9.
+                </p>
+              </div>
+            </div>
+            <table class="table">
+              <thead>
+                <tr class="doublebottom horizontal">
+                  <th class="vertical">
+                    <span class="syltab">ㅁ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅅ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅇ</span>
+                  </th>
+                  <td class="doubleleft vertical diagonalRising">
+                    <span class="left">Open.</span>
+                    <span class="right">Last.</span>
+                  </td>
+                </tr>
+              </thead>
+              <tbody style="text-align: center">
+                <tr>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">ㆍ</span>
+                  </th>
+                </tr>
+                <tr>
+                  <td class="vertical">
+                    <span class="syltab">미</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">시</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">이</span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">ㅣ</span>
+                  </th>
+                </tr>
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab">므</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">스</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">으</span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">ㅡ</span>
+                  </th>
+                </tr>
+              </tbody>
+            </table>
+
+            <figure class="figure figure-center">
+              <img
+                class="articulatespeech fonleft"
+                src="images/speech00.svg"
+              /><svg class="letterformation"></svg>
+              <figcaption>Speech Production · Letter Formation</figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Primitive Closed Syllables</h4>
+              </div>
+              <div class="lesson-help" data-lesson-controls="note-closed">
+                <p class="lesson-bubble" id="note-closed" hidden>
+                  Now add a closing sound at the bottom. The throat sound has no
+                  closing form, so lips and teeth close these syllables.
+                </p>
+              </div>
+            </div>
+            <table class="table">
+              <thead>
+                <tr class="doublebottom horizontal">
+                  <th class="vertical">
+                    <span class="syltab">ㆍ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅡ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅣ</span>
+                  </th>
+                  <td class="doubleleft vertical diagonalRising">
+                    <span class="left">Last.</span>
+                    <span class="right">Clos.</span>
+                  </td>
+                </tr>
+              </thead>
+              <tbody style="text-align: center">
+                <tr>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">음</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">임</span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">ᆷ</span>
+                  </th>
+                </tr>
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">읏</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">잇</span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">ᆺ</span>
+                  </th>
+                </tr>
+              </tbody>
+            </table>
+
+            <figure class="figure figure-center">
+              <img
+                class="articulatespeech fonleft"
+                src="images/speech00.svg"
+              /><svg class="letterformation"></svg>
+              <figcaption>Speech Production · Letter Formation</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <a class="anchor" id="primitive-closed-variants"></a>
+
+      <div class="container">
+        <div class="row paired-lesson-sections">
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center" aria-label="Closed Syllables by ㅁ">
+                  Closed Syllables by
+                  <span class="inline-hangul-letter" aria-hidden="true">
+                    <svg
+                      class="table-hangul-svg inline-hangul-svg"
+                      viewBox="15 -3 70 43"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M 30,5 v 30 M 30,5 h 40 v 30 M 30,35 h 40" />
+                    </svg>
+                    <span class="hangul-copy-text">ㅁ</span>
+                  </span>
+                </h4>
+              </div>
+              <div class="lesson-help" data-lesson-controls="note-closed-m">
+                <p class="lesson-bubble" id="note-closed-m" hidden>
+                  The same 9 open syllables, now closed by the lips: 9 more.
+                </p>
+              </div>
+            </div>
+            <table class="table">
+              <thead>
+                <tr class="doublebottom horizontal">
+                  <th class="vertical">
+                    <span class="syltab">ㅁ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅅ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅇ</span>
+                  </th>
+                  <td class="doubleleft vertical diagonalRising">
+                    <span class="left">Open.</span>
+                    <span class="right">Rhym.</span>
+                  </td>
+                </tr>
+              </thead>
+              <tbody style="text-align: center">
+                <tr>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </th>
+                </tr>
+                <tr>
+                  <td class="vertical">
+                    <span class="syltab">밈</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">심</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">임</span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">임</span>
+                  </th>
+                </tr>
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab">믐</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">슴</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">음</span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">음</span>
+                  </th>
+                </tr>
+              </tbody>
+            </table>
+
+            <figure class="figure figure-center">
+              <img
+                class="articulatespeech fonleft"
+                src="images/speech00.svg"
+              /><svg class="letterformation"></svg>
+              <figcaption>Speech Production · Letter Formation</figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center" aria-label="Closed Syllables by ㅅ">
+                  Closed Syllables by
+                  <span class="inline-hangul-letter" aria-hidden="true">
+                    <svg
+                      class="table-hangul-svg inline-hangul-svg"
+                      viewBox="15 -3 70 43"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M 50,5 30,35 M 50,5 70,35" />
+                    </svg>
+                    <span class="hangul-copy-text">ㅅ</span>
+                  </span>
+                </h4>
+              </div>
+              <div class="lesson-help" data-lesson-controls="note-closed-s">
+                <p class="lesson-bubble" id="note-closed-s" hidden>
+                  The same 9 open syllables, now closed by the teeth: the last 9
+                  of 27.
+                </p>
+              </div>
+            </div>
+            <table class="table">
+              <thead>
+                <tr class="doublebottom horizontal">
+                  <th class="vertical">
+                    <span class="syltab">ㅁ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅅ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅇ</span>
+                  </th>
+                  <td class="doubleleft vertical diagonalRising">
+                    <span class="left">Open.</span>
+                    <span class="right">Rhym.</span>
+                  </td>
+                </tr>
+              </thead>
+              <tbody style="text-align: center">
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </th>
+                </tr>
+                <tr>
+                  <td class="vertical">
+                    <span class="syltab">밋</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">싯</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">잇</span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">잇</span>
+                  </th>
+                </tr>
+                <tr class="horizontal">
+                  <td class="vertical">
+                    <span class="syltab">믓</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">슷</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">읏</span>
+                  </td>
+                  <th class="doubleleft vertical">
+                    <span class="syltab">읏</span>
+                  </th>
+                </tr>
+              </tbody>
+            </table>
+
+            <figure class="figure figure-center">
+              <img
+                class="articulatespeech fonleft"
+                src="images/speech00.svg"
+              /><svg class="letterformation"></svg>
+              <figcaption>Speech Production · Letter Formation</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="row title-row">
+          <div class="col-md-12 text-center">
+            <a class="anchor" id="primitiveletternames"></a>
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h1>Letter Names</h1>
+              </div>
+              <div class="lesson-help" data-lesson-controls="note-names">
+                <p class="lesson-bubble" id="note-names" hidden>
+                  You have built the syllables. Their names simply recall the
+                  sounds you have already heard.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row paired-lesson-sections primitive-names-pair">
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Vowel Names</h4>
+              </div>
+              <div class="lesson-help" data-lesson-controls="note-vowel-names">
+                <p class="lesson-bubble" id="note-vowel-names" hidden>
+                  Vowel names recall their sounds.
+                </p>
+              </div>
+            </div>
+            <table
+              class="table primitive-name-table primitive-vowel-name-table"
+            >
+              <thead>
+                <tr class="doublebottom horizontal">
+                  <th class="doubleright vertical">
+                    <span class="primitive-name-label">Primitive Vowels</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㆍ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅡ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅣ</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody style="text-align: center">
+                <tr class="horizontal">
+                  <td class="doubleright vertical">
+                    <span class="primitive-name-label">Vowel Names</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab"><font face="새굴림"></font></span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">으</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">이</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-md-6">
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h4 class="text-center">Consonant Names</h4>
+              </div>
+            </div>
+            <table
+              class="table primitive-name-table primitive-consonant-name-table"
+            >
+              <thead>
+                <tr class="doublebottom horizontal">
+                  <th class="doubleright vertical">
+                    <span class="primitive-name-label"
+                      >Primitive Consonants</span
+                    >
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅁ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅅ</span>
+                  </th>
+                  <th class="vertical">
+                    <span class="syltab">ㅇ</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody style="text-align: center">
+                <tr>
+                  <td class="doubleright vertical">
+                    <span class="primitive-name-label">Consonant Names</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">므음</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">스읏</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">으</span>
+                  </td>
+                </tr>
+                <tr class="horizontal">
+                  <td class="doubleright vertical">
+                    <span class="primitive-name-label">Short Names</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">믐</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">슷</span>
+                  </td>
+                  <td class="vertical">
+                    <span class="syltab">으</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </article>
+    <nav class="module-pagination" aria-label="Module navigation">
+      <a
+        data-nav-title="Hundlism"
+        class="module-nav-link"
+        rel="prev"
+        href="sessions/hundlism.html"
+        aria-label="Previous: Hundlism"
+        ><span class="module-nav-label">Hundlism</span></a
+      >
+      <a
+        data-nav-title="Basic Vowels"
+        class="module-nav-link"
+        rel="next"
+        href="sessions/basic_vowels.html"
+        aria-label="Next: Basic Vowels"
+        ><span class="module-nav-label">Basic Vowels</span></a
+      >
+    </nav>
+
+    <div id="footer_pane" class="container-fluid">
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <p>Copyright &copy; 2017 Taemin Kim. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/lessons/heading-help.js"></script>
+    <script src="js/lessons/speech-letter-bundles.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+
+    <script src="js/sound-map.js"></script>
+    <script src="js/valve-sound.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var lasting = document.querySelector(
+          '.sound-map-stage[data-stage="lasting"]',
+        );
+        if (!lasting) return;
+        lasting.id = "lasting-sound";
+        lasting.style.scrollMarginTop = "80px";
+        if (window.location.hash === "#lasting-sound") lasting.scrollIntoView();
+      });
+    </script>
+    <script src="js/lessons/language-menu.js"></script>
+    <script src="js/lessons/section-redirect.js"></script>
+  </body>
+</html>

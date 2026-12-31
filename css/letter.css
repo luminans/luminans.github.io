@@ -53,15 +53,15 @@ svg {
 .condesed {
     display:inline-block;
     letter-spacing: -0.2em;
-    transform:scale(0.5,1); 
-    -webkit-transform:scale(0.5,1); 
+    transform:scale(0.5,1);
+    -webkit-transform:scale(0.5,1);
 }
 /* phonetic articulation in the right articulatory profile */
 .articulate {
     width: 200px;
     cursor:pointer;
     vertical-align: top;
-    
+
     background: url('../images/nasaltract.svg') center center no-repeat;
     background-size: 200px auto;
     background-position: center top;
@@ -140,7 +140,7 @@ svg {
 .articulatespeech {
     width: 200px;
     vertical-align: top;
-    
+
     background: url('../images/nasaltract.svg') center center no-repeat;
     background-size: 200px auto;
     background-position: center top;
@@ -156,16 +156,7 @@ svg {
 
 .valve-controls { position: relative; display: inline-block; width: 500px; max-width: 100%; vertical-align: middle; }
 .valve-control-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
-.valve-volume { position: static; justify-self: center; display: grid; place-items: center; width: 34px; height: 34px; padding: 4px; border: 1px solid #315b75; border-radius: 50%; background: #fff; color: #315b75; cursor: pointer; }
-.valve-volume:focus-visible { outline: 2px solid #1677d2; outline-offset: 2px; }
-.valve-volume .volume-muted, .valve-volume[data-muted="true"] .volume-waves { display: none; }
-.valve-volume[data-muted="true"] .volume-muted { display: initial; }
 
-.valve-volume-panel { position: fixed; z-index: 1000; width: 190px; max-width: calc(100vw - 16px); margin: 0; padding: 12px; background: #fff; color: #315b75; border: 1px solid #a8bac6; border-radius: 6px; box-shadow: 0 3px 10px #0002; text-align: left; }
-.valve-volume-panel[hidden] { display: none; }
-.valve-volume-panel label { display: flex; justify-content: space-between; font-weight: 600; }
-.valve-volume-panel input { display: block; width: 100%; margin: 8px 0; accent-color: #1677d2; }
-.valve-volume-panel button { border: 0; background: transparent; color: #315b75; text-decoration: underline; cursor: pointer; padding: 0; }
 .valve-sound-demo { display: inline-block; max-width: 100%; cursor: pointer; }
 .valve-sound-demo svg { display: block; width: 450px; max-width: 100%; height: auto; pointer-events: none; }
 .valve-sound-demo:focus { outline: none; }
@@ -280,7 +271,6 @@ svg {
         width: 100%;
         height: 100%;
     }
-    .nature-sound-figure .valve-volume { width: 30px; height: 30px; }
 }
 
 
@@ -346,30 +336,43 @@ svg {
 }
 
 
-/* Match the sound figure's width and caption type. */
+/* Use the same full-width cells and typography as the lesson tables. */
 .table.nature-letter-map {
     width: 100%;
-    max-width: 480px;
+    max-width: 100%;
     table-layout: fixed;
-    border: 3px solid #f5bca8;
-    background: #fff;
+    border-collapse: collapse;
+    border: 1px solid #d7dee8;
     margin: 0 auto 12px;
 }
-.nature-letter-map th, .nature-letter-map td { padding: 4px; vertical-align: middle; }
 .nature-letter-map .nature-map-heading {
-    width: 25%;
-    font-size: clamp(16px, 4.5vw, 22px);
-    font-weight: 600;
-    line-height: 1.2;
+    font-size: var(--text-table-heading);
+    font-weight: 700;
+    line-height: 1.3;
 }
-.nature-letter-map .nature-map-pair img { width: 100%; height: auto; max-width: 100%; }
-@media (max-width: 600px) {
-    .nature-letter-map .nature-map-heading { font-size: clamp(18px, 5vw, 26px); }
+.nature-letter-map .nature-map-pair img {
+    display: block;
+    width: 1.8rem;
+    max-width: 100%;
+    height: auto;
 }
-
-.table.nature-letter-map > tbody > tr > th.nature-map-heading { vertical-align: middle; }
 
 .nature-sound-figure #graphicSyllableFigure { z-index: 4; pointer-events: none; }
+
+/* Match the full header cells in both vowel tables. */
+.lesson-page .article .vowel-composition-table thead th {
+    padding-block: 8px;
+    line-height: 0;
+}
+
+/* The vowel headings share the same visible height and SVG coordinate space. */
+.vowel-heading-symbol {
+    display: block;
+    width: 56px;
+    height: auto;
+    max-width: 100%;
+    margin: 0 auto;
+}
 
 @media (max-width: 600px) {
     .syllable-playback-figure .table > tbody > tr:nth-child(1) > td:first-child { grid-row: 1; }
@@ -400,13 +403,6 @@ svg {
     width: 64.285714%;
     margin-inline: auto;
 }
-.nature-sound-figure .valve-volume {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translate(-50%, -15%);
-    z-index: 5;
-}
 @media (min-width: 601px) {
     .nature-sound-figure .table > tbody > tr:nth-child(2) > td:first-child,
     .nature-sound-figure .table > tbody > tr:nth-child(3) > td:first-child {
@@ -417,7 +413,224 @@ svg {
         padding-left: 19px;
     }
 }
+
+/* Keep playback centered between the syllable canvases. */
+.nature-sound-figure .table {
+    display: block;
+    width: 100%;
+    overflow: visible;
+}
+.nature-sound-figure .table > tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px;
+}
+.nature-sound-figure .table > tbody > tr { display: contents; }
+.nature-sound-figure .table > tbody > tr > :is(td, th) {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    grid-row: auto;
+    grid-column: auto;
+}
+.nature-sound-figure .table > tbody > tr > th { grid-column: 1 / -1; }
+.nature-sound-figure .valve-control-row { margin-bottom: 0; }
+.nature-sound-figure .valve-media-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+.nature-sound-figure .valve-play {
+    position: static;
+    transform: none;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    box-sizing: border-box;
+}
+.valve-play {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #315b75;
+    border-radius: 50%;
+    color: #315b75;
+    background: #fff;
+    cursor: pointer;
+}
+
+/* Both Primitive Letters syllables use equally sized pattern canvases.
+   This figure has two columns and no valve-control column. */
+@media (min-width: 601px) {
+    .syllable-playback-figure .table > tbody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.syllable-playback-figure .syllable-pattern-card {
+    aspect-ratio: 1;
+    height: auto !important;
+}
+.syllable-playback-figure :is(.syllable-pattern-overlay, .speech-lobe-reveal) {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+.valve-play svg { display: block; width: 100%; height: 100%; }
+.valve-play:focus-visible { outline: 2px solid #1677d2; outline-offset: 2px; }
 @media (max-width: 600px) {
-    .nature-sound-figure .valve-control-row { margin-bottom: 32px; }
-    .nature-sound-figure .valve-volume { left: 47.61905%; }
+    .nature-sound-figure .table > tbody { grid-template-columns: minmax(0, 1fr); }
+    .nature-sound-figure .table > tbody > tr > :is(td, th) {
+        grid-column: 1;
+        grid-row: auto;
+        margin: 0;
+    }
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:first-child { grid-row: 3; }
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > .valve-controls-cell { grid-row: 2; }
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:last-child { grid-row: 5; }
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:first-child { grid-row: 4; }
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:last-child { grid-row: 6; }
+    .nature-sound-figure .valve-caption-gap { display: none; }
+}
+
+@media (min-width: 601px) {
+    /* Leave room for both full-size patterns and the valve controls. */
+    .nature-sound-figure { max-width: 520px; }
+    /* Primitive Letters has no middle valve-control cell. */
+    .syllable-playback-figure .table > tbody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* Place the paired controls directly beneath the horn canvas. */
+.module-page .article .nature-sound-figure .table > tbody > tr > :is(td, th) {
+    padding: 0 !important;
+    border: 0;
+}
+.nature-sound-figure .valve-controls {
+    display: block;
+}
+.nature-sound-figure .valve-media-controls {
+    margin: 0 auto;
+    width: max-content;
+}
+.nature-sound-figure .table > tbody {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+}
+.nature-sound-figure .table .valve-caption-gap {
+    display: none;
+}
+.nature-sound-figure .table .valve-controls-cell {
+    grid-row: 2;
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 601px) {
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:first-child {
+        grid-row: 3;
+        grid-column: 1;
+    }
+    .nature-sound-figure .table > tbody > tr:nth-child(2) > td:last-child {
+        grid-row: 3;
+        grid-column: 2;
+    }
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:first-child {
+        grid-row: 4;
+        grid-column: 1;
+    }
+    .nature-sound-figure .table > tbody > tr:nth-child(3) > td:last-child {
+        grid-row: 4;
+        grid-column: 2;
+    }
+}
+@media (max-width: 600px) {
+    .nature-sound-figure .table > tbody {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .nature-sound-figure .table .valve-controls-cell {
+        grid-column: 1;
+    }
+}
+
+/* Both lessons share the same two-column figure. The horn is outside the
+   table so its controls never participate in the figure's grid sizing. */
+.nature-sound-figure.syllable-playback-figure .table > tbody {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+}
+.nature-sound-figure.syllable-playback-figure .table > tbody > tr > td {
+    grid-row: auto;
+    grid-column: auto;
+    margin: 0;
+    padding: 0 !important;
+}
+.nature-sound-figure.syllable-playback-figure .table > tbody > tr:first-child > td {
+    grid-row: 1;
+}
+.nature-sound-figure.syllable-playback-figure .table > tbody > tr:nth-child(2) > td {
+    grid-row: 2;
+}
+.nature-sound-figure.syllable-playback-figure .table > tbody > tr > td:first-child {
+    grid-column: 1;
+}
+.nature-sound-figure.syllable-playback-figure .table > tbody > tr > td:last-child {
+    grid-column: 2;
+}
+.nature-sound-figure.syllable-playback-figure .valve-controls-cell {
+    margin: 0 auto 8px;
+    text-align: center;
+}
+@media (max-width: 600px) {
+    .nature-sound-figure.syllable-playback-figure .table > tbody {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .nature-sound-figure.syllable-playback-figure .table > tbody > tr > td:first-child,
+    .nature-sound-figure.syllable-playback-figure .table > tbody > tr > td:last-child {
+        grid-column: 1;
+    }
+    .nature-sound-figure.syllable-playback-figure .table > tbody > tr:first-child > td:last-child {
+        grid-row: 3;
+        margin-top: 8px;
+    }
+    .nature-sound-figure.syllable-playback-figure .table > tbody > tr:nth-child(2) > td:last-child {
+        grid-row: 4;
+    }
+}
+
+/* Align the letter table with the existing syllable artwork. */
+body.module-page .article:has(.nature-letter-map) table.table.nature-letter-map {
+    box-sizing: border-box;
+    /* Two equal figure columns, with a 9px figure inset on each side. */
+    width: calc((min(100%, 520px) - 18px + 8px) / 2 + var(--profile-canvas));
+    max-width: 100%;
+    margin-inline: auto;
+}
+@media (max-width: 600px) {
+    body.module-page .article:has(.nature-letter-map) table.table.nature-letter-map {
+        width: 100%;
+        max-width: 480px;
+    }
+}
+@media (min-width: 768px) {
+    body.module-page .article:has(.nature-letter-map) table.table.nature-letter-map {
+        /* The figure table adds 0.9rem of horizontal padding per side. */
+        width: calc((min(100%, 520px) - 18px + 8px) / 2 + var(--profile-canvas) - 0.9rem);
+    }
+}
+
+/* The measured canvas stroke stays constant when the cards reflow.
+   Compensate for fitted consonant and compound paths. */
+svg[data-letter-canvas] {
+    padding: 0 !important;
+    background-size: 100% 100%;
+}
+svg[data-letter-canvas] path {
+    stroke-width: calc(var(--letter-stroke-unit, 4.8) / var(--letter-stage-scale, 1));
+}
+svg[data-letter-canvas] path[data-primitive-dot] {
+    fill: #020202;
+}
+@keyframes letter-stroke-reveal {
+    to { visibility: visible; }
 }

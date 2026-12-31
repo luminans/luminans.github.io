@@ -111,6 +111,7 @@ var HangulConstants = {
     stageMs: 750, // Nominal opening, lasting and closing animation interval in milliseconds.
     visualLeadMs: 20, // Allow one display frame for the oral pose to be painted.
     syllablePauseMs: 800, // Silence after the individual sounds and before the complete syllable.
+    regularSyllablePauseMs: 250, // Shorter gap for modern syllables.
   },
   splice: {
     openingTrimSeconds: 0.05, // Skip the leading portion of an isolated opening recording.
@@ -213,6 +214,13 @@ var HangulConstants = {
   },
   lettering: {
     closingY: 60, // Vertical offset of a final consonant on the 100-unit letter canvas.
+    // Three primitive sounds uses an 80% glyph inside the Hundli canvas.
+    primitiveScale: 0.8,
+    openingCenterY: 16,
+    closingCenterY: 82,
+    primitiveStroke: 4.8, // Letter Formation units, before the canvas is scaled.
+    screenStroke: 4.88, // Visible CSS pixels, matching the primitive sound cards.
+    primitiveDot: "M 50,47 A3,3 0 1,0 50,53 A3,3 0 1,0 50,47",
     compoundWidth: 50, // Horizontal space allotted to each consonant in a compound final.
     compoundScale: 0.5, // Horizontal scale for each compound final component.
     fallbackSpeed: 0.2, // SVG units per millisecond for untimed stroke animation.
@@ -464,12 +472,14 @@ HangulConstants.legacyCharacters = {
 
 // Valve demonstration timing and controls.
 HangulConstants.valve = {
+  pipeLength: 32 * Math.E, // Inlet-to-hinge length, e times the 32-unit diameter.
+  pipeDiameter: 32, // Valve length and pipe diameter in SVG units.
+  pipeTop: 9, // Upper edge of the pipe in the SVG canvas.
   phaseSeconds: 1.5, // Duration of each opening, lasting or closing phase.
   loopSeconds: 4.5, // Full horn cycle.
   millisecondsPerSecond: 1000, // Convert animation timestamps to audio seconds.
   initialVolume: 0.1, // Quiet initial level for the looping horn.
   flowSpeed: 22, // Airflow dash movement per second in SVG units.
-  panelGap: 8, // Space around the volume panel in pixels.
 };
 
 // Foreground colors for each valve diagram phase.
@@ -581,6 +591,8 @@ var HundliResources = {
     letters: "images/letters.svg",
     lettersoundformation: "images/lettersoundformation.svg",
     nasaltract: "images/nasaltract.svg",
+    "navigation-next": "images/navigation-next.svg",
+    "navigation-previous": "images/navigation-previous.svg",
     pencils: "images/pencils.jpg",
     "primitive-consonants": "images/primitive_consonants.svg",
     "primitive-vowels": "images/primitive_vowels.svg",
@@ -624,6 +636,10 @@ var HundliResources = {
     "vowel-head": "images/vowel-head.svg",
     "vowel-lower-teeth": "images/vowel-lower-teeth.svg",
     "vowel-upper-teeth": "images/vowel-upper-teeth.svg",
+    "vowel-wing-basic": "images/vowel-wing-basic.svg",
+    "vowel-wing-pre-iotized": "images/vowel-wing-pre-iotized.svg",
+    "vowel-wing-post-iotized": "images/vowel-wing-post-iotized.svg",
+    "vowel-wing-primitive": "images/vowel-wing-primitive.svg",
   },
   sounds: {
     // English home-page narration, recorded for devices without reliable Web Speech.
@@ -631,43 +647,6 @@ var HundliResources = {
     "home-sejong": "sounds/home-sejong.wav",
     "valve-loop": "sounds/HornOpenLastClose45.wav",
     // Complete Korean female pronunciations for the Basic Vowels lesson.
-    "speech-female-b9c8": "sounds/basic-vowels-female-b9c8.wav",
-    "speech-female-b9d8": "sounds/basic-vowels-female-b9d8.wav",
-    "speech-female-b9db": "sounds/basic-vowels-female-b9db.wav",
-    "speech-female-ba38": "sounds/basic-vowels-female-ba38.wav",
-    "speech-female-ba48": "sounds/basic-vowels-female-ba48.wav",
-    "speech-female-ba4b": "sounds/basic-vowels-female-ba4b.wav",
-    "speech-female-baa8": "sounds/basic-vowels-female-baa8.wav",
-    "speech-female-bab8": "sounds/basic-vowels-female-bab8.wav",
-    "speech-female-babb": "sounds/basic-vowels-female-babb.wav",
-    "speech-female-bb34": "sounds/basic-vowels-female-bb34.wav",
-    "speech-female-bb44": "sounds/basic-vowels-female-bb44.wav",
-    "speech-female-bb47": "sounds/basic-vowels-female-bb47.wav",
-    "speech-female-c0ac": "sounds/basic-vowels-female-c0ac.wav",
-    "speech-female-c0bc": "sounds/basic-vowels-female-c0bc.wav",
-    "speech-female-c0bf": "sounds/basic-vowels-female-c0bf.wav",
-    "speech-female-c11c": "sounds/basic-vowels-female-c11c.wav",
-    "speech-female-c12c": "sounds/basic-vowels-female-c12c.wav",
-    "speech-female-c12f": "sounds/basic-vowels-female-c12f.wav",
-    "speech-female-c18c": "sounds/basic-vowels-female-c18c.wav",
-    "speech-female-c19c": "sounds/basic-vowels-female-c19c.wav",
-    "speech-female-c19f": "sounds/basic-vowels-female-c19f.wav",
-    "speech-female-c218": "sounds/basic-vowels-female-c218.wav",
-    "speech-female-c228": "sounds/basic-vowels-female-c228.wav",
-    "speech-female-c22b": "sounds/basic-vowels-female-c22b.wav",
-    "speech-female-c544": "sounds/basic-vowels-female-c544.wav",
-    "speech-female-c554": "sounds/basic-vowels-female-c554.wav",
-    "speech-female-c557": "sounds/basic-vowels-female-c557.wav",
-    "speech-female-c5b4": "sounds/basic-vowels-female-c5b4.wav",
-    "speech-female-c5c4": "sounds/basic-vowels-female-c5c4.wav",
-    "speech-female-c5c7": "sounds/basic-vowels-female-c5c7.wav",
-    "speech-female-c624": "sounds/basic-vowels-female-c624.wav",
-    "speech-female-c634": "sounds/basic-vowels-female-c634.wav",
-    "speech-female-c637": "sounds/basic-vowels-female-c637.wav",
-    "speech-female-c6b0": "sounds/basic-vowels-female-c6b0.wav",
-    "speech-female-c6c0": "sounds/basic-vowels-female-c6c0.wav",
-    "speech-female-c6c3": "sounds/basic-vowels-female-c6c3.wav",
-    "speech-female-c73c": "sounds/basic-vowels-female-c73c.wav",
     "legacy-01": "sounds/sound01.mp3",
     "legacy-02": "sounds/sound02.mp3",
     "legacy-03": "sounds/sound03.mp3",

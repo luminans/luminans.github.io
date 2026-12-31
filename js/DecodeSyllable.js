@@ -152,8 +152,26 @@ document.addEventListener("click", function (event) {
   )
     return;
   var soundsFinished = renderSound(syllable[0], syllable[1], syllable[2]);
-  if (img)
-    renderSpeech(img, syllable[0], syllable[1], syllable[2], soundsFinished);
+  var before = target.closest("#vowels-before"),
+    directVowel = !!(before && syllable[1] & 0x10);
+  if (before) {
+    img = before.querySelector("#before-raised-speech-profile");
+    svg = before.querySelector("#before-raised-letter-formation");
+  }
+  if (img) {
+    if (directVowel)
+      renderSpeech(
+        img,
+        syllable[0],
+        syllable[1],
+        syllable[2],
+        soundsFinished,
+        null,
+        true,
+      );
+    else
+      renderSpeech(img, syllable[0], syllable[1], syllable[2], soundsFinished);
+  }
   if (typeof window.renderModuleStageProfiles === "function") {
     window.renderModuleStageProfiles(
       syllable[0],
@@ -169,6 +187,9 @@ document.addEventListener("click", function (event) {
       syllable[1],
       syllable[2],
       soundsFinished,
+      target.closest(".composite-closing-table")
+        ? target.querySelector(".table-hangul-svg")
+        : null,
     );
   if (syllable[0] && syllable[1]) {
     playFullSyllable(

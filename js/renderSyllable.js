@@ -8,6 +8,7 @@ var soundPlaybackTimers = [],
 function stopSoundPlayback() {
   "use strict";
 
+  if (typeof stopMeloPaced === "function") stopMeloPaced();
   if (typeof stopKoreanSpeech === "function") stopKoreanSpeech();
   soundPlaybackTimers.forEach(function (timer) {
     clearTimeout(timer);
@@ -29,13 +30,22 @@ var soundPlaybackGeneration = 0,
 // Separate the individual sounds from the complete syllable for listening practice.
 var SPEECH_SYLLABLE_PAUSE_MS = HangulConstants.timing.syllablePauseMs;
 
-function afterIndividualSounds(finished, generation) {
+function speechPauseFor(text) {
+  return typeof text === "string" && /^[가-힣]+$/.test(text)
+    ? HangulConstants.timing.regularSyllablePauseMs
+    : SPEECH_SYLLABLE_PAUSE_MS;
+}
+
+function afterIndividualSounds(finished, generation, pauseMs) {
   return finished.then(function (played) {
     if (!played || generation !== soundPlaybackGeneration) return false;
     return new Promise(function (resolve) {
-      setTimeout(function () {
-        resolve(generation === soundPlaybackGeneration);
-      }, SPEECH_SYLLABLE_PAUSE_MS);
+      setTimeout(
+        function () {
+          resolve(generation === soundPlaybackGeneration);
+        },
+        pauseMs === undefined ? SPEECH_SYLLABLE_PAUSE_MS : pauseMs,
+      );
     });
   });
 }
@@ -44,7 +54,7 @@ function afterIndividualSounds(finished, generation) {
 var syllableAudioContext = null,
   syllableAudioBuffers = new Map();
 
-// The Basic Vowels volume control also adjusts audio already playing.
+// Programmatic volume changes also adjust audio already playing.
 var lessonVolume = 1,
   lessonGain = null;
 
@@ -57,13 +67,7 @@ function setLessonVolume(value) {
 }
 
 function speechOutput(context) {
-  if (
-    typeof document === "undefined" ||
-    !document.getElementById ||
-    !document.getElementById("basic-vowel-volume") ||
-    !context.createGain
-  )
-    return context.destination;
+  if (!context.createGain) return context.destination;
   if (!lessonGain) {
     lessonGain = context.createGain();
     lessonGain.gain.value = lessonVolume;
@@ -471,8 +475,9 @@ function identicalClosing(sound) {
   "use strict";
 
   // Tense final consonants use their plain closing articulation.
-  if (sound === 0xe2) return 0xc2; // ᆻ → ᆺ
-  if (sound === 0xe9) return 0xc9; // ᆩ → ᆨ
+  // Doubled finals retain their written shape in the table, but use the
+  // corresponding single closing sound for audio and articulation.
+  if (sound >= 0xe1 && sound <= 0xe9) return sound - 0x20;
   if (sound === 0xc0) return 0xc4;
   if (sound === 0xca) return 0xc8;
   if (sound === 0xd9) return 0xc9;
@@ -570,7 +575,11 @@ function playSyllableSequence(text) {
   });
   stagePlayback = playSoundQueue(stages);
   var generation = soundPlaybackGeneration;
-  afterIndividualSounds(stagePlayback, generation).then(function (played) {
+  afterIndividualSounds(
+    stagePlayback,
+    generation,
+    speechPauseFor(characters.join("")),
+  ).then(function (played) {
     if (!played || generation !== soundPlaybackGeneration) return;
     function next(index) {
       if (generation !== soundPlaybackGeneration || index >= syllables.length)
@@ -586,6 +595,21 @@ function playSyllableSequence(text) {
 }
 
 function playNameSyllable(syllable, text, generation) {
+  if (
+    typeof isMeloSyllable === "function" &&
+    isMeloSyllable(text, syllable[0], syllable[2])
+  ) {
+    if (generation !== soundPlaybackGeneration) return Promise.resolve(false);
+    return playMeloPaced(text, generation).then(function (played) {
+      if (played || generation !== soundPlaybackGeneration) return played;
+      return playClearSyllable(syllable, text, generation);
+    });
+  }
+  // The two regular names use the recorded components after the shared pause.
+  if (text === "느" || text === "은" || text === "르" || text === "을") {
+    if (generation !== soundPlaybackGeneration) return Promise.resolve(false);
+    return playComposedSyllable(syllable[0], syllable[1], syllable[2]);
+  }
   return playClearSyllable(syllable, text, generation);
 }
 
@@ -695,41 +719,6 @@ function playSpecialSyllable(syllable) {
   return stagePlayback;
 }
 
-// Start the syllable only after every individual recording has ended.
-// A failed or cancelled queue must never start a later playback.
-function playFullSyllable(opening, lasting, closing, text, soundsFinished) {
-  "use strict";
-
-  var generation = soundPlaybackGeneration;
-  soundsFinished = soundsFinished || stagePlayback;
-  return afterIndividualSounds(soundsFinished, generation).then(
-    function (played) {
-      if (!played || generation !== soundPlaybackGeneration) return false;
-
-      // Basic Vowels uses complete Korean female recordings for natural syllables.
-      if (
-        typeof document !== "undefined" &&
-        document.body &&
-        document.body.dataset.femaleSyllables === "true" &&
-        text &&
-        text.length === 1
-      ) {
-        var recording = "female-" + text.charCodeAt(0).toString(16);
-        if (speechAudioPath(recording))
-          return playSoundQueue([[0, recording]]).then(function (played) {
-            if (played || generation !== soundPlaybackGeneration) return played;
-            return playClearSyllable(
-              [opening, lasting, closing],
-              text,
-              generation,
-            );
-          });
-      }
-      return playClearSyllable([opening, lasting, closing], text, generation);
-    },
-  );
-}
-
 // reduce to homorganic articulation
 function homorganicSound(sound) {
   "use strict";
@@ -821,6 +810,23 @@ function speechStageTimeline(opening, lasting, closing, interval) {
 
 var speechAnimationStates = new WeakMap();
 
+// Stop a previously selected profile without restarting any other profile.
+function resetSpeechProfile(canvas, preservePose) {
+  var state = speechAnimationStates.get(canvas);
+  if (!state) return;
+  state.timers.forEach(function (timer) {
+    clearTimeout(timer);
+  });
+  state.timers = [];
+  speechAnimationStates.delete(canvas);
+  if (preservePose === true) return;
+  if (
+    typeof window === "undefined" ||
+    typeof window.setVowelProfileFrame !== "function" ||
+    !window.setVowelProfileFrame(canvas, null)
+  )
+    canvas.src = state.restingImage;
+}
 function renderSpeech(
   canvas,
   opening,
@@ -828,6 +834,9 @@ function renderSpeech(
   closing,
   playback,
   profileStage,
+  directVowel,
+  holdPose,
+  boundaryFrames,
 ) {
   "use strict";
 
@@ -839,10 +848,18 @@ function renderSpeech(
       SPEECH_ANIMATION_INTERVAL,
     );
 
+  if (directVowel)
+    syllable = syllable.filter(function (frame) {
+      return frame[1] !== 0;
+    });
+
+  if (holdPose && boundaryFrames) syllable = boundaryFrames;
   if (!state) {
     state = { restingImage: canvas.src, timers: [] };
     speechAnimationStates.set(canvas, state);
   }
+  // Each selection supplies its own base pose, including on replay.
+  if (directVowel) state.restingImage = canvas.src;
   state.timers.forEach(function (timer) {
     clearTimeout(timer);
   });
@@ -851,7 +868,9 @@ function renderSpeech(
   function showFrame(speech) {
     var hex_name = speech[1].toString(16).padStart(2, "0"),
       img_name =
-        HundliResources.images["speech-" + hex_name] || state.restingImage;
+        HundliResources.images[
+          hex_name === "07" ? "speech-07-flat-profile" : "speech-" + hex_name
+        ] || state.restingImage;
     if (
       typeof window.setVowelProfileFrame !== "function" ||
       !window.setVowelProfileFrame(canvas, hex_name)
@@ -859,6 +878,10 @@ function renderSpeech(
       canvas.src = img_name;
   }
   function rest() {
+    if (holdPose) {
+      isIdleArticulation = true;
+      return;
+    }
     if (
       typeof window.setVowelProfileFrame !== "function" ||
       !window.setVowelProfileFrame(canvas, null)
@@ -881,8 +904,9 @@ function renderSpeech(
       if (timeline.lasting && time >= timeline.lasting.start) return "lasting";
       return "opening";
     }
-    // Clear a previous pose while the new audio is being prepared.
-    rest();
+    // Pre-iotized vowels begin at ㅣ without a neutral intermediate pose.
+    if (directVowel) showFrame([0, 1]);
+    else if (!holdPose) rest();
     clock.subscribe(function (event) {
       if (clock.generation !== soundPlaybackGeneration) return;
       var segment = articulationSegment(event, clock, timeline);
@@ -891,6 +915,11 @@ function renderSpeech(
         if (speech[0] < segment.start || speech[0] >= segment.end) return;
         function display() {
           if (clock.generation !== soundPlaybackGeneration) return;
+          if (
+            holdPose &&
+            (speech[1] === 0 || stageAt(speech[0]) !== profileStage)
+          )
+            return;
           showFrame(
             profileStage && stageAt(speech[0]) !== profileStage
               ? [0, 0]
@@ -921,6 +950,7 @@ function renderSpeech(
     return;
   }
   syllable.forEach(function (speech) {
+    if (holdPose && speech[1] === 0) return;
     state.timers.push(
       setTimeout(function () {
         showFrame(speech);

@@ -44,17 +44,21 @@
     if (!contour) return;
     Array.prototype.forEach.call(spots, function (spot, index) {
       var scale = index === 0 ? 1.2 : 1,
-        x = t.c * contour.x - t.s * contour.y + t.x,
+        x = frame === "07" ? 108 : t.c * contour.x - t.s * contour.y + t.x,
         y =
-          frame === "04" || frame === "05"
-            ? roundedBlue.cy
-            : t.s * contour.x + t.c * contour.y + t.y,
+          frame === "07"
+            ? 78
+            : frame === "04" || frame === "05"
+              ? roundedBlue.cy
+              : t.s * contour.x + t.c * contour.y + t.y,
         // The tangent of the palatal curve at the ㅗ pressure center.
         rotation =
-          frame === "04"
-            ? 0
-            : (Math.atan2(t.s, t.c) * 180) / Math.PI +
-              (frame === "06" ? 26.74 : 0);
+          frame === "07"
+            ? -38.8
+            : frame === "04"
+              ? 0
+              : (Math.atan2(t.s, t.c) * 180) / Math.PI +
+                (frame === "06" ? 26.74 : 0);
       spot.setAttribute("cx", x);
       spot.setAttribute("cy", y);
       spot.setAttribute(
@@ -93,6 +97,11 @@
         t.y -
         (Math.sin(backAngle) * anchorX + Math.cos(backAngle) * anchorY);
     }
+    // The rounded frame is a complete reference-aligned drawing.
+    [head, back, upperTeeth, lowerTeeth].forEach(function (layer) {
+      layer.style.display = frame === "07" ? "none" : "";
+    });
+    if (frame === "07") return;
     head.style.left = (100 * t.x) / 170 + "%";
     head.style.top = (100 * t.y) / 144 + "%";
     head.style.transform = "rotate(" + angle + "rad)";
@@ -240,10 +249,7 @@
       overlay,
       defs;
     if (!image) return;
-    wrapper = document.createElement("span");
-    wrapper.className = "vowel-flat-profile";
-    image.parentNode.insertBefore(wrapper, image);
-    wrapper.appendChild(image);
+    wrapper = image.parentElement;
     overlay = element("svg", {
       viewBox: "0 0 157.597 120.396",
       role: "img",
@@ -291,14 +297,19 @@
   window.setVowelProfileFrame = function (image, frame) {
     var wrapper = image.parentElement;
     if (wrapper && wrapper.classList.contains("vowel-flat-profile")) {
-      if (frame === null) frame = "07";
+      if (frame === null) frame = wrapper.dataset.restingFrame || "07";
       var source =
         HundliResources.images[
-          frame === "07" ? "speech-07-flat-profile" : "speech-" + frame
+          frame === "03" && wrapper.dataset.restingFrame === "03"
+            ? "aligned-speech-03"
+            : frame === "07"
+              ? "speech-07-flat-profile"
+              : "speech-" + frame
         ];
       if (!source) return false;
       image.src = source;
-      wrapper.querySelector("svg").style.display = frame === "07" ? "" : "none";
+      var overlay = wrapper.querySelector("svg");
+      if (overlay) overlay.style.display = frame === "07" ? "" : "none";
       return true;
     }
     if (!wrapper || !wrapper.classList.contains("vowel-airflow")) return false;

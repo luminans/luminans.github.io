@@ -1,0 +1,21 @@
+{
+  "sha256": "fcee1107d2cb51c4719545dc495c166332a8f1b7723cecaf1080cccca4ecb3a3",
+  "size": 86145147,
+  "patches": [
+    {
+      "start": 18,
+      "end": 23,
+      "data": "OqnziSk="
+    },
+    {
+      "start": 760362,
+      "end": 760410,
+      "data": "CjoKDy9NdWxfM19vdXRwdXRfMBIaL0h1bmRsaV9wcmVkaWN0ZWRfZHVyYXRpb24aBS9DZWlsIgRDZWlsClMKFmh1bmRsaV9kdXJhdGlvbl9mcmFtZXMSEy9IdW5kbGlfZnJhbWVzX2hhbGYaEy9IdW5kbGlfY2FzdF9mcmFtZXMiBENhc3QqCQoCdG8YCqABAgp2ChRodW5kbGlfZHVyYXRpb25fbWFzawoTL0h1bmRsaV9mcmFtZXNfaGFsZgoaL0h1bmRsaV9wcmVkaWN0ZWRfZHVyYXRpb24SDi9DZWlsX291dHB1dF8wGhYvSHVuZGxpX3BhY2VkX2R1cmF0aW9uIgVXaGVyZQ=="
+    },
+    {
+      "start": 86145143,
+      "end": 86145143,
+      "data": "WjUKFGh1bmRsaV9kdXJhdGlvbl9tYXNrEh0KGwgJEhcKAggBCgIIAQoNEgt0ZXh0X2xlbmd0aFo3ChZodW5kbGlfZHVyYXRpb25fZnJhbWVzEh0KGwgBEhcKAggBCgIIAQoNEgt0ZXh0X2xlbmd0aA=="
+    }
+  ]
+}

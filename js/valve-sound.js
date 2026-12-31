@@ -1,8 +1,10 @@
 (function () {
   "use strict";
 
-  var pipeLength = 75,
-    valveConfig = HangulConstants.valve,
+  var valveConfig = HangulConstants.valve,
+    pipeLength = valveConfig.pipeLength,
+    valveRadius = valveConfig.pipeDiameter,
+    hingeY = valveConfig.pipeTop + valveRadius,
     demo = document.getElementById("valve-sound-demo"),
     valve = document.getElementById("valve-animation"),
     handle = document.getElementById("valve-handle"),
@@ -20,13 +22,9 @@
     openingFill = document.getElementById("speech-opening-fill"),
     lastingFill = document.getElementById("speech-lasting-fill"),
     closingFill = document.getElementById("speech-closing-fill"),
+    playButton = document.getElementById("valve-play"),
     playSymbol = document.getElementById("valve-play-symbol"),
     sound = document.getElementById("valve-sound"),
-    volumeButton = document.getElementById("valve-volume"),
-    volumePanel = document.getElementById("valve-volume-panel"),
-    volumeSlider = document.getElementById("valve-volume-slider"),
-    volumeValue = document.getElementById("valve-volume-value"),
-    muteButton = document.getElementById("valve-mute"),
     status = document.getElementById("valve-sound-status"),
     playToken = 0,
     currentPhase = null;
@@ -77,6 +75,13 @@
       "aria-label",
       playing ? "Pause valve and boat horn" : "Play valve and boat horn",
     );
+    if (playButton) {
+      playButton.setAttribute("aria-pressed", String(playing));
+      playButton.setAttribute(
+        "aria-label",
+        playing ? "Pause valve and boat horn" : "Play valve and boat horn",
+      );
+    }
     playSymbol.setAttribute(
       "d",
       playing ? "M20 17H25V33H20ZM29 17H34V33H29Z" : "M23 17L35 25L23 33Z",
@@ -227,22 +232,22 @@
     syncFigurePhases(time);
     handle.setAttribute(
       "transform",
-      "rotate(" + angle + " " + pipeLength + " 50)",
+      "rotate(" + angle + " " + pipeLength + " " + hingeY + ")",
     );
     radians = (angle * Math.PI) / 180;
     cosine = Math.cos(radians);
     sine = Math.sin(radians);
-    maxReach = pipeLength + 50 * sine;
+    maxReach = pipeLength + valveRadius * sine;
     for (i = 0; i < airflowLines.length; i++) {
       line = airflowLines[i];
       startY = Number(line.getAttribute("data-start-y"));
-      intersectionPosition = (50 - startY) / (50 * cosine);
+      intersectionPosition = (hingeY - startY) / (valveRadius * cosine);
       if (
         cosine > 0.000001 &&
         intersectionPosition >= 0 &&
         intersectionPosition <= 1
       ) {
-        endX = pipeLength + 50 * intersectionPosition * sine;
+        endX = pipeLength + valveRadius * intersectionPosition * sine;
       } else {
         endX = maxReach;
       }
@@ -266,6 +271,9 @@
       setPlayingState(false);
       return;
     }
+    sound.volume =
+      valveConfig.initialVolume *
+      (window.HundliVolume ? window.HundliVolume.get() : 1);
     sound.loop = true;
     airflow.setAttribute("opacity", "0");
     token = ++playToken;
@@ -301,92 +309,9 @@
     }
   }
 
-  sound.volume = valveConfig.initialVolume;
-  if (
-    volumeButton &&
-    volumePanel &&
-    volumeSlider &&
-    volumeValue &&
-    muteButton
-  ) {
-    var lastVolume = valveConfig.initialVolume;
-    function syncVolumeControls() {
-      var level = sound.muted ? 0 : sound.volume;
-      volumeSlider.value = String(Math.round(level * 100));
-      volumeValue.textContent = volumeSlider.value + "%";
-      volumeButton.dataset.muted = String(level === 0);
-      muteButton.textContent = level === 0 ? "Unmute" : "Mute";
-      if (level > 0) lastVolume = level;
-    }
-    function positionVolumePanel() {
-      if (volumePanel.hidden) return;
-      var anchor = volumeButton.getBoundingClientRect(),
-        panel = volumePanel.getBoundingClientRect(),
-        gap = valveConfig.panelGap,
-        left = anchor.right + gap,
-        top = anchor.top + (anchor.height - panel.height) / 2;
-      if (left + panel.width > window.innerWidth - gap) {
-        left = anchor.left + (anchor.width - panel.width) / 2;
-        top = anchor.top - panel.height - gap;
-        if (top < gap) top = anchor.bottom + gap;
-      }
-      left = Math.max(
-        gap,
-        Math.min(left, window.innerWidth - panel.width - gap),
-      );
-      top = Math.max(
-        gap,
-        Math.min(top, window.innerHeight - panel.height - gap),
-      );
-      volumePanel.style.left = left + "px";
-      volumePanel.style.top = top + "px";
-    }
-    function closeVolumePanel(returnFocus) {
-      volumePanel.hidden = true;
-      volumeButton.setAttribute("aria-expanded", "false");
-      if (returnFocus) volumeButton.focus();
-    }
-    volumeButton.addEventListener("click", function () {
-      if (!volumePanel.hidden) {
-        closeVolumePanel(false);
-      } else {
-        volumePanel.hidden = false;
-        volumeButton.setAttribute("aria-expanded", "true");
-        positionVolumePanel();
-        volumeSlider.focus({ preventScroll: true });
-      }
-    });
-    volumeSlider.addEventListener("input", function () {
-      sound.volume = Number(volumeSlider.value) / 100;
-      sound.muted = false;
-      syncVolumeControls();
-    });
-    muteButton.addEventListener("click", function () {
-      if (sound.muted || sound.volume === 0) {
-        if (sound.volume === 0) sound.volume = lastVolume;
-        sound.muted = false;
-      } else {
-        sound.muted = true;
-      }
-      syncVolumeControls();
-    });
-    document.addEventListener("click", function (event) {
-      if (
-        !volumePanel.contains(event.target) &&
-        !volumeButton.contains(event.target)
-      )
-        closeVolumePanel(false);
-    });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !volumePanel.hidden) closeVolumePanel(true);
-    });
-    window.addEventListener("resize", positionVolumePanel);
-    window.addEventListener("scroll", positionVolumePanel, true);
-    sound.addEventListener("volumechange", syncVolumeControls);
-    syncVolumeControls();
-  }
   sound.loop = true;
   toggleValvePlayback();
+  if (playButton) playButton.addEventListener("click", toggleValvePlayback);
   demo.addEventListener("click", toggleValvePlayback);
   demo.addEventListener("keydown", function (event) {
     if (event.key === "Enter" || event.key === " ") {

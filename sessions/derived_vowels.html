@@ -1,0 +1,947 @@
+<!doctype html>
+<html>
+  <head>
+    <base href="../" />
+    <title>Derived Vowels | Hangul Acquisition System</title>
+
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="keywords" content="Hangul, Hundlism, Sejong, acquisition" />
+
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/letter.css" />
+    <link rel="stylesheet" type="text/css" href="css/default.css" />
+    <link rel="stylesheet" type="text/css" href="css/section.css" />
+    <link rel="stylesheet" type="text/css" href="css/component.css" />
+    <link rel="stylesheet" type="text/css" href="css/sound-map.css" />
+    <link rel="stylesheet" href="css/derived-vowels.css" />
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script
+      type="text/javascript"
+      src="vendor/modernizr/modernizr.custom.js"
+    ></script>
+
+    <script src="js/HangulConstants.js"></script>
+    <script src="js/HangulHtmlConstants.js"></script>
+    <script src="js/MeloPaced.js"></script>
+    <script src="js/renderSyllable.js"></script>
+    <script src="js/SyllablePlayback.js"></script>
+    <script src="js/OriginalLetterPaths.js"></script>
+    <script src="js/LetterSyllable.js"></script>
+    <script src="js/AnimateSyllable.js"></script>
+    <script src="js/DecodeSyllable.js"></script>
+    <script src="js/SpeakSyllable.js"></script>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-24C1YDPZTS"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-24C1YDPZTS");
+    </script>
+
+    <object
+      id="svgGraphoneme"
+      data="images/letters.svg"
+      type="image/svg+xml"
+      height="0"
+      width="150"
+    >
+      Your browser doesn't support SVG
+    </object>
+    <link rel="stylesheet" href="css/module-nav.css" />
+    <link rel="stylesheet" href="css/menu-icons.css" />
+    <script src="js/translations/explanations.js"></script>
+    <script src="js/translations/interface.js"></script>
+    <script src="js/translations/vowels.js"></script>
+    <script src="js/translations/consonants-and-syllables.js"></script>
+    <script src="js/keyword-translations.js"></script>
+    <script src="js/sessions.js"></script>
+    <script src="js/korean-localization.js"></script>
+    <link rel="stylesheet" href="css/typography.css" />
+  </head>
+
+  <body
+    id="page-top"
+    data-spy="scroll"
+    data-target="#myNavbar"
+    data-offset="70"
+    class="module-page lesson-page"
+  >
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button
+            type="button"
+            class="navbar-toggle"
+            aria-label="Toggle navigation"
+            data-toggle="collapse"
+            data-target="#myNavbar"
+          >
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html#page-top"
+            ><img
+              src="images/hundlipattern.svg"
+              style="height: 40px; position: relative; top: -8px"
+          /></a>
+        </div>
+        <div class="collapse navbar-collapse" id="myNavbar">
+          <ul class="nav navbar-nav navbar-right">
+            <li>
+              <a href="index.html#sessions">Sessions</a>
+            </li>
+            <li>
+              <a href="index.html#about">About</a>
+            </li>
+            <li>
+              <a href="index.html#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <nav class="module-top-nav" aria-label="Module navigation">
+      <a
+        data-nav-title="Basic Consonants"
+        class="module-nav-link"
+        rel="prev"
+        href="sessions/basic_consonants.html"
+        aria-label="Previous: Basic Consonants"
+        ><span class="module-nav-label">Previous</span></a
+      >
+      <a
+        data-nav-title="Derived Consonants"
+        class="module-nav-link"
+        rel="next"
+        href="sessions/derived_consonants.html"
+        aria-label="Next: Derived Consonants"
+        ><span class="module-nav-label">Next</span></a
+      >
+    </nav>
+
+    <article class="article">
+      <nav class="lesson-section-nav" aria-label="Lesson sections">
+        <a href="sessions/derived_vowels.html#vowels-after" aria-current="page"
+          >Derived Vowels</a
+        >
+        <a href="sessions/derived_vowels.html#vowels-before"
+          >Vowels with ㅣ Before</a
+        >
+      </nav>
+
+      <div class="container">
+        <div class="row title-row">
+          <div class="col-md-12 text-center">
+            <a class="anchor" id="primitivesyllables"></a>
+            <div class="lesson-heading-row">
+              <div class="lesson-heading-text">
+                <h1>Derived Vowels</h1>
+              </div>
+              <div class="lesson-help">
+                <button
+                  class="lesson-icon lesson-listen"
+                  type="button"
+                  data-note="note-derived-vowels-1"
+                  aria-label="Listen to the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="lesson-icon lesson-read"
+                  type="button"
+                  data-note="note-derived-vowels-1"
+                  aria-expanded="false"
+                  aria-controls="note-derived-vowels-1"
+                  aria-label="Read the explanation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v11H9l-5 4z" />
+                    <path d="M8 9h8M8 12.5h5" />
+                  </svg>
+                </button>
+                <p class="lesson-bubble" id="note-derived-vowels-1" hidden>
+                  The derived vowel letters add a dot or a vertical line to
+                  their base letters. There are two types of iotation depending
+                  on the occurrence of ㅣ: pre-iotation (pre-occurrence of the
+                  sound ㅣ) and post-iotation (post-occurrence of the letter
+                  ㅣ).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="derived-vowel-sections">
+          <div class="row" id="vowels-after" data-derived-vowel-section>
+            <div class="col-md-6">
+              <div class="lesson-heading-row">
+                <div class="lesson-heading-text">
+                  <h4 class="text-center" aria-label="VOWELS WITH ㅣ AFTER">
+                    Vowels with
+                    <span
+                      class="inline-hangul-letter"
+                      style="
+                        position: relative;
+                        display: inline-block;
+                        width: 1.05em;
+                        height: 0.7em;
+                        vertical-align: baseline;
+                      "
+                      aria-hidden="true"
+                    >
+                      <svg
+                        class="table-hangul-svg inline-hangul-svg"
+                        style="
+                          position: absolute;
+                          left: 50%;
+                          bottom: 0;
+                          width: 0.5em;
+                          height: 0.7em;
+                          transform: translateX(-50%);
+                          stroke-width: 10;
+                          overflow: visible;
+                        "
+                        viewBox="72 -0.5 26 54"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M 85,3 v 47" />
+                      </svg>
+                      <span class="hangul-copy-text">ㅣ</span>
+                    </span>
+                    AFTER
+                  </h4>
+                </div>
+                <div class="lesson-help">
+                  <button
+                    class="lesson-icon lesson-listen"
+                    type="button"
+                    data-note="note-derived-vowels-2"
+                    aria-label="Listen to the explanation"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </button>
+                  <button
+                    class="lesson-icon lesson-read"
+                    type="button"
+                    data-note="note-derived-vowels-2"
+                    aria-expanded="false"
+                    aria-controls="note-derived-vowels-2"
+                    aria-label="Read the explanation"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 5h16v11H9l-5 4z" />
+                      <path d="M8 9h8M8 12.5h5" />
+                    </svg>
+                  </button>
+                  <p class="lesson-bubble" id="note-derived-vowels-2" hidden>
+                    The raised tongue back modulates all pictographic vowels
+                    except ㅣ into their post-iotized vowels, whose letters are
+                    denoted by adding ㅣ to the right of their base letters. For
+                    example, ㅐ for [æ] and ㅔ for [e] are the post-iotized
+                    vowels of [ɑ] and [ə], respectively.
+                  </p>
+                </div>
+              </div>
+              <figure class="figure figure-center derived-vowel-table-figure">
+                <table
+                  class="table derived-vowel-table"
+                  style="table-layout: fixed; border-collapse: collapse"
+                >
+                  <colgroup>
+                    <col style="width: 25%" />
+                    <col style="width: 25%" />
+                    <col style="width: 25%" />
+                    <col style="width: 25%" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th
+                        colspan="2"
+                        style="
+                          text-align: center;
+                          border: none;
+                          border-right: double 4px #bbb;
+                          border-bottom: double 4px #bbb;
+                        "
+                      >
+                        <a href="sessions/basic_vowels.html#basicsyllables"
+                          ><img
+                            class="derived-vowel-heading-icon"
+                            src="images/vowel-wing-basic.svg"
+                            alt=""
+                          />
+                          <span class="sr-only">Basic Vowels</span></a
+                        >
+                      </th>
+                      <th
+                        colspan="2"
+                        style="
+                          text-align: center;
+                          border: none;
+                          border-bottom: double 4px #bbb;
+                        "
+                      >
+                        <a
+                          href="sessions/primitive_letters/index.html#lasting-sound"
+                          ><img
+                            class="derived-vowel-heading-icon"
+                            src="images/vowel-wing-primitive.svg"
+                            alt=""
+                          /><span class="sr-only">Primitive Vowels</span></a
+                        >
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody style="text-align: center">
+                    <tr class="horizontal">
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="35 -23.5 100 100"
+                          data-glyph-path="M 80,19 A1,1 0 1,0 80,21 A1,1 0 1,0 80,19 M 90,3 v 47"
+                          >ㅓ</span
+                        >
+                      </td>
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="35 -23.5 100 100"
+                          data-glyph-path="M 80,3 v 47 M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19"
+                          >ㅏ</span
+                        >
+                      </td>
+                      <td
+                        class="doubleleft vertical"
+                        style="border-left: double 4px #bbb"
+                      >
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="35 -23.5 100 100"
+                          data-glyph-path="M 85,3 v 47"
+                          >ㅣ</span
+                        >
+                      </td>
+                      <td class="vertical"></td>
+                    </tr>
+                    <tr class="horizontal">
+                      <td
+                        class="vertical"
+                        style="border-bottom: double 4px #888"
+                      >
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="0 0.5 100 100"
+                          data-glyph-path="M 20,45 h 60 M 50,54 A1,1 0 1,0 50,56 A1,1 0 1,0 50,54"
+                          >ㅜ</span
+                        >
+                      </td>
+                      <td
+                        class="vertical"
+                        style="border-bottom: double 4px #888"
+                      >
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="0 -0.5 100 100"
+                          data-glyph-path="M 50,44 A1,1 0 1,0 50,46 A1,1 0 1,0 50,44 M 20,55 h 60"
+                          >ㅗ</span
+                        >
+                      </td>
+                      <td
+                        class="doubleleft vertical"
+                        style="
+                          border-left: double 4px #bbb;
+                          border-bottom: double 4px #888;
+                        "
+                      >
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="0 0 100 100"
+                          data-glyph-path="M 20,50 h 60"
+                          >ㅡ</span
+                        >
+                      </td>
+                      <td
+                        class="vertical"
+                        style="border-bottom: double 4px #888"
+                      >
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="0 0 100 100"
+                          data-glyph-path="M 50,49 A1,1 0 1,0 50,51 A1,1 0 1,0 50,49"
+                          >ㆍ</span
+                        >
+                      </td>
+                    </tr>
+                    <tr class="horizontal">
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="39.5 -23.5 100 100"
+                          data-glyph-path="M 80,19 A1,1 0 1,0 80,21 A1,1 0 1,0 80,19 M 90,3 v 47 M 100,3 v 47"
+                          >ㅔ</span
+                        >
+                      </td>
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="40 -23.5 100 100"
+                          data-glyph-path="M 80,3 v 47 M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19 M 100,3 v 47"
+                          >ㅐ</span
+                        >
+                      </td>
+                      <td colspan="2" class="vertical">
+                        <span class="cyltab derived-vowel-heading-copy"
+                          ><img
+                            class="derived-vowel-heading-icon"
+                            src="images/vowel-wing-post-iotized.svg"
+                            alt=""
+                          /><span class="hangul-copy-text"
+                            >Post-iotized</span
+                          ></span
+                        >
+                      </td>
+                    </tr>
+                    <tr class="horizontal">
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="5 -22 100 100"
+                          data-glyph-path="M 20,45 h 60 M 50,54 A1,1 0 1,0 50,56 A1,1 0 1,0 50,54 M 90,0 v 50"
+                          >ㅟ</span
+                        >
+                      </td>
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="5 -22.5 100 100"
+                          data-glyph-path="M 50,44 A1,1 0 1,0 50,46 A1,1 0 1,0 50,44 M 20,55 h 60 M 90,0 v 50"
+                          >ㅚ</span
+                        >
+                      </td>
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="5 -25 100 100"
+                          data-glyph-path="M 20,50 h 60 M 90,0 v 50"
+                          >ㅢ</span
+                        >
+                      </td>
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="20 -24.5 100 100"
+                          data-glyph-path="M 50,49 A1,1 0 1,0 50,51 A1,1 0 1,0 50,49 M 90,0 v 50"
+                          >ㆎ</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </figure>
+              <figure class="figure figure-center">
+                <table class="table">
+                  <tbody style="text-align: center">
+                    <tr>
+                      <td style="border: none">
+                        <img
+                          id="raised-speech-profile"
+                          class="fonleft"
+                          style="
+                            width: 200px;
+                            vertical-align: top;
+                            background: url(&quot;images/nasaltract.svg&quot;)
+                              center top no-repeat;
+                            background-size: 200px auto;
+                            z-index: 99;
+                          "
+                          src="images/speech00.svg"
+                          alt="Tongue-root-raised vowel articulation profile"
+                        />
+                      </td>
+                      <td style="border: none">
+                        <svg
+                          id="raised-letter-formation"
+                          style="
+                            width: 150px;
+                            height: 150px;
+                            padding: 0.2em;
+                            overflow: visible;
+                            fill: none;
+                            stroke: #020202;
+                            stroke-width: 4.5;
+                            stroke-linecap: round;
+                            stroke-linejoin: round;
+                            background:
+                              linear-gradient(
+                                to bottom,
+                                rgba(255, 255, 255, 0.7) 0%,
+                                rgba(255, 255, 255, 0.7) 100%
+                              ),
+                              url(&quot;images/hundlipattern.svg&quot;) center
+                                center no-repeat;
+                            background-size: 150px 150px;
+                          "
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewbox="-8 -8 116 116"
+                        ></svg>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th
+                        style="text-align: center; border: none"
+                        class="figure-caption"
+                      >
+                        Speech Production
+                      </th>
+                      <th
+                        style="text-align: center; border: none"
+                        class="figure-caption"
+                      >
+                        Letter Formation
+                      </th>
+                    </tr>
+                  </tbody>
+                </table>
+              </figure>
+              <figure class="figure figure-center">
+                <table class="table">
+                  <tbody style="text-align: center">
+                    <tr>
+                      <td style="border: none">
+                        <img
+                          id="base-speech-profile"
+                          class="fonleft"
+                          style="
+                            width: 200px;
+                            vertical-align: top;
+                            background: url(&quot;images/nasaltract.svg&quot;)
+                              center top no-repeat;
+                            background-size: 200px auto;
+                            z-index: 99;
+                          "
+                          src="images/speech00.svg"
+                          alt="Base vowel articulation profile"
+                        />
+                      </td>
+                      <td style="border: none">
+                        <svg
+                          id="base-letter-formation"
+                          style="
+                            width: 150px;
+                            height: 150px;
+                            padding: 0.2em;
+                            overflow: visible;
+                            fill: none;
+                            stroke: #020202;
+                            stroke-width: 4.5;
+                            stroke-linecap: round;
+                            stroke-linejoin: round;
+                            background:
+                              linear-gradient(
+                                to bottom,
+                                rgba(255, 255, 255, 0.7) 0%,
+                                rgba(255, 255, 255, 0.7) 100%
+                              ),
+                              url(&quot;images/hundlipattern.svg&quot;) center
+                                center no-repeat;
+                            background-size: 150px 150px;
+                          "
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewbox="-8 -8 116 116"
+                        ></svg>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th
+                        style="text-align: center; border: none"
+                        class="figure-caption"
+                      >
+                        Speech Production
+                      </th>
+                      <th
+                        style="text-align: center; border: none"
+                        class="figure-caption"
+                      >
+                        Letter Formation
+                      </th>
+                    </tr>
+                  </tbody>
+                </table>
+              </figure>
+            </div>
+          </div>
+          <div class="row" id="vowels-before" data-derived-vowel-section>
+            <div class="col-md-6">
+              <div class="lesson-heading-row">
+                <div class="lesson-heading-text">
+                  <h4 class="text-center" aria-label="VOWELS WITH ㅣ BEFORE">
+                    Vowels with
+                    <span
+                      class="inline-hangul-letter"
+                      style="
+                        position: relative;
+                        display: inline-block;
+                        width: 1.05em;
+                        height: 0.7em;
+                        vertical-align: baseline;
+                      "
+                      aria-hidden="true"
+                    >
+                      <svg
+                        class="table-hangul-svg inline-hangul-svg"
+                        style="
+                          position: absolute;
+                          left: 50%;
+                          bottom: 0;
+                          width: 0.5em;
+                          height: 0.7em;
+                          transform: translateX(-50%);
+                          stroke-width: 10;
+                          overflow: visible;
+                        "
+                        viewBox="72 -0.5 26 54"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M 85,3 v 47" />
+                      </svg>
+                      <span class="hangul-copy-text">ㅣ</span>
+                    </span>
+                    BEFORE
+                  </h4>
+                </div>
+                <div class="lesson-help">
+                  <button
+                    class="lesson-icon lesson-listen"
+                    type="button"
+                    data-note="note-derived-vowels-3"
+                    aria-label="Listen to the explanation"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </button>
+                  <button
+                    class="lesson-icon lesson-read"
+                    type="button"
+                    data-note="note-derived-vowels-3"
+                    aria-expanded="false"
+                    aria-controls="note-derived-vowels-3"
+                    aria-label="Read the explanation"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 5h16v11H9l-5 4z" />
+                      <path d="M8 9h8M8 12.5h5" />
+                    </svg>
+                  </button>
+                  <p class="lesson-bubble" id="note-derived-vowels-3" hidden>
+                    The pre-iotized vowels of simple vowels are their palatal
+                    on-glides with [j], whose letters are denoted by adding a
+                    dot beside the existing dot of their base letters. For
+                    example, ㅑ for [jɑ] and ㅕ for [jə] are the pre-iotized
+                    versions of ㅏ and ㅓ, respectively.
+                  </p>
+                </div>
+              </div>
+
+              <figure class="figure figure-center derived-vowel-table-figure">
+                <table
+                  class="table derived-vowel-table"
+                  style="table-layout: fixed; border-collapse: collapse"
+                >
+                  <colgroup>
+                    <col style="width: 25%" />
+                    <col style="width: 25%" />
+                    <col style="width: 25%" />
+                    <col style="width: 25%" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th
+                        colspan="2"
+                        style="
+                          text-align: center;
+                          border: none;
+                          border-right: double 4px #bbb;
+                          border-bottom: double 4px #bbb;
+                        "
+                      >
+                        <img
+                          class="derived-vowel-heading-icon"
+                          src="images/vowel-wing-pre-iotized.svg"
+                          alt=""
+                        /><span class="sr-only">Pre-iotized Vowels</span>
+                      </th>
+                      <th
+                        colspan="2"
+                        style="
+                          text-align: center;
+                          border: none;
+                          border-bottom: double 4px #bbb;
+                        "
+                      >
+                        <a href="sessions/basic_vowels.html#basicsyllables"
+                          ><svg
+                            class="derived-vowel-heading-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              r="10.2"
+                              fill="currentColor"
+                            /></svg
+                          ><span class="sr-only">Basic Vowels</span></a
+                        >
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody style="text-align: center">
+                    <tr class="horizontal">
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="35 -25 100 100"
+                          data-glyph-path="M 80,14 A1,1 0 1,0 80,16 A1,1 0 1,0 80,14 M 80,29 A1,1 0 1,0 80,31 A1,1 0 1,0 80,29 M 90,0 v 50"
+                          >ㅕ</span
+                        >
+                      </td>
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="35 -23.5 100 100"
+                          data-glyph-path="M 80,3 v 47 M 90,14 A1,1 0 1,0 90,16 A1,1 0 1,0 90,14 M 90,29 A1,1 0 1,0 90,31 A1,1 0 1,0 90,29"
+                          >ㅑ</span
+                        >
+                      </td>
+                      <td
+                        class="doubleleft vertical"
+                        style="border-left: double 4px #bbb"
+                      >
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="35 -23.5 100 100"
+                          data-glyph-path="M 80,19 A1,1 0 1,0 80,21 A1,1 0 1,0 80,19 M 90,3 v 47"
+                          >ㅓ</span
+                        >
+                      </td>
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="35 -23.5 100 100"
+                          data-glyph-path="M 80,3 v 47 M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19"
+                          >ㅏ</span
+                        >
+                      </td>
+                    </tr>
+                    <tr class="horizontal">
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="0 0.5 100 100"
+                          data-glyph-path="M 20,45 h 60 M 42,54 A1,1 0 1,0 42,56 A1,1 0 1,0 42,54 M 58,54 A1,1 0 1,0 58,56 A1,1 0 1,0 58,54"
+                          >ㅠ</span
+                        >
+                      </td>
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="0 -0.5 100 100"
+                          data-glyph-path="M 42,44 A1,1 0 1,0 42,46 A1,1 0 1,0 42,44 M 58,44 A1,1 0 1,0 58,46 A1,1 0 1,0 58,44 M 20,55 h 60"
+                          >ㅛ</span
+                        >
+                      </td>
+                      <td
+                        class="doubleleft vertical"
+                        style="border-left: double 4px #bbb"
+                      >
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="0 0.5 100 100"
+                          data-glyph-path="M 20,45 h 60 M 50,54 A1,1 0 1,0 50,56 A1,1 0 1,0 50,54"
+                          >ㅜ</span
+                        >
+                      </td>
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="0 -0.5 100 100"
+                          data-glyph-path="M 50,44 A1,1 0 1,0 50,46 A1,1 0 1,0 50,44 M 20,55 h 60"
+                          >ㅗ</span
+                        >
+                      </td>
+                    </tr>
+                    <tr class="horizontal">
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="39.5 -23.5 100 100"
+                          data-glyph-path="M 80,14 A1,1 0 1,0 80,16 A1,1 0 1,0 80,14 M 80,29 A1,1 0 1,0 80,31 A1,1 0 1,0 80,29 M 90,3 v 47 M 100,3 v 47"
+                          >ㅖ</span
+                        >
+                      </td>
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="40 -23.5 100 100"
+                          data-glyph-path="M 80,3 v 47 M 90,14 A1,1 0 1,0 90,16 A1,1 0 1,0 90,14 M 90,29 A1,1 0 1,0 90,31 A1,1 0 1,0 90,29 M 100,3 v 47"
+                          >ㅒ</span
+                        >
+                      </td>
+                      <td
+                        class="doubleleft vertical"
+                        style="border-left: double 4px #bbb"
+                      >
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="39.5 -23.5 100 100"
+                          data-glyph-path="M 80,19 A1,1 0 1,0 80,21 A1,1 0 1,0 80,19 M 90,3 v 47 M 100,3 v 47"
+                          >ㅔ</span
+                        >
+                      </td>
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="40 -23.5 100 100"
+                          data-glyph-path="M 80,3 v 47 M 90,19 A1,1 0 1,0 90,21 A1,1 0 1,0 90,19 M 100,3 v 47"
+                          >ㅐ</span
+                        >
+                      </td>
+                    </tr>
+                    <tr class="horizontal">
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="5 -22 100 100"
+                          data-glyph-path="M 20,45 h 60 M 42,54 A1,1 0 1,0 42,56 A1,1 0 1,0 42,54 M 58,54 A1,1 0 1,0 58,56 A1,1 0 1,0 58,54 M 90,0 v 50"
+                          >ᆔ</span
+                        >
+                      </td>
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="5 -22.5 100 100"
+                          data-glyph-path="M 42,44 A1,1 0 1,0 42,46 A1,1 0 1,0 42,44 M 58,44 A1,1 0 1,0 58,46 A1,1 0 1,0 58,44 M 20,55 h 60 M 90,0 v 50"
+                          >ᆈ</span
+                        >
+                      </td>
+                      <td
+                        class="doubleleft vertical"
+                        style="border-left: double 4px #bbb"
+                      >
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="5 -22 100 100"
+                          data-glyph-path="M 20,45 h 60 M 50,54 A1,1 0 1,0 50,56 A1,1 0 1,0 50,54 M 90,0 v 50"
+                          >ㅟ</span
+                        >
+                      </td>
+                      <td class="vertical">
+                        <span
+                          class="syltab"
+                          data-glyph-viewbox="5 -22.5 100 100"
+                          data-glyph-path="M 50,44 A1,1 0 1,0 50,46 A1,1 0 1,0 50,44 M 20,55 h 60 M 90,0 v 50"
+                          >ㅚ</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </figure>
+
+              <figure class="figure figure-center">
+                <table class="table">
+                  <tbody style="text-align: center">
+                    <tr>
+                      <td style="border: none">
+                        <img
+                          id="before-raised-speech-profile"
+                          class="articulatespeech fonleft"
+                          src="images/speech00.svg"
+                        />
+                      </td>
+                      <td style="border: none">
+                        <svg
+                          id="before-raised-letter-formation"
+                          class="letterformation"
+                          style="overflow: visible"
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewbox="-8 -8 116 116"
+                        ></svg>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th
+                        style="text-align: center; border: none"
+                        class="figure-caption"
+                      >
+                        Speech Production
+                      </th>
+                      <th
+                        style="text-align: center; border: none"
+                        class="figure-caption"
+                      >
+                        Letter Formation
+                      </th>
+                    </tr>
+                  </tbody>
+                </table>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <nav class="module-pagination" aria-label="Module navigation">
+      <a
+        data-nav-title="Basic Consonants"
+        class="module-nav-link"
+        rel="prev"
+        href="sessions/basic_consonants.html"
+        aria-label="Previous: Basic Consonants"
+        ><span class="module-nav-label">Basic Consonants</span></a
+      >
+      <a
+        data-nav-title="Derived Consonants"
+        class="module-nav-link"
+        rel="next"
+        href="sessions/derived_consonants.html"
+        aria-label="Next: Derived Consonants"
+        ><span class="module-nav-label">Derived Consonants</span></a
+      >
+    </nav>
+
+    <div id="footer_pane" class="container-fluid">
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <p>Copyright &copy; 2017 Taemin Kim. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/lessons/speech-letter-bundles.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+
+    <script src="js/sound-map.js"></script>
+    <script src="js/lessons/language-menu.js"></script>
+    <script src="js/lessons/derived-vowel-figures.js"></script>
+  </body>
+</html>

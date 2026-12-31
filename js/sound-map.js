@@ -1,4 +1,30 @@
 /*global char2syllable, makeSVGPaths, originalLetterPaths*/
+// Primitive consonants meet the open throat at the gesture boundary.
+function primitiveBoundaryFrames(stage, opening, lasting, closing) {
+  if ((stage !== "opening" || !opening) && (stage !== "closing" || !closing))
+    return null;
+  var timeline = speechStageTimeline(
+    opening,
+    lasting,
+    closing,
+    SPEECH_ANIMATION_INTERVAL,
+  );
+  if (stage === "opening") {
+    var onset = timeline.opening;
+    return [
+      [onset.start, homorganicSound(opening)],
+      [onset.start + onset.duration, 0x80],
+    ];
+  }
+  var end = timeline.closing;
+  return [
+    [end.start, 0x80],
+    [
+      end.start + end.duration * 0.35,
+      homorganicSound(identicalClosing(closing)),
+    ],
+  ];
+}
 (function () {
   "use strict";
 
@@ -141,6 +167,23 @@
       .join("");
   }
 
+  // Preserve carefully aligned lesson glyphs when a table supplies its path.
+  function storedTableLetterSVG(cell) {
+    var path = cell.getAttribute("data-glyph-path"),
+      viewBox = cell.getAttribute("data-glyph-viewbox");
+    if (!path || !viewBox) return null;
+    var ns = "http://www.w3.org/2000/svg",
+      svg = document.createElementNS(ns, "svg"),
+      stroke = document.createElementNS(ns, "path");
+    svg.classList.add("table-hangul-svg");
+    svg.setAttribute("viewBox", viewBox);
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    stroke.setAttribute("d", path);
+    svg.appendChild(stroke);
+    return svg;
+  }
+
   function renderTableHangulAsSVG() {
     document
       .querySelectorAll(
@@ -156,7 +199,9 @@
         glyphs = document.createElement("span");
         glyphs.className = "table-hangul-glyphs";
         chars.forEach(function (character) {
-          var svg = makeTableLetterSVG(character);
+          var svg =
+            (chars.length === 1 && storedTableLetterSVG(cell)) ||
+            makeTableLetterSVG(character);
           if (svg) {
             if (cell.closest(".vowel-figure-label")) {
               if (character === "ㆍ") {
@@ -246,10 +291,11 @@
     }
 
     var stageRow = section.querySelector(".sound-map-stage-row");
+    var restingFrame = config.stageLists ? "80" : "02";
     var stages = [
-      ["opening", "Opening sound", "82"],
-      ["lasting", "Lasting sound", "02"],
-      ["closing", "Closing sound", "81"],
+      ["opening", "Opening sound", restingFrame],
+      ["lasting", "Lasting sound", restingFrame],
+      ["closing", "Closing sound", restingFrame],
     ];
     if (config.stageLists) stageRow.classList.add("sound-map-stage-list");
     stages.forEach(function (stage) {
@@ -265,7 +311,7 @@
       figure.innerHTML =
         '<div class="sagittal-profile" role="img"><img class="sound-map-articulation" src="' +
         HundliResources.images["speech-" + stage[2]] +
-        '" alt=""></div><figcaption></figcaption>';
+        '" alt=""></div>';
       figure.dataset.stage = stage[0];
       figure
         .querySelector(".sagittal-profile")
@@ -273,7 +319,12 @@
           "aria-label",
           stage[1] + " articulation reference profile",
         );
-      figure.querySelector("figcaption").textContent = stage[1];
+      figure.dataset.stageLabel = stage[1];
+      if (!config.omitStageCaptions) {
+        var caption = document.createElement("figcaption");
+        caption.textContent = stage[1];
+        figure.appendChild(caption);
+      }
       if (config.profileOrientation === "left")
         figure.querySelector(".sagittal-profile").classList.add("profile-left");
       stageContainer.appendChild(figure);
@@ -326,6 +377,7 @@
       lasting,
       closing,
       playback,
+      selectedStage,
     ) {
       var stageSounds = {
         opening: [opening, 0, 0],
@@ -335,14 +387,25 @@
       section.querySelectorAll(".sound-map-profile").forEach(function (figure) {
         var sounds = stageSounds[figure.dataset.stage],
           profile = figure.querySelector(".sound-map-articulation"),
-          hasSound = sounds[0] || sounds[1] || sounds[2];
+          hasSound =
+            config.stageLists && selectedStage
+              ? figure.dataset.stage === selectedStage
+              : sounds[0] || sounds[1] || sounds[2];
         figure
           .querySelector(".sagittal-profile")
           .setAttribute(
             "aria-label",
-            figure.querySelector("figcaption").textContent +
+            figure.dataset.stageLabel +
               (hasSound ? " animating" : " reference profile"),
           );
+        if (
+          config.stageLists &&
+          selectedStage &&
+          figure.dataset.stage !== selectedStage
+        ) {
+          resetSpeechProfile(profile, true);
+          return;
+        }
         if (typeof renderSpeech === "function") {
           if (playback && playback.articulationClock)
             renderSpeech(
@@ -352,8 +415,32 @@
               closing,
               playback,
               figure.dataset.stage,
+              false,
+              !!config.stageLists,
+              primitiveBoundaryFrames(
+                figure.dataset.stage,
+                opening,
+                lasting,
+                closing,
+              ),
             );
-          else renderSpeech(profile, sounds[0], sounds[1], sounds[2]);
+          else
+            renderSpeech(
+              profile,
+              sounds[0],
+              sounds[1],
+              sounds[2],
+              null,
+              figure.dataset.stage,
+              false,
+              !!config.stageLists,
+              primitiveBoundaryFrames(
+                figure.dataset.stage,
+                sounds[0],
+                sounds[1],
+                sounds[2],
+              ),
+            );
         }
       });
     };
@@ -386,6 +473,7 @@
         sounds[1],
         sounds[2],
         playback,
+        button.querySelector(".sound-glyph").dataset.stage,
       );
     }
     var pointerCard = null;

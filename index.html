@@ -11,7 +11,7 @@
     <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" type="text/css" href="css/component.css" />
     <link rel="stylesheet" type="text/css" href="css/section.css" />
-    <script src="js/modernizr.custom.js"></script>
+    <script src="vendor/modernizr/modernizr.custom.js"></script>
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script
@@ -292,10 +292,16 @@
       }
     </style>
     <link rel="stylesheet" href="css/menu-icons.css" />
+    <script src="js/translations/explanations.js"></script>
+    <script src="js/translations/interface.js"></script>
+    <script src="js/translations/vowels.js"></script>
+    <script src="js/translations/consonants-and-syllables.js"></script>
     <script src="js/keyword-translations.js"></script>
     <script src="js/HangulConstants.js"></script>
+    <script src="js/SpeakSyllable.js"></script>
     <script src="js/sessions.js"></script>
     <script src="js/korean-localization.js"></script>
+    <link rel="stylesheet" href="css/typography.css" />
   </head>
 
   <body
@@ -328,11 +334,21 @@
           <ul class="nav navbar-nav navbar-right">
             <li><a href="#sessions">Sessions</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
           </ul>
         </div>
       </div>
     </nav>
+
+    <aside id="local-playback-notice" class="alert alert-info" hidden>
+      For clear syllable playback, close this file and double-click
+      <strong>scripts/start-local.cmd</strong> in the project folder. It opens
+      Hundli in your browser with runtime speech synthesis enabled.
+    </aside>
+    <script>
+      if (location.protocol === "file:")
+        document.getElementById("local-playback-notice").hidden = false;
+    </script>
 
     <section class="jumbotron home-hero" aria-labelledby="home-hero-title">
       <div class="home-hero-inner">
@@ -376,10 +392,6 @@
       <div class="row title-row">
         <div class="col-md-12">
           <a class="anchor" id="about"></a>
-          <p class="about-contact-invitation">
-            <span>Have questions or ideas?</span>
-            <a href="contact.html">Contact us</a>
-          </p>
           <div class="sejong-section">
             <div class="sejong-row">
               <img
@@ -456,11 +468,13 @@
                     </button>
                   </div>
                 </div>
-                <p class="lesson-lead">
-                  Congratulations — you can now read Hangul! In 1443, King
-                  Sejong the Great created 훈민정음 (Hunminjeongeum), a phonetic
-                  alphabet whose letters follow the shapes and sounds of speech.
-                  Wishing you all the best, Taemin Kim.
+                <p class="lesson-lead about-paragraph">
+                  <span class="about-introduction">
+                    Congratulations — you can now read Hangul! In 1443, King
+                    Sejong the Great created 훈민정음 (Hunminjeongeum), a
+                    phonetic alphabet whose letters follow the shapes and sounds
+                    of speech. Wishing you all the best, Taemin Kim.
+                  </span>
                 </p>
                 <p class="youtube-link">
                   <a
@@ -510,6 +524,14 @@
                     >
                   </a>
                 </p>
+                <p class="about-contact">
+                  <span class="about-contact-question"
+                    >Have questions or ideas?</span
+                  >
+                  <a class="about-contact-link" href="pages/contact.html"
+                    >Contact us</a
+                  >
+                </p>
               </div>
             </div>
             <p class="lesson-bubble" id="note-sejong" hidden>
@@ -536,139 +558,6 @@
 
     <script src="vendor/jquery/jquery.min.js"></script>
     <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
-    <script>
-      (function () {
-        var LANGS = [
-          ["en", "English", "en-US"],
-          ["ko", "한국어", "ko-KR"],
-          ["ja", "日本語", "ja-JP"],
-          ["es", "Español", "es-ES"],
-          ["zh", "中文", "zh-CN"],
-          ["fr", "Français", "fr-FR"],
-          ["de", "Deutsch", "de-DE"],
-          ["pt", "Português", "pt-BR"],
-          ["hi", "हिन्दी", "hi-IN"],
-          ["ar", "العربية", "ar-SA"],
-        ];
-
-        var lang = window.HundliLocalization.getInitialLanguage();
-        if (
-          !LANGS.some(function (l) {
-            return l[0] === lang;
-          })
-        )
-          lang = "en";
-        function norm(t) {
-          return t.replace(/\s+/g, " ").trim();
-        }
-        var targets = [];
-        document
-          .querySelectorAll(
-            ".lesson-bubble, h1, h2, h3, .lesson-step-label, .lesson-lead, caption",
-          )
-          .forEach(function (el) {
-            var key = norm(el.textContent);
-            var noteLink =
-              el.classList.contains("lesson-bubble") && el.querySelector("a");
-            if (noteLink)
-              key = norm(
-                el.textContent.slice(
-                  0,
-                  el.textContent.indexOf(noteLink.textContent),
-                ),
-              );
-            if (
-              window.HundliKeywords.has(key) ||
-              el.classList.contains("lesson-bubble")
-            ) {
-              targets.push({ el: el, key: key, html: el.innerHTML });
-            }
-          });
-        function apply() {
-          document.documentElement.lang = lang;
-          targets.forEach(function (t) {
-            var tr = lang !== "en" && window.HundliKeywords.get(t.key, lang);
-            if (tr) {
-              t.el.textContent = tr;
-              var link = t.html.match(/<a [^>]*href="([^"]+)"[^>]*>/);
-              if (link && t.el.classList.contains("lesson-bubble")) {
-                var a = document.createElement("a");
-                a.href = link[1];
-                a.textContent =
-                  window.HundliKeywords.get("Detailed notes", lang) ||
-                  "Detailed notes";
-                t.el.appendChild(document.createTextNode(" "));
-                t.el.appendChild(a);
-                t.el.appendChild(document.createTextNode("."));
-              }
-            } else {
-              t.el.innerHTML = t.html;
-            }
-            if (t.el.classList.contains("lesson-bubble")) t.el.dir = "auto";
-          });
-          window.HundliLocalization.apply(lang);
-          document
-            .querySelectorAll(".hundli-lang-option")
-            .forEach(function (b) {
-              b.setAttribute(
-                "aria-checked",
-                String(b.getAttribute("data-lang") === lang),
-              );
-            });
-        }
-        var wrap = document.createElement("li");
-        wrap.className = "hundli-settings";
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "hundli-settings-button";
-        btn.setAttribute("aria-label", "Language");
-        btn.setAttribute("aria-expanded", "false");
-        btn.textContent = "Language \u25BE";
-        var panel = document.createElement("div");
-        panel.className = "hundli-settings-panel";
-        panel.hidden = true;
-        var heading = document.createElement("p");
-        heading.className = "hundli-settings-heading";
-        heading.textContent = "Language";
-        panel.appendChild(heading);
-        LANGS.forEach(function (l) {
-          var opt = document.createElement("button");
-          opt.type = "button";
-          opt.className = "hundli-lang-option";
-          opt.setAttribute("role", "radio");
-          opt.setAttribute("data-lang", l[0]);
-          opt.textContent = l[1];
-          opt.addEventListener("click", function () {
-            lang = l[0];
-            try {
-              localStorage.setItem("hundli-lang", lang);
-            } catch (e) {}
-            apply();
-            panel.hidden = true;
-            btn.setAttribute("aria-expanded", "false");
-          });
-          panel.appendChild(opt);
-        });
-        btn.addEventListener("click", function () {
-          panel.hidden = !panel.hidden;
-          btn.setAttribute("aria-expanded", String(!panel.hidden));
-        });
-        document.addEventListener("click", function (event) {
-          if (!panel.hidden && !wrap.contains(event.target)) {
-            panel.hidden = true;
-            btn.setAttribute("aria-expanded", "false");
-          }
-        });
-        wrap.appendChild(btn);
-        wrap.appendChild(panel);
-        var nav = document.querySelector(".navbar-nav");
-        if (nav) nav.appendChild(wrap);
-        else {
-          wrap.classList.add("hundli-settings-fixed");
-          document.body.appendChild(wrap);
-        }
-        apply();
-      })();
-    </script>
+    <script src="js/lessons/language-menu.js"></script>
   </body>
 </html>
