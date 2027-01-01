@@ -8,7 +8,11 @@ var soundPlaybackTimers = [],
 function stopSoundPlayback() {
   "use strict";
 
-  if (typeof stopMeloPaced === "function") stopMeloPaced();
+  if (
+    typeof stopMeloPaced === "function" &&
+    !(typeof meloPending !== "undefined" && meloPending?.background)
+  )
+    stopMeloPaced();
   if (typeof stopKoreanSpeech === "function") stopKoreanSpeech();
   soundPlaybackTimers.forEach(function (timer) {
     clearTimeout(timer);
@@ -31,23 +35,9 @@ var soundPlaybackGeneration = 0,
 var SPEECH_SYLLABLE_PAUSE_MS = HangulConstants.timing.syllablePauseMs;
 
 function speechPauseFor(text) {
-  return typeof text === "string" && /^[가-힣]+$/.test(text)
+  return typeof text === "string" && /^[가-힣]{2,}$/.test(text)
     ? HangulConstants.timing.regularSyllablePauseMs
     : SPEECH_SYLLABLE_PAUSE_MS;
-}
-
-function afterIndividualSounds(finished, generation, pauseMs) {
-  return finished.then(function (played) {
-    if (!played || generation !== soundPlaybackGeneration) return false;
-    return new Promise(function (resolve) {
-      setTimeout(
-        function () {
-          resolve(generation === soundPlaybackGeneration);
-        },
-        pauseMs === undefined ? SPEECH_SYLLABLE_PAUSE_MS : pauseMs,
-      );
-    });
-  });
 }
 
 // Decode and reuse the original recordings. Each playback gets new source nodes.
@@ -153,35 +143,6 @@ function preloadSpeechProfiles() {
   }
 }
 
-function audioOnsetDelay(context, when) {
-  if (
-    typeof context.getOutputTimestamp === "function" &&
-    typeof performance !== "undefined"
-  ) {
-    var stamp = context.getOutputTimestamp();
-    if (
-      stamp &&
-      stamp.performanceTime > 0 &&
-      Number.isFinite(stamp.contextTime)
-    ) {
-      return Math.max(
-        0,
-        stamp.performanceTime +
-          (when - stamp.contextTime) * 1000 -
-          performance.now(),
-      );
-    }
-  }
-  return Math.max(
-    0,
-    (when -
-      context.currentTime +
-      (context.baseLatency || 0) +
-      (context.outputLatency || 0)) *
-      1000,
-  );
-}
-
 function loadSyllableAudioBuffer(context, source) {
   if (source && source.connected) {
     return Promise.all(
@@ -235,6 +196,12 @@ function loadSyllableAudioBuffer(context, source) {
         }
         offset += piece.length;
       });
+      // Fade the final vowel of explicitly composed open syllables.
+      if (source.fadeEnd) {
+        var fade = Math.min(length, Math.round(rate * 0.025));
+        for (var end = 0; end < fade; end++)
+          output[length - fade + end] *= (fade - 1 - end) / fade;
+      }
       return result;
     });
   }
@@ -341,7 +308,11 @@ function playHtmlSoundQueue(stages, generation, onStage) {
         }
         if (playback && playback.catch) playback.catch(failure);
       }
-      var delay = Math.max(0, stage[0] - (Date.now() - started));
+      var delay = Math.max(
+        0,
+        stage[0] - (Date.now() - started),
+        index === 0 && onStage?.target ? onStage.target - articulationNow() : 0,
+      );
       if (delay) soundPlaybackTimers.push(setTimeout(startStage, delay));
       else startStage();
     }
@@ -398,7 +369,18 @@ function playSoundQueue(stages, onStage) {
         };
         buffers.forEach(function (buffer, index) {
           var node = context.createBufferSource(),
-            when = Math.max(start + stages[index][0] / 1000, end);
+            when = Math.max(
+              start + stages[index][0] / 1000,
+              end,
+              index === 0 && onStage?.target
+                ? scheduledSpeechTime(
+                    context,
+                    buffer.getChannelData(0),
+                    buffer.sampleRate,
+                    onStage.target,
+                  )
+                : start,
+            );
           node.buffer = buffer;
           // Preserve the recording's native duration and pitch.
           node.playbackRate.setValueAtTime(1, when);
@@ -409,12 +391,28 @@ function playSoundQueue(stages, onStage) {
             if (!remaining) finish(true);
           };
           nodes.push(node);
-          if (onStage)
+          if (onStage) {
+            var bounds =
+              typeof buffer.getChannelData === "function"
+                ? speechAudibleBounds(
+                    buffer.getChannelData(0),
+                    buffer.sampleRate,
+                  )
+                : null;
             onStage(
               index,
               audioOnsetDelay(context, when),
               buffer.duration * 1000,
+              bounds
+                ? articulationNow() +
+                    audioOnsetDelay(context, when + bounds.start)
+                : undefined,
+              bounds
+                ? articulationNow() +
+                    audioOnsetDelay(context, when + bounds.end)
+                : undefined,
             );
+          }
           node.start(when);
           end = when + buffer.duration;
         });
@@ -502,27 +500,32 @@ function renderSound(opening, lasting, closing) {
   );
 
   var listeners = [],
-    notifications = [];
-  stagePlayback = playSoundQueue(syllable, function (index, delay, duration) {
-    var event = {
-      index: index,
-      delay: delay,
-      duration: duration,
-      at: articulationNow() + delay,
-    };
-    notifications.push(event);
-    listeners.forEach(function (listener) {
-      listener(event);
-    });
-  });
-  stagePlayback.articulationClock = {
-    stages: syllable,
-    generation: soundPlaybackGeneration,
-    subscribe: function (listener) {
-      notifications.forEach(listener);
-      listeners.push(listener);
+    notifications = [],
+    clock = { audibleEnd: null };
+  stagePlayback = playSoundQueue(
+    syllable,
+    function (index, delay, duration, start, end) {
+      if (Number.isFinite(end))
+        clock.audibleEnd = Math.max(clock.audibleEnd || 0, end);
+      var event = {
+        index: index,
+        delay: delay,
+        duration: duration,
+        at: articulationNow() + delay,
+      };
+      notifications.push(event);
+      listeners.forEach(function (listener) {
+        listener(event);
+      });
     },
+  );
+  clock.stages = syllable;
+  clock.generation = soundPlaybackGeneration;
+  clock.subscribe = function (listener) {
+    notifications.forEach(listener);
+    listeners.push(listener);
   };
+  stagePlayback.articulationClock = clock;
   return stagePlayback;
 }
 
@@ -614,7 +617,7 @@ function playNameSyllable(syllable, text, generation) {
 }
 
 // Compose archaic syllables whose private-use glyphs cannot be spoken by TTS.
-function playComposedSyllable(opening, lasting, closing) {
+function playComposedSyllable(opening, lasting, closing, onStart, fadeEnd) {
   "use strict";
   var parts = [];
   if (opening && opening !== 0x80) parts.push(opening);
@@ -625,14 +628,12 @@ function playComposedSyllable(opening, lasting, closing) {
       parts.push(identicalClosing(part));
     });
   if (!parts.length) return Promise.resolve(false);
-  stagePlayback = playSoundQueue([
-    [
-      0,
-      parts.length === 1
-        ? parts[0]
-        : { connected: parts, vowelIndex: vowelIndex },
-    ],
-  ]);
+  var source =
+    parts.length === 1
+      ? parts[0]
+      : { connected: parts, vowelIndex: vowelIndex };
+  if (fadeEnd && parts.length > 1) source.fadeEnd = true;
+  stagePlayback = playSoundQueue([[0, source]], syllableStartListener(onStart));
   return stagePlayback;
 }
 
@@ -642,13 +643,13 @@ var specialSyllableRecordings = new Set(HangulConstants.specialSyllables),
 
 // Prefer the complete recording. Otherwise join the original sound components
 // in one buffer, with speech synthesis available if audio playback fails.
-function playClearSyllable(syllable, text, generation) {
+function playClearSyllable(syllable, text, generation, onStart) {
   if (generation !== soundPlaybackGeneration) return Promise.resolve(false);
   var opening = syllable[0],
     lasting = syllable[1],
     closing = syllable[2];
   if (opening === 0x84 || closing === 0xc4) {
-    return playSpecialSyllable(syllable) || Promise.resolve(false);
+    return playSpecialSyllable(syllable, onStart) || Promise.resolve(false);
   }
   var name = syllable.map(soundSourceName).join("");
   var canSpeak =
@@ -684,14 +685,16 @@ function playClearSyllable(syllable, text, generation) {
     if (fileSpeech)
       return spoken().then(function (played) {
         if (played || generation !== soundPlaybackGeneration) return played;
-        return playComposedSyllable(opening, lasting, closing);
+        return playComposedSyllable(opening, lasting, closing, onStart);
       });
-    return playComposedSyllable(opening, lasting, closing);
+    return playComposedSyllable(opening, lasting, closing, onStart);
   }
   var playback = recordedSyllables.has(name)
-    ? playSoundQueue([[0, name]]).then(function (played) {
-        return played || composed();
-      })
+    ? playSoundQueue([[0, name]], syllableStartListener(onStart)).then(
+        function (played) {
+          return played || composed();
+        },
+      )
     : composed();
   return playback.then(function (played) {
     if (played || generation !== soundPlaybackGeneration) return played;
@@ -699,19 +702,20 @@ function playClearSyllable(syllable, text, generation) {
   });
 }
 
-function playSpecialSyllable(syllable) {
+function playSpecialSyllable(syllable, onStart) {
   var name = syllable.map(soundSourceName).join("");
   if (specialSyllableRecordings.has(name)) {
-    stagePlayback = playSoundQueue([[0, name]]);
+    stagePlayback = playSoundQueue([[0, name]], syllableStartListener(onStart));
   } else if (
     syllable[0] === 0x84 &&
     !syllable[2] &&
     (syllable[1] === 0x01 || syllable[1] === 0x03)
   ) {
     // These two open syllables have no complete recording.
-    stagePlayback = playSoundQueue([
-      [0, { connected: [syllable[0], syllable[1]] }],
-    ]);
+    stagePlayback = playSoundQueue(
+      [[0, { connected: [syllable[0], syllable[1]] }]],
+      syllableStartListener(onStart),
+    );
   } else {
     console.warn("No complete special-consonant recording:", name);
     return null;

@@ -20,7 +20,7 @@ function stopKoreanSpeech() {
   window.speechSynthesis.cancel();
 }
 
-function speak(text, onError, onEnd) {
+function speak(text, onError, onEnd, onStart) {
   if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== "function")
     return false;
   var synth = window.speechSynthesis;
@@ -41,6 +41,9 @@ function speak(text, onError, onEnd) {
       msg.rate = HangulConstants.voice.rate;
       msg.pitch = HangulConstants.voice.pitch;
       activeKoreanSpeech = msg;
+      msg.onstart = function () {
+        if (activeKoreanSpeech === msg && onStart) onStart();
+      };
       msg.onend = function () {
         if (activeKoreanSpeech === msg) activeKoreanSpeech = null;
         if (onEnd) onEnd();

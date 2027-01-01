@@ -69,6 +69,23 @@ var isIdleArticulation = true;
 // Decode the decomposed archaic syllable as one unit.
 function text2syllable(text) {
   var chars = Array.from(text);
+  var initial = chars[0]?.charCodeAt(0);
+  if (
+    initial >= 0x1100 &&
+    initial <= 0x1112 &&
+    chars.length >= 2 &&
+    chars.length <= 3 &&
+    (chars.length === 2 ||
+      (chars[2].charCodeAt(0) >= 0x11a8 && chars[2].charCodeAt(0) <= 0x11ff))
+  ) {
+    var medial = chars[1].charCodeAt(0);
+    var vowel = HangulConstants.archaicInitialVowels[chars[1]];
+    if (vowel === undefined && medial >= 0x1161 && medial <= 0x1175)
+      vowel = char2syllable(HANGUL_OFFSET + (medial - 0x1161) * 28)[1];
+    var tail = chars[2] ? char2syllable(chars[2].charCodeAt(0)) : [0, 0, 0];
+    if (vowel && tail && (!chars[2] || tail[2]))
+      return [HangulConstants.openingCodes[initial - 0x1100], vowel, tail[2]];
+  }
   if (chars[0] === "ᅌ" && chars.length >= 2 && chars.length <= 3) {
     var vowels = HangulConstants.archaicInitialVowels,
       vowel = vowels[chars[1]],
