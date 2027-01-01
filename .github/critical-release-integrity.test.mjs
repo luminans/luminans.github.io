@@ -12,6 +12,8 @@ test("the published inventory matches its manifest", async () => {
   const manifest = await verifyRelease(root, true);
   assert.ok(manifest.files["js/MeloPaced.js"]);
   assert.ok(manifest.files["pages/settings.html"]);
+  assert.ok(manifest.files["js/HangulHtmlConstants.js"]);
+  assert.equal(manifest.files["HangulHtmlConstants.js"], undefined);
 });
 
 test("a changed runtime resource is rejected until its manifest is regenerated", async () => {
