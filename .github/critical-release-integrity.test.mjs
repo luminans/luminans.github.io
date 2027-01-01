@@ -31,3 +31,28 @@ test("a changed runtime resource is rejected until its manifest is regenerated",
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("the published speech worker trims only a separated final siot release", async () => {
+  const { default: vm } = await import("node:vm");
+  const { readFile } = await import("node:fs/promises");
+  let cacheName;
+  const context = vm.createContext({
+    URL, Float32Array, importScripts() {},
+    self: { location: { href: "https://example.test/js/MeloPacedWorker.js" } },
+    ort: { env: { wasm: {} } },
+    caches: { open: async name => { cacheName = name; return {}; } },
+  });
+  vm.runInContext(await readFile(path.join(root, "js/MeloPacedWorker.js"), "utf8"), context);
+  const audio = new Float32Array(300);
+  audio.fill(0.5, 10, 120);
+  audio.fill(0.6, 190, 240);
+  const trimmed = context.removeReleasedSiot(audio, "갓", 1000);
+  assert.equal(trimmed.length, 128);
+  assert.equal(trimmed[50], 0.5);
+  assert.equal(trimmed[127], 0);
+  assert.equal(audio[119], 0.5);
+  assert.equal(context.removeReleasedSiot(audio, "각", 1000), audio);
+  assert.equal(context.removeReleasedSiot(audio, "가", 1000), audio);
+  await context.audioCache("갓");
+  assert.equal(cacheName, "hundli-melo-paced-split-v5");
+});

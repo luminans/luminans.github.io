@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": "d9d3dd0840a8c06d40f92dce2752be9647e8f53f",
+  "revision": "a8c2e161d3dd9f2ee7aa6b5fd04004a4d5f46c62",
   "files": {
     "CNAME": "b964c76853cf5021106a1fcdcf0a9ff1eca7226c29e6b8d54e272fb4a6d1f117",
     "config/melo-duration-patch.json": "7b4cdc8e47d889e66f769cc117c91912515b1cb52e78f1cbcd4c6154cdac0618",
@@ -101,7 +101,7 @@
     "js/HangulHtmlConstants.js": "7547cd758bcb44ae8743cb0962e74a92a3004f306e9b0138cce3a9cde2e2e77d",
     "js/LetterSyllable.js": "9a05b6f6fecec24d3a3bfb38540bfb9bfac5b03ae4b9ddf6d495571f89829561",
     "js/MeloPaced.js": "34ef2f893c7498dddce0b5ddd911108bc85170f3d0a628206cd7189f085647fa",
-    "js/MeloPacedWorker.js": "18d3242aeb5ff9a4585da45b27e966039cfb645df99433abf69c6244f3b1256d",
+    "js/MeloPacedWorker.js": "06aca21afcfe56697d47cb387b6858e27b6272db20ffdbfe7e8fff3dc32595b9",
     "js/MeloPrototype.js": "9fd5b3420377fe880b3e3fec8b7b82078d5f227679d27de6c6bcc65fd0f1d7a0",
     "js/OriginalLetterPaths.js": "5be3158680e36dbc1e98889be130f35220e9949e06db2d18e18a438ef189e988",
     "js/SpeakSyllable.js": "621804d8a82944a97f496827950b6c52f696adb4b1eec3e1e892176c6a87b01d",

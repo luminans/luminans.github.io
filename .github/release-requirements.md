@@ -28,3 +28,5 @@ Run `node --test .github/critical-release-integrity.test.mjs .github/release-lay
 and `node .github/verify-release.mjs --stage . <new-directory>` from a clean
 checkout. The critical integrity test protects deployment from stale or
 modified resources and remains required in the deployment verification job.
+
+The speech worker must remove a clearly separated voiced release after final ㅅ while preserving other syllables and natural closure. The worker must use the v5 audio cache so old synthesized recordings cannot bypass this correction. The release is synchronized with upstream revision `a8c2e161d3dd9f2ee7aa6b5fd04004a4d5f46c62`.
