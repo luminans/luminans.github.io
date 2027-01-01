@@ -56,3 +56,15 @@ test("the published speech worker trims only a separated final siot release", as
   await context.audioCache("갓");
   assert.equal(cacheName, "hundli-melo-paced-split-v5");
 });
+
+test("published lesson columns and partial rows are centered", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(path.join(root, "css/sound-map/centered-lessons.css"), "utf8");
+  const entry = await readFile(path.join(root, "css/sound-map.css"), "utf8");
+  assert.match(entry, /@import url\("\.\/sound-map\/centered-lessons\.css"\)/);
+  assert.match(css, /\.article\s*\{\s*width: 100%;\s*max-width: none;\s*margin-inline: auto;/);
+  assert.match(css, /\.article > \.container\s*\{\s*max-width: 100%;\s*margin-inline: auto;\s*translate: none;/);
+  assert.match(css, /display: flex;\s*flex-wrap: wrap;\s*align-items: flex-start;\s*justify-content: center;/);
+  assert.match(css, /\.paired-lesson-sections:not\(:has\(> \.col-md-6 \+ \.col-md-6\)\) > \.col-md-6\s*\{\s*translate: none;/);
+  assert.doesNotMatch(css, /\.module-top-nav|\.module-nav-link/);
+});

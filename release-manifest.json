@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": "a8c2e161d3dd9f2ee7aa6b5fd04004a4d5f46c62",
+  "revision": "0a2478599e71bd39a34860ad183bac800be6e9d0",
   "files": {
     "CNAME": "b964c76853cf5021106a1fcdcf0a9ff1eca7226c29e6b8d54e272fb4a6d1f117",
     "config/melo-duration-patch.json": "7b4cdc8e47d889e66f769cc117c91912515b1cb52e78f1cbcd4c6154cdac0618",
@@ -14,8 +14,9 @@
     "css/menu-icons.css": "0e053f3517e985ac7c9a038859ac426d73c14d098d62307bc46a0470c6ce42b9",
     "css/module-nav.css": "05002e03575590a73eaa820faa972ececfa5df7ab892d3ba626002161df432c3",
     "css/section.css": "bcb5f2ad76a4aa3575cbf95562a9a9c265530b76b529b04eb45e294670ac5a4e",
-    "css/sound-map.css": "f446aa2d2bbe0bc045198264ddbdcfdef31011d8c24520dcfea242373ac8382d",
+    "css/sound-map.css": "85581007858b9fe0fd26451d932c8c9c1b6a117137d4235ceb9b606a4c139dcd",
     "css/sound-map/base-and-cards.css": "59bfeb6c7244b4f2d64c34caaabe464c9b87a7630d8c28076369a20f56cadec0",
+    "css/sound-map/centered-lessons.css": "481157b5ccc574f8b37293a9b3cc4106b935bdba4ed71fedc9b538870bd66bc6",
     "css/sound-map/lesson-layout.css": "7ce775b0228860cd35592843fd34744d2dae13a3c2467dc7627ba224e87d0f80",
     "css/sound-map/paired-sections.css": "13eb14640e8aecfd85ec91c69070234e8c6860b205a7a6770317955a4a800d27",
     "css/sound-map/primitive-spacing.css": "374a32eaf4629268fdc008538a119998ec7209c4f5c89848b841ce84bd530488",
