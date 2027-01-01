@@ -1,0 +1,53 @@
+/* Center lesson containers in the viewport at every Bootstrap breakpoint.
+   Navigation is positioned separately and does not affect the lesson width. */
+body:is(.lesson-page, .primitive-letters-page) > .article {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+}
+
+body:is(.lesson-page, .primitive-letters-page) > .article > .container {
+  max-width: 100%;
+  margin-inline: auto;
+  translate: none;
+}
+
+/* Center each row, including a final row with fewer columns. */
+body:is(.lesson-page, .primitive-letters-page) > .article :is(
+  .container > .row:not(.title-row), .paired-lesson-sections, .derived-vowel-sections > .row
+):has(> [class*="col-md-"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+body:is(.lesson-page, .primitive-letters-page) > .article :is(
+  .container > .row:not(.title-row), .paired-lesson-sections, .derived-vowel-sections > .row
+):has(> [class*="col-md-"])::before,
+body:is(.lesson-page, .primitive-letters-page) > .article :is(
+  .container > .row:not(.title-row), .paired-lesson-sections, .derived-vowel-sections > .row
+):has(> [class*="col-md-"])::after {
+  display: none;
+}
+
+/* Bootstrap stacks these columns below its desktop breakpoint. Preserve
+   that width when the row becomes a flex container. */
+@media (max-width: 991px) {
+  body:is(.lesson-page, .primitive-letters-page) > .article :is(
+    .container > .row:not(.title-row), .paired-lesson-sections, .derived-vowel-sections > .row
+  ) > [class*="col-md-"] {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* A single paired section has no partner to offset toward. */
+body:is(.lesson-page, .primitive-letters-page) > .article
+  .paired-lesson-sections:not(:has(> .col-md-6 + .col-md-6)) > .col-md-6 {
+  translate: none;
+}
+
+body:is(.lesson-page, .primitive-letters-page) > .article .sound-map {
+  margin-inline: auto;
+}
