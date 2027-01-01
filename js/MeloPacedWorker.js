@@ -197,7 +197,7 @@ function loadSession() {
 async function audioCache(text) {
   if (typeof caches === "undefined") return null;
   try {
-    var cache = await caches.open("hundli-melo-paced-split-v4");
+    var cache = await caches.open("hundli-melo-paced-split-v5");
     var key = new URL("../config/melo-duration-patch.json", self.location.href);
     key.searchParams.set("syllable", text);
     return { cache: cache, key: key.href };
@@ -214,6 +214,43 @@ function normalizeSpeech(data) {
   if (!Number.isFinite(peak) || peak < 0.005)
     throw Error("Invalid speech signal");
   for (var j = 0; j < audio.length; j++) audio[j] *= 0.79 / peak;
+  return audio;
+}
+
+// A Korean final ㅅ is an unreleased stop. The model sometimes releases it
+// as a second voiced burst after a quiet gap. Keep the first syllable and
+// its natural closure, and discard only a clearly separated second burst.
+function removeReleasedSiot(audio, text, rate) {
+  if (text.normalize("NFD")[2] !== "ᆺ") return audio;
+  var block = Math.round(rate * 0.005),
+    peak = 0;
+  for (var i = 0; i < audio.length; i++)
+    peak = Math.max(peak, Math.abs(audio[i]));
+  if (!block || !Number.isFinite(peak) || peak < 0.005) return audio;
+  var threshold = peak * 0.035,
+    first = -1,
+    quiet = -1,
+    gap = -1;
+  for (var start = 0; start < audio.length; start += block) {
+    var level = 0;
+    for (var j = start; j < Math.min(start + block, audio.length); j++)
+      level = Math.max(level, Math.abs(audio[j]));
+    if (level >= threshold) {
+      if (first < 0) first = start;
+      if (gap >= 0 && start - gap >= rate * 0.05) {
+        var end = Math.min(audio.length, gap + Math.round(rate * 0.008));
+        var trimmed = audio.slice(0, end);
+        var fade = Math.min(Math.round(rate * 0.008), end);
+        for (var k = 0; k < fade; k++)
+          trimmed[end - fade + k] *= 1 - (k + 1) / fade;
+        return trimmed;
+      }
+      quiet = -1;
+    } else if (first >= 0 && start - first >= rate * 0.08) {
+      if (quiet < 0) quiet = start;
+      if (start - quiet >= rate * 0.05) gap = quiet;
+    }
+  }
   return audio;
 }
 
@@ -266,6 +303,7 @@ self.onmessage = async function (event) {
       );
       audio = normalizeSpeech(result.audio.data);
     }
+    audio = removeReleasedSiot(audio, event.data.text, 44100);
     var stored = false;
     if (store) {
       try {
