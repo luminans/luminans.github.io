@@ -634,7 +634,6 @@ var HundliResources = {
     "home-intro": "sounds/home-intro.wav",
     "home-sejong": "sounds/home-sejong.wav",
     "valve-loop": "sounds/HornOpenLastClose45.wav",
-    // Complete Korean female pronunciations for the Basic Vowels lesson.
     "speech-01": "sounds/speech-mp3/sound01.mp3",
     "speech-02": "sounds/speech-mp3/sound02.mp3",
     "speech-03": "sounds/speech-mp3/sound03.mp3",

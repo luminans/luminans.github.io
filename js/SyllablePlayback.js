@@ -1,22 +1,179 @@
+function afterIndividualSounds(finished, generation, pauseMs) {
+  return finished.then(function (played) {
+    if (!played || generation !== soundPlaybackGeneration) return false;
+    var audibleEnd = finished.articulationClock?.audibleEnd;
+    var delay = pauseMs === undefined ? SPEECH_SYLLABLE_PAUSE_MS : pauseMs;
+    if (Number.isFinite(audibleEnd))
+      delay = Math.max(0, audibleEnd + delay - articulationNow());
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        resolve(generation === soundPlaybackGeneration);
+      }, delay);
+    });
+  });
+}
+
+function audioOnsetDelay(context, when) {
+  if (
+    typeof context.getOutputTimestamp === "function" &&
+    typeof performance !== "undefined"
+  ) {
+    var stamp = context.getOutputTimestamp();
+    if (
+      stamp &&
+      stamp.performanceTime > 0 &&
+      Number.isFinite(stamp.contextTime)
+    ) {
+      return Math.max(
+        0,
+        stamp.performanceTime +
+          (when - stamp.contextTime) * 1000 -
+          performance.now(),
+      );
+    }
+  }
+  return Math.max(
+    0,
+    (when -
+      context.currentTime +
+      (context.baseLatency || 0) +
+      (context.outputLatency || 0)) *
+      1000,
+  );
+}
+
+// Estimate audible boundaries from the signal, leaving the audio unchanged.
+function speechAudibleBounds(samples, rate) {
+  if (!samples || !samples.length || !Number.isFinite(rate) || rate <= 0)
+    return null;
+  var peak = 0;
+  for (var i = 0; i < samples.length; i++)
+    peak = Math.max(peak, Math.abs(samples[i]));
+  if (!Number.isFinite(peak) || peak < 0.0001) return null;
+  var threshold = peak * 0.02,
+    first = 0,
+    last = samples.length - 1;
+  while (first < last && Math.abs(samples[first]) < threshold) first++;
+  while (last > first && Math.abs(samples[last]) < threshold) last--;
+  return { start: first / rate, end: (last + 1) / rate };
+}
+
+function syllableStartListener(onStart) {
+  if (!onStart) return undefined;
+  var listener = function (index, delay, duration, start) {
+    if (index === 0)
+      onStart(Number.isFinite(start) ? start : articulationNow() + delay);
+  };
+  listener.target = onStart.target;
+  return listener;
+}
+
+// Convert the desired audible onset to the audio context's clock.
+function scheduledSpeechTime(context, samples, rate, target) {
+  var now = context.currentTime;
+  if (!Number.isFinite(target) || !Number.isFinite(now)) return now;
+  var bounds = speechAudibleBounds(samples, rate);
+  var latency = audioOnsetDelay(context, now);
+  return (
+    now +
+    Math.max(
+      0,
+      (target - articulationNow() - latency) / 1000 -
+        (bounds ? bounds.start : 0),
+    )
+  );
+}
+
+// The reported gap uses estimated audio output timestamps and signal boundaries.
+// It cannot measure the physical speaker or microphone latency.
+var lastSyllableTiming = null;
+function prepareRecordedSyllable(syllable) {
+  if (typeof fetch !== "function") return;
+  var name = syllable.map(soundSourceName).join("");
+  if (!recordedSyllables.has(name) && !specialSyllableRecordings.has(name))
+    return;
+  var context = getSyllableAudioContext();
+  if (context) loadSyllableAudioBuffer(context, name).catch(function () {});
+}
+
+function reportSyllableTiming(text, path, end, start, synthesis) {
+  var target = SPEECH_SYLLABLE_PAUSE_MS;
+  var gap = Number.isFinite(end) && Number.isFinite(start) ? start - end : null;
+  var report = {
+    text: text,
+    path: path,
+    targetMs: target,
+    toleranceMs: 50,
+    estimatedGapMs: gap,
+    overrunMs: gap === null ? null : Math.max(0, gap - target),
+    synthesis: synthesis || null,
+  };
+  lastSyllableTiming = report;
+  if (
+    typeof window !== "undefined" &&
+    window.dispatchEvent &&
+    typeof CustomEvent === "function"
+  )
+    window.dispatchEvent(
+      new CustomEvent("hundli-syllable-timing", { detail: report }),
+    );
+}
+
 // Start the complete syllable only after all individual recordings and the pause.
 function playFullSyllable(opening, lasting, closing, text, soundsFinished) {
   "use strict";
   var generation = soundPlaybackGeneration;
   soundsFinished = soundsFinished || stagePlayback;
+  // Use the recorded vowel for these open syllables to avoid a perceived
+  // final stop in the model output. Other syllables keep their usual path.
+  var recordedOpenS =
+    opening === 0x82 && closing === 0 && (text === "소" || text === "수");
   var useMelo =
+    !recordedOpenS &&
     typeof isMeloSyllable === "function" &&
     isMeloSyllable(text, opening, closing);
   var prepared = useMelo ? prepareMeloPaced(text) : null;
+  if (!useMelo) prepareRecordedSyllable([opening, lasting, closing]);
+  var context = getSyllableAudioContext();
+  var canSchedule =
+    context &&
+    Number.isFinite(context.currentTime) &&
+    typeof context.createBufferSource === "function";
+  var end = null,
+    synthesis = null;
+  soundsFinished.then(function (played) {
+    if (played)
+      end = Number.isFinite(soundsFinished.articulationClock?.audibleEnd)
+        ? soundsFinished.articulationClock.audibleEnd
+        : articulationNow();
+  });
+  if (prepared)
+    prepared.then(function (result) {
+      synthesis = result && result.metrics;
+    });
+  function onset(path) {
+    var callback = function (start) {
+      if (generation === soundPlaybackGeneration)
+        reportSyllableTiming(text, path, end, start, synthesis);
+    };
+    callback.target =
+      canSchedule && Number.isFinite(end)
+        ? end + SPEECH_SYLLABLE_PAUSE_MS
+        : null;
+    return callback;
+  }
   return afterIndividualSounds(
     soundsFinished,
     generation,
-    speechPauseFor(text),
+    // Start the gap clock when the last sound ends. Synthesis runs
+    // concurrently so only time past this deadline can extend the gap.
+    canSchedule ? 0 : SPEECH_SYLLABLE_PAUSE_MS,
   ).then(function (played) {
     if (!played || generation !== soundPlaybackGeneration) return false;
     var syllable = [opening, lasting, closing];
     function clear() {
       if (generation !== soundPlaybackGeneration) return Promise.resolve(false);
-      return playClearSyllable(syllable, text, generation);
+      return playClearSyllable(syllable, text, generation, onset("recorded"));
     }
     function fallback() {
       if (!useMelo && (opening === 0x84 || closing === 0xc4)) return clear();
@@ -31,19 +188,45 @@ function playFullSyllable(opening, lasting, closing, text, soundsFinished) {
           function failed() {
             resolve(clear());
           }
-          if (
-            !speak(text, failed, function () {
-              resolve(true);
-            })
-          )
-            failed();
+          function startSpeech() {
+            if (generation !== soundPlaybackGeneration) return resolve(false);
+            if (
+              !speak(
+                text,
+                failed,
+                function () {
+                  resolve(true);
+                },
+                function () {
+                  onset("speech synthesis")(articulationNow());
+                },
+              )
+            )
+              failed();
+          }
+          var delay =
+            canSchedule && Number.isFinite(end)
+              ? Math.max(0, end + SPEECH_SYLLABLE_PAUSE_MS - articulationNow())
+              : 0;
+          if (delay) setTimeout(startSpeech, delay);
+          else startSpeech();
         });
       }
       return clear();
     }
+    if (recordedOpenS)
+      return playComposedSyllable(
+        opening,
+        lasting,
+        closing,
+        onset("recorded blend"),
+        true,
+      );
     if (!useMelo) return fallback();
-    return playMeloPaced(text, generation, prepared).then(function (ok) {
-      return ok || generation !== soundPlaybackGeneration ? ok : fallback();
-    });
+    return playMeloPaced(text, generation, prepared, onset("MeloTTS")).then(
+      function (ok) {
+        return ok || generation !== soundPlaybackGeneration ? ok : fallback();
+      },
+    );
   });
 }

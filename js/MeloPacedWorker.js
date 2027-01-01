@@ -3,7 +3,8 @@ importScripts("../vendor/onnxruntime/ort.wasm.min.js", "MeloPrototype.js");
 
 var modelUrl =
   "https://huggingface.co/gnyong/melotts-kr-onnx/resolve/c11013196ea7efe6ee06b418ec679212770533f7/melotts_kr_fp16_no_bert.onnx";
-var sessionPromise;
+var sessionPromise,
+  sessionLoadMs = null;
 ort.env.wasm.numThreads = 1;
 ort.env.wasm.wasmPaths = new URL(
   "../vendor/onnxruntime/",
@@ -182,6 +183,17 @@ async function initialize() {
   return { session: session, symbols: configs[1] };
 }
 
+function loadSession() {
+  if (!sessionPromise) {
+    var started = performance.now();
+    sessionPromise = initialize().then(function (model) {
+      sessionLoadMs = performance.now() - started;
+      return model;
+    });
+  }
+  return sessionPromise;
+}
+
 async function audioCache(text) {
   if (typeof caches === "undefined") return null;
   try {
@@ -208,6 +220,11 @@ function normalizeSpeech(data) {
 self.onmessage = async function (event) {
   try {
     var started = performance.now();
+    if (event.data.preload) {
+      await loadSession();
+      self.postMessage({ type: "preloaded", loadMs: sessionLoadMs });
+      return;
+    }
     var store = await audioCache(event.data.text),
       saved;
     if (store) {
@@ -232,8 +249,7 @@ self.onmessage = async function (event) {
     }
     var loading = performance.now();
     var wasLoaded = !!sessionPromise;
-    if (!sessionPromise) sessionPromise = initialize();
-    var model = await sessionPromise;
+    var model = await loadSession();
     var loadMs = performance.now() - loading;
     var inference = performance.now();
     var audio;
@@ -271,6 +287,7 @@ self.onmessage = async function (event) {
           stored: stored,
           sessionReused: wasLoaded,
           loadMs: loadMs,
+          modelLoadMs: sessionLoadMs,
           inferenceMs: performance.now() - inference,
           elapsedMs: performance.now() - started,
         },
@@ -279,6 +296,7 @@ self.onmessage = async function (event) {
     );
   } catch (error) {
     sessionPromise = null;
+    sessionLoadMs = null;
     self.postMessage({ id: event.data.id, error: String(error) });
   }
 };
