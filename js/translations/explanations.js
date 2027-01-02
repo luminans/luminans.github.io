@@ -92,7 +92,7 @@ Object.assign(HundliTranslationData, {
       ar: "انقر على كل حرف لسماع صوته، وراقب كيف يتحرك الفم واللسان.",
     },
   "The basic consonant names include their opening and closing sounds.": {
-    ko: "기본 자음의 이름에는 여는 소리와 닫는 소리가 모두 들어 있습니다.",
+    ko: "기본 닿소리의 이름에는 여는 소리와 닫는 소리가 모두 들어 있습니다.",
     ja: "基本子音の名前には、開く音と閉じる音の両方が含まれています。",
     es: "Los nombres de las consonantes básicas incluyen sus sonidos de apertura y de cierre.",
     zh: "基本辅音的名称包含它们的起始音和收尾音。",
@@ -151,7 +151,7 @@ Object.assign(HundliTranslationData, {
     },
   "Three primitive opening sounds and four basic vowels closed by ㅁ populate some basic syllables.":
     {
-      ko: "세 가지 바탕 여는 소리와 네 가지 기본 모음이 ㅁ으로 닫혀 일부 기본 음절을 이룹니다.",
+      ko: "세 가지 바탕 여는 소리와 네 가지 기본 홀소리가 ㅁ으로 닫혀 일부 기본 음절을 이룹니다.",
       ja: "3つの原始の開く音と4つの基本母音がㅁで閉じて、一部の基本音節を作ります。",
       es: "Tres sonidos de apertura primitivos y cuatro vocales básicas cerradas por ㅁ forman algunas sílabas básicas.",
       zh: "三个原始起始音和四个基本元音，以 ㅁ 收尾，构成一些基本音节。",
@@ -163,7 +163,7 @@ Object.assign(HundliTranslationData, {
     },
   "Three primitive opening sounds and four basic vowels closed by ㅅ populate other basic syllables.":
     {
-      ko: "세 가지 바탕 여는 소리와 네 가지 기본 모음이 ㅅ으로 닫혀 다른 기본 음절을 이룹니다.",
+      ko: "세 가지 바탕 여는 소리와 네 가지 기본 홀소리가 ㅅ으로 닫혀 다른 기본 음절을 이룹니다.",
       ja: "3つの原始の開く音と4つの基本母音がㅅで閉じて、別の基本音節を作ります。",
       es: "Tres sonidos de apertura primitivos y cuatro vocales básicas cerradas por ㅅ forman otras sílabas básicas.",
       zh: "三个原始起始音和四个基本元音，以 ㅅ 收尾，构成另一些基本音节。",
@@ -197,7 +197,7 @@ Object.assign(HundliTranslationData, {
   },
   "Use this after learning the basic vowels and consonants. Read each block as one syllable, then join the blocks from left to right. The notes below split words into syllables; they are not a complete pronunciation guide.":
     {
-      ko: "기본 모음과 자음을 배운 뒤에 사용하세요. 각 블록을 한 음절로 읽고, 블록을 왼쪽에서 오른쪽으로 이어 읽으세요. 아래 설명은 단어를 음절로 나눈 것으로, 완전한 발음 안내가 아닙니다.",
+      ko: "기본 홀소리와 닿소리를 배운 뒤에 사용하세요. 각 블록을 한 음절로 읽고, 블록을 왼쪽에서 오른쪽으로 이어 읽으세요. 아래 설명은 단어를 음절로 나눈 것으로, 완전한 발음 안내가 아닙니다.",
       ja: "基本母音と子音を学んだ後に使ってください。各ブロックを1音節として読み、ブロックを左から右へつなげて読みましょう。下の説明は単語を音節に分けたもので、完全な発音ガイドではありません。",
       es: "Úsalo después de aprender las vocales y las consonantes básicas. Lee cada bloque como una sílaba y luego une los bloques de izquierda a derecha. Las notas de abajo dividen las palabras en sílabas; no son una guía completa de pronunciación.",
       zh: "学完基本元音和辅音后再使用这里。把每个字块读作一个音节，然后从左到右连读。下面的注释把词语拆成音节；它们不是完整的发音指南。",
@@ -233,7 +233,7 @@ Object.assign(HundliTranslationData, {
     },
   "Homogeneous digraphs represent all tensed consonants by putting their base letters side by side. In contrast to a lax sound, its tensed sound is a sound with a high tone made by increasing glottal tension at any time of pronunciation process. For example, ㄲ denotes the tensed sound of ㄱ, i.e., [ˀk].":
     {
-      ko: "동형 이중자는 기본 글자를 나란히 놓아 모든 된소리 자음을 나타냅니다. 예사소리와 달리 된소리는 발음 과정의 어느 때든 성문 긴장을 높여 내는 높은 음높이의 소리입니다. 예를 들어 ㄲ은 ㄱ의 된소리, 즉 [ˀk]를 나타냅니다.",
+      ko: "동형 이중자는 기본 글자를 나란히 놓아 모든 된소리를 나타냅니다. 예사소리와 달리 된소리는 발음 과정의 어느 때든 성문 긴장을 높여 내는 높은 음높이의 소리입니다. 예를 들어 ㄲ은 ㄱ의 된소리, 즉 [ˀk]를 나타냅니다.",
       ja: "同形二重字は、基本文字を並べて置くことで、すべての濃音子音を表します。平音と違い、濃音は発音過程のどの時点でも声門の緊張を高めて出す高いピッチの音です。たとえばㄲはㄱの濃音、すなわち[ˀk]を表します。",
       es: "Los dígrafos homogéneos representan todas las consonantes tensas poniendo sus letras base una al lado de la otra. A diferencia de un sonido laxo, su sonido tenso es un sonido de tono alto que se produce aumentando la tensión glotal en cualquier momento del proceso de pronunciación. Por ejemplo, ㄲ denota el sonido tenso de ㄱ, es decir, [ˀk].",
       zh: "同形双字母通过把基础字母并排放置来表示所有紧音辅音。与松音相比，紧音是在发音过程的任何阶段通过增加声门紧张而发出的高调声音。例如，ㄲ 表示 ㄱ 的紧音，即 [ˀk]。",
@@ -245,7 +245,7 @@ Object.assign(HundliTranslationData, {
     },
   "Phonetically, complex consonants are not allowed in the Korean language. Some inhomogeneous consonant digraphs are placed at the closing position for the morphophonemic orthography.":
     {
-      ko: "음성학적으로 한국어에서는 복합 자음이 허용되지 않습니다. 일부 이형 자음 이중자는 형태음소적 맞춤법을 위해 닫는 위치에 놓입니다.",
+      ko: "음성학적으로 한국어에서는 복합 닿소리가 허용되지 않습니다. 일부 이형 닿소리 이중자는 형태음소적 맞춤법을 위해 닫는 위치에 놓입니다.",
       ja: "音声学的には、韓国語では複合子音は許されません。一部の異形子音二重字は、形態音韻的な正書法のために閉じる位置に置かれます。",
       es: "Fonéticamente, las consonantes complejas no están permitidas en coreano. Algunos dígrafos consonánticos heterogéneos se colocan en la posición de cierre para la ortografía morfofonémica.",
       zh: "从语音上看，韩语不允许复合辅音。一些异形辅音双字母放在收尾位置，是为了形态音位正字法。",
@@ -257,7 +257,7 @@ Object.assign(HundliTranslationData, {
     },
   "A composite vowel forms a big vowel as its sound forms a complex vowel in vowel harmony, i.e., a leading heavy fat vowel followed by its adjacent light tall vowel. For example, ㅘ for [wɑ], a composite of ㅗ and ㅏ, is pronounced by releasing pursed lips for ㅗ quickly and opening the mouth for ㅏ as their articulations are close enough to have the same phonetic flow. Thus pronunciation efficiency and articulation economy explain the vowel harmony in labial and palatal on-glides to reduce articulatory movements.":
     {
-      ko: "합성 모음은 그 소리가 모음 조화에서 복합 모음을 이루면서 큰 모음을 만듭니다. 즉, 앞의 무겁고 뚱뚱한 모음 뒤에 그와 인접한 가벼운 키 큰 모음이 이어집니다. 예를 들어 ㅗ와 ㅏ의 합성인 ㅘ는 [wɑ]를 나타내며, ㅗ를 위해 오므린 입술을 빠르게 풀고 ㅏ를 위해 입을 벌려 발음합니다. 두 조음이 충분히 가까워 같은 음성 흐름을 이루기 때문입니다. 따라서 발음 효율과 조음 경제성은 입술과 입천장에서 시작되는 활음의 모음 조화를 설명하여 조음 움직임을 줄입니다.",
+      ko: "합성 홀소리는 그 소리가 홀소리 조화에서 복합 홀소리를 이루면서 큰 홀소리를 만듭니다. 즉, 앞의 무겁고 뚱뚱한 홀소리 뒤에 그와 인접한 가벼운 키 큰 홀소리가 이어집니다. 예를 들어 ㅗ와 ㅏ의 합성인 ㅘ는 [wɑ]를 나타내며, ㅗ를 위해 오므린 입술을 빠르게 풀고 ㅏ를 위해 입을 벌려 발음합니다. 두 조음이 충분히 가까워 같은 음성 흐름을 이루기 때문입니다. 따라서 발음 효율과 조음 경제성은 입술과 입천장에서 시작되는 활음의 홀소리 조화를 설명하여 조음 움직임을 줄입니다.",
       ja: "合成母音は、その音が母音調和の中で複合母音をなすことで、大きな母音を作ります。すなわち、先行する重く太い母音の後に、隣接する軽く背の高い母音が続きます。たとえばㅗとㅏの合成であるㅘは[wɑ]を表し、ㅗのためにすぼめた唇を素早く開き、ㅏのために口を開いて発音します。2つの調音が十分に近く、同じ音声の流れをなすからです。したがって、発音の効率と調音の経済性が、唇と口蓋の入り滑音における母音調和を説明し、調音運動を減らします。",
       es: "Una vocal compuesta forma una vocal grande, ya que su sonido forma una vocal compleja en armonía vocálica, es decir, una vocal pesada y gruesa inicial seguida de su vocal ligera y alta adyacente. Por ejemplo, ㅘ para [wɑ], compuesta de ㅗ y ㅏ, se pronuncia soltando rápidamente los labios redondeados de ㅗ y abriendo la boca para ㅏ, ya que sus articulaciones están lo bastante cerca como para tener el mismo flujo fonético. Así, la eficiencia de pronunciación y la economía articulatoria explican la armonía vocálica en las semivocales labiales y palatales en posición inicial, para reducir los movimientos articulatorios.",
       zh: "复合元音形成一个大元音，因为它的发音在元音和谐中形成复合元音，即一个在前的重而胖的元音，后跟相邻的轻而高的元音。例如，表示 [wɑ] 的 ㅘ 是 ㅗ 和 ㅏ 的复合体，发音时迅速松开为 ㅗ 噘起的嘴唇，并张开嘴发 ㅏ，因为它们的发音动作足够接近，可以形成同一语音流。因此，发音效率和发音经济性解释了唇音和腭音前滑音中的元音和谐，以减少发音动作。",
@@ -268,7 +268,7 @@ Object.assign(HundliTranslationData, {
       ar: "يُكوّن الحرف المتحرك المركب حرفًا متحركًا كبيرًا إذ يُكوّن صوته حرفًا متحركًا معقدًا في تناغم الحروف المتحركة، أي حرف متحرك ثقيل ممتلئ متقدم يتبعه حرف متحرك خفيف طويل مجاور. على سبيل المثال، ㅘ لـ [wɑ]، وهو مركب من ㅗ و ㅏ، يُنطق بتحرير الشفتين المضمومتين لـ ㅗ بسرعة وفتح الفم لـ ㅏ إذ إن نطقيهما قريبان بما يكفي ليكون لهما التدفق الصوتي نفسه. وهكذا تفسر كفاءة النطق واقتصاد النطق تناغم الحروف المتحركة في الانزلاقات الشفوية والحنكية السابقة لتقليل حركات النطق.",
     },
   "Composite vowels of pre-iotized vowels became obsolete.": {
-    ko: "전요타화 모음으로 이루어진 합성 모음은 쓰이지 않게 되었습니다.",
+    ko: "전요타화 홀소리로 이루어진 합성 홀소리는 쓰이지 않게 되었습니다.",
     ja: "前イオタ化母音からなる合成母音は使われなくなりました。",
     es: "Las vocales compuestas formadas por vocales preiotizadas quedaron obsoletas.",
     zh: "前腭化元音的复合元音已经过时。",
@@ -279,7 +279,7 @@ Object.assign(HundliTranslationData, {
     ar: "أصبحت الحروف المتحركة المركبة من الحروف المتحركة قبل اليائية مهجورة.",
   },
   "Composite vowels of simple vowels are effective.": {
-    ko: "단순 모음으로 이루어진 합성 모음은 실제로 쓰입니다.",
+    ko: "단순 홀소리로 이루어진 합성 홀소리는 실제로 쓰입니다.",
     ja: "単純母音からなる合成母音は実際に使われます。",
     es: "Las vocales compuestas formadas por vocales simples son efectivas.",
     zh: "简单元音的复合元音是有效的。",
@@ -291,7 +291,7 @@ Object.assign(HundliTranslationData, {
   },
   "Reverse articulation of an opening sound, if possible, defines the closing sound whose letter reuses the opening letter. Not all closing consonants of the homorganic derivatives are phonetically distinguishable but they are refreshingly principled. First, closing articulations of the aspirated nasal consonants (ㅍ, ㅌ, and ㅋ) diminish their phonations quickly and eliminate the distinctive phonetic features from their occlusive ones (ㅂ, ㄷ, and ㄱ). Second, like ㅇ and ㅅ, their closing derivatives behave the same way.":
     {
-      ko: "여는 소리의 조음을 거꾸로 하면, 가능한 경우, 여는 글자를 다시 사용하는 닫는 소리가 정해집니다. 같은 조음 위치에서 파생된 모든 닫는 자음이 음성학적으로 구별되지는 않지만, 그 원리는 신선할 만큼 분명합니다. 첫째, 유기 비음 자음(ㅍ, ㅌ, ㅋ)의 닫는 조음은 발성을 빠르게 약하게 하여 파열음(ㅂ, ㄷ, ㄱ)과의 구별되는 음성 특징을 없앱니다. 둘째, ㅇ과 ㅅ처럼 그 닫는 파생형도 같은 방식으로 행동합니다.",
+      ko: "여는 소리의 조음을 거꾸로 하면, 가능한 경우, 여는 글자를 다시 사용하는 닫는 소리가 정해집니다. 같은 조음 위치에서 파생된 모든 닫는 닿소리가 음성학적으로 구별되지는 않지만, 그 원리는 신선할 만큼 분명합니다. 첫째, 유기 비음 닿소리(ㅍ, ㅌ, ㅋ)의 닫는 조음은 발성을 빠르게 약하게 하여 파열음(ㅂ, ㄷ, ㄱ)과의 구별되는 음성 특징을 없앱니다. 둘째, ㅇ과 ㅅ처럼 그 닫는 파생형도 같은 방식으로 행동합니다.",
       ja: "開く音の調音を逆にすると、可能な場合、開く文字を再利用する閉じる音が定まります。同じ調音位置から派生した閉じる子音のすべてが音声学的に区別できるわけではありませんが、その原理は爽やかなほど明確です。第一に、有気鼻音子音（ㅍ、ㅌ、ㅋ）の閉じる調音は発声を素早く弱め、閉鎖音（ㅂ、ㄷ、ㄱ）との区別的な音声特徴をなくします。第二に、ㅇとㅅのように、その閉じる派生形も同じように振る舞います。",
       es: "La articulación inversa de un sonido de apertura, si es posible, define el sonido de cierre, cuya letra reutiliza la letra de apertura. No todas las consonantes de cierre de los derivados homorgánicos se distinguen fonéticamente, pero siguen un principio claro y refrescante. Primero, las articulaciones de cierre de las consonantes nasales aspiradas (ㅍ, ㅌ y ㅋ) disminuyen rápidamente su fonación y eliminan los rasgos fonéticos distintivos frente a las oclusivas (ㅂ, ㄷ y ㄱ). Segundo, como ㅇ y ㅅ, sus derivados de cierre se comportan de la misma manera.",
       zh: "如果可能，起始音的反向发音定义收尾音，其字母复用起始字母。并非所有同部位派生收尾辅音在语音上都可区分，但它们清新而有原则。首先，送气鼻音辅音（ㅍ、ㅌ 和 ㅋ）的收尾发音迅速减弱其发声，并消除与塞音（ㅂ、ㄷ 和 ㄱ）的区别性语音特征。其次，像 ㅇ 和 ㅅ 一样，它们的收尾派生音行为相同。",
@@ -303,7 +303,7 @@ Object.assign(HundliTranslationData, {
     },
   "The consonant letters of homorganic derivatives add one or two strokes to their base letters depending on their burst strength. By the ternary burst strength, continuant, occlusive and aspirated consonants complete their trilateral airstreams. For example, ㄷ for [d] and ㅌ for [t] add a horizontal stroke for a stronger burst to ㄴ for [n] and ㄷ for [d], respectively. Remarkably, ㅂ breaks a stroke into two pieces and puts them on top of ㅁ like the horns creatively. ㅍ also breaks two strokes into twos and puts them beside ㅁ like a double wing.":
     {
-      ko: "같은 조음 위치에서 파생된 자음 글자는 터짐의 세기에 따라 기본 글자에 한 획이나 두 획을 더합니다. 터짐 세기의 삼단계에 따라 지속음, 파열음, 유기음이 삼자 기류 체계를 완성합니다. 예를 들어 [d]를 나타내는 ㄷ과 [t]를 나타내는 ㅌ은 각각 [n]을 나타내는 ㄴ과 [d]를 나타내는 ㄷ에 더 강한 터짐을 위해 가로획을 더합니다. 놀랍게도 ㅂ은 한 획을 두 조각으로 나누어 뿔처럼 창의적으로 ㅁ 위에 얹습니다. ㅍ도 두 획을 각각 둘로 나누어 겹날개처럼 ㅁ 옆에 둡니다.",
+      ko: "같은 조음 위치에서 파생된 닿소리 글자는 터짐의 세기에 따라 기본 글자에 한 획이나 두 획을 더합니다. 터짐 세기의 삼단계에 따라 지속음, 파열음, 유기음이 삼자 기류 체계를 완성합니다. 예를 들어 [d]를 나타내는 ㄷ과 [t]를 나타내는 ㅌ은 각각 [n]을 나타내는 ㄴ과 [d]를 나타내는 ㄷ에 더 강한 터짐을 위해 가로획을 더합니다. 놀랍게도 ㅂ은 한 획을 두 조각으로 나누어 뿔처럼 창의적으로 ㅁ 위에 얹습니다. ㅍ도 두 획을 각각 둘로 나누어 겹날개처럼 ㅁ 옆에 둡니다.",
       ja: "同じ調音位置から派生した子音文字は、破裂の強さに応じて基本文字に1画または2画を加えます。破裂の強さの3段階により、継続音、閉鎖音、有気音が三方向の気流体系を完成させます。たとえば[d]を表すㄷと[t]を表すㅌは、それぞれ[n]を表すㄴと[d]を表すㄷに、より強い破裂のために横画を加えます。驚くべきことに、ㅂは1画を2つに割り、角のように創意工夫してㅁの上に置きます。ㅍも2画をそれぞれ2つに割り、二重の翼のようにㅁのそばに置きます。",
       es: "Las letras consonánticas de los derivados homorgánicos añaden uno o dos trazos a sus letras base según la fuerza de su explosión. Mediante la triple fuerza de explosión, las consonantes continuas, oclusivas y aspiradas completan sus tres corrientes de aire. Por ejemplo, ㄷ para [d] y ㅌ para [t] añaden un trazo horizontal, para una explosión más fuerte, a ㄴ para [n] y ㄷ para [d], respectivamente. Llama la atención que ㅂ divide un trazo en dos partes y las coloca sobre ㅁ, como cuernos, de forma creativa. ㅍ también divide dos trazos en dos cada uno y los coloca junto a ㅁ, como una doble ala.",
       zh: "同部位派生辅音字母根据其爆破强度，在基础字母上加一笔或两笔。通过三级爆破强度，持续音、塞音和送气音构成三方气流。例如，表示 [d] 的 ㄷ 和表示 [t] 的 ㅌ，分别在表示 [n] 的 ㄴ 和表示 [d] 的 ㄷ 上加一横，以获得更强的爆破。值得注意的是，ㅂ 把一笔断成两段，放在 ㅁ 上方，像角一样富有创意。ㅍ 也把两笔断成两段，放在 ㅁ 两侧，像双翼一样。",
@@ -315,7 +315,7 @@ Object.assign(HundliTranslationData, {
     },
   "The derived vowel letters add a dot or a vertical line to their base letters. There are two types of iotation depending on the occurrence of ㅣ: pre-iotation (pre-occurrence of the sound ㅣ) and post-iotation (post-occurrence of the letter ㅣ).":
     {
-      ko: "파생 모음 글자는 기본 글자에 점이나 세로선을 더합니다. ㅣ의 발생에 따라 두 가지 요타화가 있습니다: 전요타화(ㅣ 소리가 앞에 옴)와 후요타화(ㅣ 글자가 뒤에 옴)입니다.",
+      ko: "덧니소리 글자는 기본 글자에 점이나 세로선을 더합니다. ㅣ의 발생에 따라 두 가지 요타화가 있습니다: 전요타화(ㅣ 소리가 앞에 옴)와 후요타화(ㅣ 글자가 뒤에 옴)입니다.",
       ja: "派生母音文字は、基本文字に点または縦線を加えます。ㅣの現れ方により、2種類のイオタ化があります：前イオタ化（ㅣの音が前に来る）と後イオタ化（ㅣの文字が後に来る）です。",
       es: "Las letras vocálicas derivadas añaden un punto o una línea vertical a sus letras base. Hay dos tipos de iotización según la aparición de ㅣ: preiotización (aparición previa del sonido ㅣ) y postiotización (aparición posterior de la letra ㅣ).",
       zh: "派生元音字母在基础字母上加一个点或一竖线。根据 ㅣ 出现的位置，有两种腭化类型：前腭化（ㅣ 音在前出现）和后腭化（ㅣ 字母在后出现）。",
@@ -327,7 +327,7 @@ Object.assign(HundliTranslationData, {
     },
   "The pre-iotized vowels of simple vowels are their palatal on-glides with [j], whose letters are denoted by adding a dot beside the existing dot of their base letters. For example, ㅑ for [jɑ] and ㅕ for [jə] are the pre-iotized versions of ㅏ and ㅓ, respectively.":
     {
-      ko: "단순 모음의 전요타화 모음은 [j]가 있는 입천장 활음으로 시작하며, 그 글자는 기본 글자의 기존 점 옆에 점을 하나 더해 나타냅니다. 예를 들어 [jɑ]를 나타내는 ㅑ와 [jə]를 나타내는 ㅕ는 각각 ㅏ와 ㅓ의 전요타화 형태입니다.",
+      ko: "단순 홀소리의 전요타화 홀소리는 [j]가 있는 입천장 활음으로 시작하며, 그 글자는 기본 글자의 기존 점 옆에 점을 하나 더해 나타냅니다. 예를 들어 [jɑ]를 나타내는 ㅑ와 [jə]를 나타내는 ㅕ는 각각 ㅏ와 ㅓ의 전요타화 형태입니다.",
       ja: "単純母音の前イオタ化母音は、[j]を伴う口蓋の入り滑音であり、その文字は基本文字の既存の点のそばに点を1つ加えて表します。たとえば[jɑ]を表すㅑと[jə]を表すㅕは、それぞれㅏとㅓの前イオタ化形です。",
       es: "Las vocales preiotizadas de las vocales simples son sus semivocales palatales en posición inicial con [j], cuyas letras se forman añadiendo un punto junto al punto ya existente de sus letras base. Por ejemplo, ㅑ para [jɑ] y ㅕ para [jə] son las versiones preiotizadas de ㅏ y ㅓ, respectivamente.",
       zh: "简单元音的前腭化元音是带 [j] 的腭前滑音，其字母是在基础字母已有的点旁再加一个点。例如，表示 [jɑ] 的 ㅑ 和表示 [jə] 的 ㅕ 分别是 ㅏ 和 ㅓ 的前腭化形式。",
@@ -339,7 +339,7 @@ Object.assign(HundliTranslationData, {
     },
   "The raised tongue back modulates all pictographic vowels except ㅣ into their post-iotized vowels, whose letters are denoted by adding ㅣ to the right of their base letters. For example, ㅐ for [æ] and ㅔ for [e] are the post-iotized vowels of [ɑ] and [ə], respectively.":
     {
-      ko: "올린 혀 뒷부분은 ㅣ를 제외한 모든 상형 모음을 후요타화 모음으로 바꾸며, 그 글자는 기본 글자 오른쪽에 ㅣ를 더해 나타냅니다. 예를 들어 [æ]를 나타내는 ㅐ와 [e]를 나타내는 ㅔ는 각각 [ɑ]와 [ə]의 후요타화 모음입니다.",
+      ko: "올린 혀 뒷부분은 ㅣ를 제외한 모든 상형 홀소리를 후요타화 홀소리로 바꾸며, 그 글자는 기본 글자 오른쪽에 ㅣ를 더해 나타냅니다. 예를 들어 [æ]를 나타내는 ㅐ와 [e]를 나타내는 ㅔ는 각각 [ɑ]와 [ə]의 후요타화 홀소리입니다.",
       ja: "上げた舌の後ろは、ㅣを除くすべての象形母音を後イオタ化母音に変え、その文字は基本文字の右にㅣを加えて表します。たとえば[æ]を表すㅐと[e]を表すㅔは、それぞれ[ɑ]と[ə]の後イオタ化母音です。",
       es: "La parte posterior elevada de la lengua convierte todas las vocales pictográficas, excepto ㅣ, en sus vocales postiotizadas, cuyas letras se forman añadiendo ㅣ a la derecha de sus letras base. Por ejemplo, ㅐ para [æ] y ㅔ para [e] son las vocales postiotizadas de [ɑ] y [ə], respectivamente.",
       zh: "抬起的舌根把除 ㅣ 外的所有象形元音调制为其后腭化元音，其字母是在基础字母右侧加 ㅣ。例如，表示 [æ] 的 ㅐ 和表示 [e] 的 ㅔ 分别是 [ɑ] 和 [ə] 的后腭化元音。",
@@ -351,7 +351,7 @@ Object.assign(HundliTranslationData, {
     },
   "A consonant pictograph (ㅇ) bears a derivative letter (ㆆ) by adding a stroke on it and a composite consonant letter combines two graphemes (ㆀ). For example, ㅎ denotes the second derivative of ㅇ by the burst strength and the homogeneous digraph of a lax sound denotes its tensed sound.":
     {
-      ko: "자음 상형 문자(ㅇ)는 획을 더해 파생 글자(ㆆ)를 만들고, 합성 자음 글자는 두 문자소(ㆀ)를 결합합니다. 예를 들어 ㅎ은 터짐 세기에 따른 ㅇ의 두 번째 파생형을 나타내고, 예사소리의 동형 이중자는 그 된소리를 나타냅니다.",
+      ko: "닿소리 상형 문자(ㅇ)는 획을 더해 파생 글자(ㆆ)를 만들고, 합성 닿소리 글자는 두 문자소(ㆀ)를 결합합니다. 예를 들어 ㅎ은 터짐 세기에 따른 ㅇ의 두 번째 파생형을 나타내고, 예사소리의 동형 이중자는 그 된소리를 나타냅니다.",
       ja: "子音の象形文字（ㅇ）は、画を加えて派生文字（ㆆ）を作り、合成子音文字は2つの書記素（ㆀ）を組み合わせます。たとえばㅎは破裂の強さによるㅇの第2派生形を表し、平音の同形二重字はその濃音を表します。",
       es: "Un pictograma consonántico (ㅇ) da lugar a una letra derivada (ㆆ) añadiéndole un trazo, y una letra consonántica compuesta combina dos grafemas (ㆀ). Por ejemplo, ㅎ denota el segundo derivado de ㅇ según la fuerza de explosión, y el dígrafo homogéneo de un sonido laxo denota su sonido tenso.",
       zh: "辅音象形图（ㅇ）通过加一笔形成派生字母（ㆆ），复合辅音字母结合两个字素（ㆀ）。例如，ㅎ 表示 ㅇ 按爆破强度的第二个派生音，松音的同形双字母表示其紧音。",
@@ -363,7 +363,7 @@ Object.assign(HundliTranslationData, {
     },
   "A vowel pictograph (⚫) bears a derived vowel letter by adding a dot or vertical line (ㆎ) to it and a composite vowel letter combines two graphemes (●●). Note that as a graphic syllable for /i/ reminds us of the derived vowel. The dot and vertical line in remind us the letter designs for pre-iotized and post-iotized vowels, respectively.":
     {
-      ko: "모음 상형 문자(⚫)는 점이나 세로선(ㆎ)을 더해 파생 모음 글자를 만들고, 합성 모음 글자는 두 문자소(●●)를 결합합니다. /i/를 나타내는 문자 음절이 파생 모음을 떠올리게 한다는 점에 주목하세요. 점과 세로선은 각각 전요타화 모음과 후요타화 모음의 글자 디자인을 떠올리게 합니다.",
+      ko: "홀소리 상형 문자(⚫)는 점이나 세로선(ㆎ)을 더해 덧니소리 글자를 만들고, 합성 홀소리 글자는 두 문자소(●●)를 결합합니다. /i/를 나타내는 문자 음절이 덧니소리를 떠올리게 한다는 점에 주목하세요. 점과 세로선은 각각 전요타화 홀소리와 후요타화 홀소리의 글자 디자인을 떠올리게 합니다.",
       ja: "母音の象形文字（⚫）は、点または縦線（ㆎ）を加えて派生母音文字を作り、合成母音文字は2つの書記素（●●）を組み合わせます。/i/を表す文字音節が派生母音を思い出させることに注目しましょう。点と縦線は、それぞれ前イオタ化母音と後イオタ化母音の文字デザインを思い出させます。",
       es: "Un pictograma vocálico (⚫) da lugar a una letra vocálica derivada añadiéndole un punto o una línea vertical (ㆎ), y una letra vocálica compuesta combina dos grafemas (●●). Observa que, como sílaba gráfica para /i/, nos recuerda la vocal derivada. El punto y la línea vertical nos recuerdan los diseños de letras para las vocales preiotizadas y postiotizadas, respectivamente.",
       zh: "元音象形图（⚫）通过加一个点或竖线（ㆎ）形成派生元音字母，复合元音字母结合两个字素（●●）。注意，表示 /i/ 的图形音节提醒我们派生元音。中的点和竖线分别提醒我们前腭化和后腭化元音的字母设计。",
@@ -375,7 +375,7 @@ Object.assign(HundliTranslationData, {
     },
   "Hangul Wing cubistically organizes important letters in compact vowel and consonant tables according to the Hangul formation process. Like a fixed wing, it illustrates three different forms of graphic syllables with its Hangul name at the fuselage and cubistically unfolds the multi-dimensional phoneme spaces on both wings. The vowel table preceding the consonant table emphasizes its significance in a syllable. Letter names remind us their phonetic values and syllabic compositions. Opening and closing sounds are named by open and closed syllables combining them with ㅡ before and after, respectively.":
     {
-      ko: "한글 윙은 한글 형성 과정에 따라 중요한 글자를 간결한 모음표와 자음표에 입체파적으로 정리합니다. 고정 날개처럼, 동체에 한글 이름을 두고 세 가지 서로 다른 문자 음절 형태를 보여 주며 양쪽 날개에 다차원 음소 공간을 입체파적으로 펼칩니다. 자음표보다 앞에 오는 모음표는 음절에서 모음의 중요성을 강조합니다. 글자 이름은 그 음성값과 음절 구성을 떠올리게 합니다. 여는 소리와 닫는 소리는 각각 ㅡ를 뒤와 앞에 결합한 열린 음절과 닫힌 음절로 이름이 붙습니다.",
+      ko: "한글 윙은 한글 형성 과정에 따라 중요한 글자를 간결한 홀소리표와 닿소리표에 입체파적으로 정리합니다. 고정 날개처럼, 동체에 한글 이름을 두고 세 가지 서로 다른 문자 음절 형태를 보여 주며 양쪽 날개에 다차원 음소 공간을 입체파적으로 펼칩니다. 닿소리표보다 앞에 오는 홀소리표는 음절에서 홀소리의 중요성을 강조합니다. 글자 이름은 그 음성값과 음절 구성을 떠올리게 합니다. 여는 소리와 닫는 소리는 각각 ㅡ를 뒤와 앞에 결합한 열린 음절과 닫힌 음절로 이름이 붙습니다.",
       ja: "ハングル・ウィングは、ハングルの形成過程に従って、重要な文字をコンパクトな母音表と子音表にキュビズム的に整理します。固定翼のように、胴体にハングル名を置き、3つの異なる文字音節の形を示し、両翼に多次元の音素空間をキュビズム的に広げます。子音表より前に置かれた母音表は、音節における母音の重要性を強調します。文字名は、その音声値と音節構成を思い出させます。開く音と閉じる音は、それぞれㅡを後と前に組み合わせた開音節と閉音節で名付けられます。",
       es: "Hangul Wing organiza de forma cubista las letras importantes en tablas compactas de vocales y consonantes según el proceso de formación del hangul. Como un ala fija, ilustra tres formas diferentes de sílabas gráficas, con su nombre en hangul en el fuselaje, y despliega de forma cubista los espacios fonémicos multidimensionales en ambas alas. La tabla de vocales, que precede a la de consonantes, destaca su importancia en una sílaba. Los nombres de las letras nos recuerdan sus valores fonéticos y sus composiciones silábicas. Los sonidos de apertura y de cierre se nombran mediante sílabas abiertas y cerradas que los combinan con ㅡ antes y después, respectivamente.",
       zh: "韩文字母之翼以立体主义方式，按照韩文字母的构成过程，把重要字母组织在紧凑的元音和辅音表中。像固定的机翼一样，它以机身处的韩文名称展示三种不同形式的图形音节，并立体地展开两翼上的多维音素空间。元音表在辅音表之前，强调它在音节中的重要性。字母名称提醒我们它们的语音值和音节构成。起始音和收尾音分别通过与 ㅡ 前后组合的开音节和闭音节来命名。",
@@ -469,7 +469,7 @@ Object.assign(HundliTranslationData, {
     },
   "A dot and lines make the vowels. A square, a triangle, and a circle make the consonants. Every syllable below is built from these shapes, in the order opening, lasting, closing.":
     {
-      ko: "점과 선이 모음을 만듭니다. 사각형, 삼각형, 원이 자음을 만듭니다. 아래의 모든 음절은 여는 소리, 이어지는 소리, 닫는 소리의 순서로 이 모양들로 만들어집니다.",
+      ko: "점과 선이 홀소리를 만듭니다. 사각형, 삼각형, 원이 닿소리를 만듭니다. 아래의 모든 음절은 여는 소리, 이어지는 소리, 닫는 소리의 순서로 이 모양들로 만들어집니다.",
       ja: "点と線が母音を作ります。四角形、三角形、円が子音を作ります。下のすべての音節は、開く音、続く音、閉じる音の順に、これらの形で作られます。",
       es: "Un punto y líneas forman las vocales. Un cuadrado, un triángulo y un círculo forman las consonantes. Cada sílaba de abajo se construye con estas formas, en el orden de apertura, duración y cierre.",
       zh: "点和线构成元音。方、三角形和圆构成辅音。下面每个音节都由这些形状按起始、持续、收尾的顺序构成。",
@@ -550,7 +550,7 @@ Object.assign(HundliTranslationData, {
       ar: "ثلاثة أصوات فتح، وثلاثة أصوات استمرار، وثلاثة أصوات إغلاق. انقر واحدًا في كل مرة وراقب الفم واللسان.",
     },
   "Vowel names recall their sounds.": {
-    ko: "모음 이름은 그 소리를 떠올리게 합니다.",
+    ko: "홀소리 이름은 그 소리를 떠올리게 합니다.",
     ja: "母音の名前は、その音を思い出させます。",
     es: "Los nombres de las vocales recuerdan sus sonidos.",
     zh: "元音名称提醒它们的发音。",
@@ -585,7 +585,7 @@ Object.assign(HundliTranslationData, {
   },
   "The Hundli theory and pattern can transform back and forth the trilateral structures between a speech syllable in time and a graphic syllable on paper. The graphic syllable places the opening (onset consonant), lasting (vowel), and closing (final consonant) letters vertically to the top, middle, and bottom of a syllable block, respectively. The opening and lasting letters are essential in a graphic syllable, while only the lasting sound is essential in a speech syllable. An ㅇ is placed in the opening position when no opening consonant is pronounced; the closing position is omitted when there is no final consonant.":
     {
-      ko: "훈들리 이론은 시간 속 음성 음절과 종이 위 글자 음절의 세 단계를 서로 연결합니다. 글자 음절은 초성, 중성, 종성을 각각 위, 가운데, 아래에 놓습니다. 글자 음절에는 초성과 중성이 필요하지만 음성 음절에서는 지속 소리만 필수입니다. 초성 자음이 없으면 ㅇ을 쓰고 받침이 없으면 종성 자리를 비웁니다.",
+      ko: "훈들리 이론은 시간 속 음성 음절과 종이 위 글자 음절의 세 단계를 서로 연결합니다. 글자 음절은 초성, 중성, 종성을 각각 위, 가운데, 아래에 놓습니다. 글자 음절에는 초성과 중성이 필요하지만 음성 음절에서는 지속 소리만 필수입니다. 초성 닿소리가 없으면 ㅇ을 쓰고 받침이 없으면 종성 자리를 비웁니다.",
       ja: "フンドリ理論は、時間の中の音声音節と紙の上の文字音節の三段階を対応させます。文字音節では初声、中声、終声をそれぞれ上、中、下に置きます。文字には初声と中声が必要ですが、音声では持続音だけが必須です。初声子音がなければㅇを置き、終声子音がなければ終声位置を省きます。",
       es: "La teoría Hundli relaciona las tres partes de una sílaba hablada en el tiempo con una sílaba escrita en papel. La escritura coloca el inicio (consonante inicial), la duración (vocal) y el cierre (consonante final) arriba, en medio y abajo. La sílaba escrita necesita inicio y vocal; la hablada solo necesita el sonido sostenido. Se escribe ㅇ cuando no se pronuncia consonante inicial y se omite el cierre si no hay consonante final.",
       zh: "Hundli 理论将时间中的语音音节与纸上的书写音节的三个阶段对应起来。书写音节将声母、元音和韵尾分别放在字块的上、中、下部。书写音节需要声母和元音，语音音节只需要持续音。没有发音的声母时用 ㅇ，沒有韵尾时省略下方位置。",
@@ -597,7 +597,7 @@ Object.assign(HundliTranslationData, {
     },
   "Vowels with ㅡ, ㅣ, or both are placed below, to the right, or in both positions around the opening consonant.":
     {
-      ko: "ㅡ, ㅣ 또는 둘 다 있는 모음은 초성 자음의 아래, 오른쪽 또는 두 위치에 놓입니다.",
+      ko: "ㅡ, ㅣ 또는 둘 다 있는 홀소리는 초성 닿소리의 아래, 오른쪽 또는 두 위치에 놓입니다.",
       ja: "ㅡ、ㅣ、または両方を含む母音は、初声子音の下、右、または両方に置きます。",
       es: "Las vocales con ㅡ, ㅣ o ambas se colocan debajo, a la derecha o en ambas posiciones alrededor de la consonante inicial.",
       zh: "含有 ㅡ、ㅣ 或两者的元音放在声母下方、右侧或两处。",
@@ -609,7 +609,7 @@ Object.assign(HundliTranslationData, {
     },
   "The three primitive vowels correspond to the sounds [ʌ], [ɯ], and [i]. The dot (ㆍ) characterizes the palate in the module’s profile when [ʌ] is produced at a middle jaw height. The horizontal line (ㅡ) characterizes the flat of the tongue when [ɯ] is produced with minimal jaw opening. The vertical line (ㅣ) characterizes the open sides of the raised tongue back when [i] is produced with minimal jaw opening. In the Hundli account, these three forms serve as the basis for diverging, converging, and iotized vowels.":
     {
-      ko: "세 바탕 모음은 [ʌ], [ɯ], [i]에 해당합니다. 점(ㆍ)은 턱을 중간 높이로 열어 [ʌ]를 낼 때의 입천장을 나타냅니다. 가로선(ㅡ)은 턱을 조금 열어 [ɯ]를 낼 때의 평평한 혀를 나타냅니다. 세로선(ㅣ)은 턱을 조금 열어 [i]를 낼 때 올라간 혀 뒤쪽의 열린 양옆을 나타냅니다. 훈들리에서는 이 세 형태를 발산, 수렴, 치음화 모음의 바탕으로 봅니다.",
+      ko: "세 바탕 홀소리는 [ʌ], [ɯ], [i]에 해당합니다. 점(ㆍ)은 턱을 중간 높이로 열어 [ʌ]를 낼 때의 입천장을 나타냅니다. 가로선(ㅡ)은 턱을 조금 열어 [ɯ]를 낼 때의 평평한 혀를 나타냅니다. 세로선(ㅣ)은 턱을 조금 열어 [i]를 낼 때 올라간 혀 뒤쪽의 열린 양옆을 나타냅니다. 훈들리에서는 이 세 형태를 발산, 수렴, 치음화 홀소리의 바탕으로 봅니다.",
       ja: "三つの基本母音は [ʌ]、[ɯ]、[i] に対応します。点(ㆍ)は顎を中ほど開けて [ʌ] を出すときの口蓋を表します。横線(ㅡ)は顎を少し開けて [ɯ] を出すときの平らな舌を表します。縦線(ㅣ)は顎を少し開けて [i] を出すときの上がった舌の奥の両側を表します。フンドリではこの三形を発散、収束、口蓋化母音の基礎とします。",
       es: "Las tres vocales primitivas corresponden a [ʌ], [ɯ] e [i]. El punto (ㆍ) representa el paladar al producir [ʌ] con la mandíbula a media altura. La línea horizontal (ㅡ) representa la lengua plana al producir [ɯ] con poca abertura. La vertical (ㅣ) representa los lados abiertos de la parte posterior elevada de la lengua al producir [i]. En Hundli, estas formas son la base de las vocales divergentes, convergentes y yotizadas.",
       zh: "三个原始元音对应 [ʌ]、[ɯ] 和 [i]。点 (ㆍ) 表示发 [ʌ] 时下颌处于中间高度的上腭。横线 (ㅡ) 表示发 [ɯ] 时下颌微张、舌面平坦。竖线 (ㅣ) 表示发 [i] 时下颌微张、舌后部抬起后的两侧开放。Hundli 将这三种形状视为发散、收敛和腭化元音的基础。",
@@ -621,7 +621,7 @@ Object.assign(HundliTranslationData, {
     },
   "The primitive opening sounds are [ɯ], [m], and [s]. In the module’s model, a circle, square, and triangle characterize the throat, lips, and teeth. Soft airflow from a relaxed larynx produces [ɯ], the reference state where an opening articulation ends. The lips produce [m] as air escapes through them. The teeth and tongue tip produce [s].":
     {
-      ko: "바탕 초성 소리는 [ɯ], [m], [s]입니다. 이 모형에서 원, 사각형, 삼각형은 목, 입술, 이를 나타냅니다. 편안한 후두에서 약하게 흐르는 공기는 초성 조음의 기준인 [ɯ]를 만듭니다. 입술은 [m]을, 이와 혀끝은 [s]를 만듭니다.",
+      ko: "바탕 여는 소리는 [ɯ], [m], [s]입니다. 이 모형에서 원, 사각형, 삼각형은 목, 입술, 이를 나타냅니다. 편안한 후두에서 약하게 흐르는 공기는 초성 조음의 기준인 [ɯ]를 만듭니다. 입술은 [m]을, 이와 혀끝은 [s]를 만듭니다.",
       ja: "基本初声音は [ɯ]、[m]、[s] です。このモデルでは円、四角、三角が喉、唇、歯を表します。緩んだ喉頭からの弱い気流は初声調音の基準となる [ɯ] を作ります。唇が [m] を、歯と舌先が [s] を作ります。",
       es: "Los sonidos iniciales son [ɯ], [m] y [s]. En este modelo, círculo, cuadrado y triángulo representan garganta, labios y dientes. El aire suave de una laringe relajada produce [ɯ], la referencia de la articulación inicial. Los labios producen [m]; los dientes y la punta de la lengua producen [s].",
       zh: "原始起始音为 [ɯ]、[m] 和 [s]。在此模型中，圆、方、三角分别表示喉、唇和牙齿。放松的喉部轻柔气流产生 [ɯ]，作为起始发音的参照。嘴唇产生 [m]，牙齿和舌尖产生 [s]。",
@@ -633,7 +633,7 @@ Object.assign(HundliTranslationData, {
     },
   "A closing sound reverses an opening articulation where possible, reusing its letter. The throat cannot close the vocal tract, so there is no throat closing sound; it serves as the reference state where a closing articulation begins. The lips produce closing [m] while air escapes through the nasal tract. The teeth and tongue tip can close the oral tract to produce closing [s].":
     {
-      ko: "받침 소리는 가능한 경우 초성 조음을 거꾸로 하며 같은 글자를 씁니다. 목은 말길을 닫을 수 없어 목소리에는 받침 형태가 없습니다. 입술은 공기가 코로 빠져나갈 때 받침 [m]을 만들고, 이와 혀끝은 입길을 막아 받침 [s]를 만듭니다.",
+      ko: "닫는 소리는 가능한 경우 초성 조음을 거꾸로 하며 같은 글자를 씁니다. 목은 말길을 닫을 수 없어 목소리에는 받침 형태가 없습니다. 입술은 공기가 코로 빠져나갈 때 받침 [m]을 만들고, 이와 혀끝은 입길을 막아 받침 [s]를 만듭니다.",
       ja: "終声音は可能なら初声の調音を逆に行い、同じ文字を使います。喉は声道を閉じられないため喉の終声音はありません。唇は空気を鼻へ通して終声 [m] を作り、歯と舌先は口の通路を閉じて終声 [s] を作ります。",
       es: "El sonido final invierte cuando es posible la articulación inicial y reutiliza su letra. La garganta no puede cerrar el conducto vocal, por lo que no tiene sonido final. Los labios producen [m] mientras el aire sale por la nariz; los dientes y la punta de la lengua cierran el paso oral para producir [s].",
       zh: "收尾音尽可能逆转起始发音并沿用其字母。喉部不能关闭声道，因此没有喉部收尾音。嘴唇产生 [m] 时气流从鼻腔排出；牙齿和舌尖闭合口腔通道产生 [s]。",
@@ -645,7 +645,7 @@ Object.assign(HundliTranslationData, {
     },
   "Open syllables combine an opening sound with a vowel. Closed syllables add a closing sound below the vowel. The module’s tables show combinations using the primitive sets.":
     {
-      ko: "열린 음절은 초성 소리와 모음을 합칩니다. 닫힌 음절은 모음 아래에 받침을 더합니다. 표에서 바탕 글자의 조합을 살펴보세요.",
+      ko: "열린 음절은 여는 소리와 홀소리를 합칩니다. 닫힌 음절은 홀소리 아래에 받침을 더합니다. 표에서 바탕 글자의 조합을 살펴보세요.",
       ja: "開音節は初声音と母音を合わせます。閉音節は母音の下に終声音を加えます。表で基本字母の組み合わせを見ましょう。",
       es: "Las sílabas abiertas combinan un sonido inicial con una vocal. Las cerradas añaden un sonido final debajo de la vocal. Las tablas muestran combinaciones de los elementos primitivos.",
       zh: "开音节将起始音与元音结合。闭音节在元音下方添加收尾音。表格展示原始字母的组合。",
@@ -657,7 +657,7 @@ Object.assign(HundliTranslationData, {
     },
   "The vowel names recall their speech sounds. The consonant names include their opening and closing sounds.":
     {
-      ko: "모음 이름은 모음 소리를 떠올리게 합니다. 자음 이름에는 초성과 받침 소리가 들어 있습니다.",
+      ko: "홀소리 이름은 그 소리를 떠올리게 합니다. 닿소리 이름에는 초성과 닫는 소리가 들어 있습니다.",
       ja: "母音の名前は母音の音を思い出させます。子音の名前には初声と終声の音が含まれます。",
       es: "Los nombres de las vocales recuerdan sus sonidos. Los nombres de las consonantes incluyen sus sonidos iniciales y finales.",
       zh: "元音名称让人想起其发音。辅音名称包含起始音和收尾音。",
@@ -698,10 +698,10 @@ Object.assign(HundliTranslationData, {
     ko: ", 받침 ㄴ은 아래에 놓입니다.",
   },
   "= ㅎ + ㅏ + ㄴ (opening consonant + vowel + final consonant, called": {
-    ko: "= ㅎ + ㅏ + ㄴ (초성 자음 + 모음 + 받침, 즉",
+    ko: "= ㅎ + ㅏ + ㄴ (초성 닿소리 + 홀소리 + 받침, 즉",
   },
   "A composite vowel forms a big vowel as its sound forms a complex vowel.": {
-    ko: "겹모음은 모음 조화에 따라 복합적인 소리를 이루는 큰 모음입니다.",
+    ko: "겹홀소리는 홀소리 조화에 따라 복합적인 소리를 이루는 큰 홀소리입니다.",
     ja: "合成母音は、複合的な音を一つの大きな母音にまとめます。",
     es: "Una vocal compuesta reúne un sonido complejo en una vocal amplia.",
     zh: "复合元音将复杂的语音组合成一个较大的元音。",
@@ -712,7 +712,7 @@ Object.assign(HundliTranslationData, {
     ar: "يجمع الصائت المركب صوتًا معقدًا في صائت واحد كبير.",
   },
   "All tensed consonants put their base letters side by side.": {
-    ko: "모든 된소리 자음은 기본 글자를 나란히 놓습니다.",
+    ko: "모든 된소리는 기본 글자를 나란히 놓습니다.",
     ja: "すべての濃音子音は基本文字を横に並べます。",
     es: "Todas las consonantes tensas colocan sus letras base una al lado de la otra.",
     zh: "所有紧音辅音都将基本字母并排放置。",
@@ -727,7 +727,7 @@ Object.assign(HundliTranslationData, {
   },
   "Cooing vowel letters outline their emotional directions with a dot and line.":
     {
-      ko: "울리는 모음 글자는 점과 선으로 소리의 방향을 나타냅니다.",
+      ko: "울리는 홀소리 글자는 점과 선으로 소리의 방향을 나타냅니다.",
       ja: "響く母音の文字は、点と線で音の方向を表します。",
       es: "Las letras de las vocales resonantes muestran la dirección del sonido con un punto y una línea.",
       zh: "响亮的元音字母用点和线表示声音的方向。",
@@ -742,7 +742,7 @@ Object.assign(HundliTranslationData, {
   },
   "Derivative consonants with stronger airflow add one or two strokes to thier base letters.":
     {
-      ko: "공기 흐름이 강한 파생 자음은 기본 글자에 한두 획을 더합니다.",
+      ko: "공기 흐름이 강한 파생 닿소리는 기본 글자에 한두 획을 더합니다.",
       ja: "息の流れが強い派生子音は、基本文字に一画か二画を加えます。",
       es: "Las consonantes derivadas con mayor flujo de aire añaden uno o dos trazos a sus letras base.",
       zh: "气流较强的派生辅音在基本字母上增加一两笔。",
@@ -754,7 +754,7 @@ Object.assign(HundliTranslationData, {
     },
   "Hangul Wing cubistically organizes simple letters in vowel and consonant tables.":
     {
-      ko: "한글 날개는 기본 글자를 모음과 자음 표에 기하학적으로 정리합니다.",
+      ko: "한글 날개는 기본 글자를 홀소리와 닿소리 표에 기하학적으로 정리합니다.",
       ja: "ハングルの翼は基本文字を母音と子音の表に幾何学的に整理します。",
       es: "El Ala del Hangul organiza geométricamente las letras simples en tablas de vocales y consonantes.",
       zh: "韩文字母翼将简单字母按几何方式整理在元音和辅音表中。",
@@ -806,7 +806,7 @@ Object.assign(HundliTranslationData, {
   },
   "The derived vowels with the tongue back raised add a dot or a vertical line to their base letters.":
     {
-      ko: "혀 뒤가 올라가는 파생 모음은 기본 글자에 점이나 세로선을 더합니다.",
+      ko: "혀 뒤가 올라가는 덧니소리는 기본 글자에 점이나 세로선을 더합니다.",
       ja: "舌の奥を上げる派生母音は、基本文字に点や縦線を加えます。",
       es: "Las vocales derivadas con la parte posterior de la lengua elevada añaden un punto o una línea vertical a sus letras base.",
       zh: "舌后部抬起的派生元音在基本字母上添加一个点或一条竖线。",
@@ -830,7 +830,7 @@ Object.assign(HundliTranslationData, {
     },
   "Tongue consonant letters outline the tongue shapes when making their sounds.":
     {
-      ko: "혀 자음 글자는 소리를 낼 때의 혀 모양을 나타냅니다.",
+      ko: "혀 닿소리 글자는 소리를 낼 때의 혀 모양을 나타냅니다.",
       ja: "舌の子音の文字は、発音するときの舌の形を表します。",
       es: "Las letras de las consonantes linguales muestran la forma de la lengua al producir sus sonidos.",
       zh: "舌音辅音字母描绘发音时舌头的形状。",

@@ -1,6 +1,6 @@
 Object.assign(HundliTranslationData, {
   "BASIC CONSONANTS": {
-    ko: "기본 자음",
+    ko: "기본 닿소리",
     ja: "基本子音",
     es: "Consonantes básicas",
     zh: "基本辅音",
@@ -33,7 +33,7 @@ Object.assign(HundliTranslationData, {
     ar: "اقرأ كتلة مقطع",
   },
   "TENSE CONSONANTS": {
-    ko: "된소리 자음",
+    ko: "된소리",
     ja: "濃音の子音",
     es: "Consonantes tensas",
     zh: "紧音辅音",
@@ -44,7 +44,7 @@ Object.assign(HundliTranslationData, {
     ar: "الحروف الساكنة المشددة",
   },
   "DERIVED CONSONANTS": {
-    ko: "파생 자음",
+    ko: "파생 닿소리",
     ja: "派生子音",
     es: "Consonantes derivadas",
     zh: "派生辅音",
@@ -187,7 +187,7 @@ Object.assign(HundliTranslationData, {
     ar: "تكوين الحروف والأصوات",
   },
   "Primitive opening sounds": {
-    ko: "바탕 초성 소리",
+    ko: "바탕 여는 소리",
     ja: "基本初声音",
     es: "Sonidos iniciales primitivos",
     zh: "原始起始音",
@@ -198,7 +198,7 @@ Object.assign(HundliTranslationData, {
     ar: "الأصوات الافتتاحية الأولية",
   },
   "Primitive closing sounds": {
-    ko: "바탕 받침 소리",
+    ko: "바탕 닫는 소리",
     ja: "基本終声音",
     es: "Sonidos finales primitivos",
     zh: "原始收尾音",
@@ -259,7 +259,7 @@ Object.assign(HundliTranslationData, {
     ar: "المقاطع الأساسية المغلقة",
   },
   "Basic Consonants": {
-    ko: "기본 자음",
+    ko: "기본 닿소리",
   },
   "Basic Open Syllables": {
     ko: "기본 열린 음절",
@@ -273,10 +273,10 @@ Object.assign(HundliTranslationData, {
     ar: "المقاطع الأساسية المفتوحة",
   },
   "Basic consonants": {
-    ko: "기본 자음",
+    ko: "기본 닿소리",
   },
   "CLOSING SOUNDS": {
-    ko: "받침 소리",
+    ko: "닫는 소리",
     ja: "閉じる音",
     es: "Sonidos de cierre",
     zh: "收尾音",
@@ -287,7 +287,7 @@ Object.assign(HundliTranslationData, {
     ar: "أصوات الإغلاق",
   },
   "CONSONANT WING": {
-    ko: "자음 날개",
+    ko: "닿소리 날개",
     ja: "子音の翼",
     es: "Ala de consonantes",
     zh: "辅音翼",
@@ -312,7 +312,7 @@ Object.assign(HundliTranslationData, {
     ko: "받침별 닫힌 음절",
   },
   "Closed Syllables by ㄴ": {
-    ko: "ㄴ 받침 음절",
+    ko: "ㄴ로 닫는 음절",
     ja: "閉音節 · ㄴ",
     es: "Sílabas cerradas · ㄴ",
     zh: "闭音节 · ㄴ",
@@ -323,7 +323,7 @@ Object.assign(HundliTranslationData, {
     ar: "المقاطع المغلقة · ㄴ",
   },
   "Closed Syllables by ㄹ": {
-    ko: "ㄹ 받침 음절",
+    ko: "ㄹ로 닫는 음절",
     ja: "閉音節 · ㄹ",
     es: "Sílabas cerradas · ㄹ",
     zh: "闭音节 · ㄹ",
@@ -334,7 +334,7 @@ Object.assign(HundliTranslationData, {
     ar: "المقاطع المغلقة · ㄹ",
   },
   "Closed Syllables by ㆁ": {
-    ko: "ㆁ 받침 음절",
+    ko: "ㆁ로 닫는 음절",
     ja: "閉音節 · ㆁ",
     es: "Sílabas cerradas · ㆁ",
     zh: "闭音节 · ㆁ",
@@ -348,7 +348,7 @@ Object.assign(HundliTranslationData, {
     ko: "겹",
   },
   "Consonant Names": {
-    ko: "자음 이름",
+    ko: "닿소리 이름",
     ja: "子音の名前",
     es: "Nombres de consonantes",
     zh: "辅音名称",
@@ -359,7 +359,7 @@ Object.assign(HundliTranslationData, {
     ar: "أسماء الصوامت",
   },
   "DERIVED CLOSING SOUNDS": {
-    ko: "파생 받침 소리",
+    ko: "파생 닫는 소리",
     ja: "派生した閉じる音",
     es: "Sonidos de cierre derivados",
     zh: "派生收尾音",
@@ -370,7 +370,7 @@ Object.assign(HundliTranslationData, {
     ar: "أصوات الإغلاق المشتقة",
   },
   "DERIVED OPENING SOUNDS": {
-    ko: "파생 초성 소리",
+    ko: "파생 여는 소리",
     ja: "派生した開く音",
     es: "Sonidos de apertura derivados",
     zh: "派生起始音",
@@ -414,7 +414,7 @@ Object.assign(HundliTranslationData, {
     ar: "دروس الهانغول",
   },
   "Letter Formation": {
-    ko: "글자 형성",
+    ko: "글씨 쓰기",
     ja: "字形の形成",
     es: "Formación de letras",
     zh: "字形形成",
@@ -425,13 +425,13 @@ Object.assign(HundliTranslationData, {
     ar: "تشكيل الحروف",
   },
   "Next: Basic Consonants →": {
-    ko: "다음: 기본 자음 →",
+    ko: "다음: 기본 닿소리 →",
   },
   "Next: Composite Consonants →": {
-    ko: "다음: 겹자음 →",
+    ko: "다음: 겹닿소리 →",
   },
   "Next: Derived Consonants →": {
-    ko: "다음: 파생 자음 →",
+    ko: "다음: 파생 닿소리 →",
   },
   "Next: Hangul Wing →": {
     ko: "다음: 한글 날개 →",
@@ -440,7 +440,7 @@ Object.assign(HundliTranslationData, {
     ko: "다음: 바탕 글자 →",
   },
   "OPENING SOUNDS": {
-    ko: "초성 소리",
+    ko: "여는 소리",
     ja: "開く音",
     es: "Sonidos de apertura",
     zh: "起始音",
@@ -462,7 +462,7 @@ Object.assign(HundliTranslationData, {
     ar: "المقاطع الأولية المغلقة",
   },
   "Primitive Consonants": {
-    ko: "바탕 자음",
+    ko: "바탕 닿소리",
     ja: "基本子音",
     es: "Consonantes primitivas",
     zh: "原始辅音",
@@ -484,7 +484,7 @@ Object.assign(HundliTranslationData, {
     ar: "المقاطع الأولية المفتوحة",
   },
   "Review basic consonants": {
-    ko: "기본 자음 복습",
+    ko: "기본 닿소리 복습",
   },
   SOUNDS: {
     ko: "소리",
@@ -512,13 +512,13 @@ Object.assign(HundliTranslationData, {
     ar: "أصوات الفتح المشددة",
   },
   "← Previous: Basic Consonants": {
-    ko: "← 이전: 기본 자음",
+    ko: "← 이전: 기본 닿소리",
   },
   "← Previous: Composite Consonants": {
-    ko: "← 이전: 겹자음",
+    ko: "← 이전: 겹닿소리",
   },
   "← Previous: Derived Consonants": {
-    ko: "← 이전: 파생 자음",
+    ko: "← 이전: 파생 닿소리",
   },
   "← Previous: Hangul Wing": {
     ko: "← 이전: 한글 날개",
@@ -602,7 +602,7 @@ Object.assign(HundliTranslationData, {
     ar: "أصوات الاستمرار",
   },
   "Closed Syllables by ㅁ": {
-    ko: "닫힌 음절 · ㅁ",
+    ko: "ㅁ로 닫는 음절",
     ja: "閉音節 · ㅁ",
     es: "Sílabas cerradas · ㅁ",
     zh: "闭音节 · ㅁ",
@@ -613,7 +613,7 @@ Object.assign(HundliTranslationData, {
     ar: "المقاطع المغلقة · ㅁ",
   },
   "Closed Syllables by ㅅ": {
-    ko: "닫힌 음절 · ㅅ",
+    ko: "ㅅ로 닫는 음절",
     ja: "閉音節 · ㅅ",
     es: "Sílabas cerradas · ㅅ",
     zh: "闭音节 · ㅅ",

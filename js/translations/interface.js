@@ -11,7 +11,7 @@ Object.assign(HundliTranslationData, {
     ar: "جميع الدروس",
   },
   "Composite Consonants": {
-    ko: "합성 자음",
+    ko: "합성 닿소리",
     ja: "複合子音",
     es: "Consonantes compuestas",
     zh: "复合辅音",
