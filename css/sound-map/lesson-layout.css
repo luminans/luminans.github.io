@@ -781,3 +781,29 @@ body.lesson-page .article:has(.derived-vowel-sections, .derived-consonant-table-
 .module-page.lesson-page .article .wing-letter-table:not(.consonant-wing-table) thead th {
   border-bottom: 3px double #d7dee8 !important;
 }
+
+/* The opening forms occupy the upper part of their SVG canvas. Center their ink. */
+.lesson-page .basic-consonant-names-table thead .syltab:is([aria-label="ㄴ"], [aria-label="ㄹ"], [aria-label="ㆁ"]) .table-hangul-svg {
+  transform: translateY(31%);
+}
+
+/* A foreground synthesis cue overlays the paired figure without affecting layout. */
+figure.figure-center:has(.speech-letter-captions) {
+    position: relative;
+}
+figure.figure-center.melo-waiting::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin-left: -8px;
+    background: url("../../images/hundlipattern.svg") center / contain no-repeat;
+    pointer-events: none;
+    z-index: 2;
+    animation: melo-wait-spin 1.2s linear infinite;
+}
+@keyframes melo-wait-spin {
+    to { transform: rotate(360deg); }
+}
