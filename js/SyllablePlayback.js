@@ -1,3 +1,38 @@
+// The cue follows the audible end of the individual sounds without changing
+// the playback deadline. Only a foreground synthesis can display it.
+function trackMeloWait(prepared, soundsFinished, generation, figure) {
+  clearMeloWait();
+  if (!figure) return;
+  var settled = false,
+    timer = null;
+  function clear() {
+    if (timer !== null) clearTimeout(timer);
+    if (clearMeloWait === clear) figure.classList.remove("melo-waiting");
+  }
+  clearMeloWait = clear;
+  prepared.then(
+    function () {
+      settled = true;
+      clear();
+    },
+    function () {
+      settled = true;
+      clear();
+    },
+  );
+  soundsFinished.then(function (played) {
+    if (!played || settled || generation !== soundPlaybackGeneration) return;
+    var end = soundsFinished.articulationClock?.audibleEnd;
+    var delay = Number.isFinite(end)
+      ? Math.max(0, end + SPEECH_SYLLABLE_PAUSE_MS - articulationNow())
+      : SPEECH_SYLLABLE_PAUSE_MS;
+    timer = setTimeout(function () {
+      if (!settled && generation === soundPlaybackGeneration)
+        figure.classList.add("melo-waiting");
+    }, delay);
+  });
+}
+
 function afterIndividualSounds(finished, generation, pauseMs) {
   return finished.then(function (played) {
     if (!played || generation !== soundPlaybackGeneration) return false;
@@ -120,7 +155,14 @@ function reportSyllableTiming(text, path, end, start, synthesis) {
 }
 
 // Start the complete syllable only after all individual recordings and the pause.
-function playFullSyllable(opening, lasting, closing, text, soundsFinished) {
+function playFullSyllable(
+  opening,
+  lasting,
+  closing,
+  text,
+  soundsFinished,
+  figure,
+) {
   "use strict";
   var generation = soundPlaybackGeneration;
   soundsFinished = soundsFinished || stagePlayback;
@@ -132,8 +174,17 @@ function playFullSyllable(opening, lasting, closing, text, soundsFinished) {
     !recordedOpenS &&
     typeof isMeloSyllable === "function" &&
     isMeloSyllable(text, opening, closing);
-  var prepared = useMelo ? prepareMeloPaced(text) : null;
-  if (!useMelo) prepareRecordedSyllable([opening, lasting, closing]);
+  // A complete recording takes precedence over model synthesis. Do not
+  // start a model job until the recording has actually failed to play.
+  var recordedName = [opening, lasting, closing].map(soundSourceName).join("");
+  var preferRecording =
+    recordedSyllables.has(recordedName) ||
+    specialSyllableRecordings.has(recordedName);
+  var recordingFailed = false;
+  var prepared = useMelo && !preferRecording ? prepareMeloPaced(text) : null;
+  if (prepared) trackMeloWait(prepared, soundsFinished, generation, figure);
+  if (!useMelo || preferRecording)
+    prepareRecordedSyllable([opening, lasting, closing]);
   var context = getSyllableAudioContext();
   var canSchedule =
     context &&
@@ -173,7 +224,13 @@ function playFullSyllable(opening, lasting, closing, text, soundsFinished) {
     var syllable = [opening, lasting, closing];
     function clear() {
       if (generation !== soundPlaybackGeneration) return Promise.resolve(false);
-      return playClearSyllable(syllable, text, generation, onset("recorded"));
+      return playClearSyllable(
+        syllable,
+        text,
+        generation,
+        onset("recorded"),
+        recordingFailed,
+      );
     }
     function fallback() {
       if (!useMelo && (opening === 0x84 || closing === 0xc4)) return clear();
@@ -214,6 +271,15 @@ function playFullSyllable(opening, lasting, closing, text, soundsFinished) {
       }
       return clear();
     }
+    if (preferRecording)
+      return playSoundQueue(
+        [[0, recordedName]],
+        syllableStartListener(onset("recorded")),
+      ).then(function (played) {
+        if (played || generation !== soundPlaybackGeneration) return played;
+        recordingFailed = true;
+        return useMelo ? synthesize() : fallback();
+      });
     if (recordedOpenS)
       return playComposedSyllable(
         opening,
@@ -223,10 +289,20 @@ function playFullSyllable(opening, lasting, closing, text, soundsFinished) {
         true,
       );
     if (!useMelo) return fallback();
-    return playMeloPaced(text, generation, prepared, onset("MeloTTS")).then(
-      function (ok) {
-        return ok || generation !== soundPlaybackGeneration ? ok : fallback();
-      },
-    );
+    function synthesize() {
+      if (!prepared) {
+        prepared = prepareMeloPaced(text);
+        trackMeloWait(prepared, soundsFinished, generation, figure);
+        prepared.then(function (result) {
+          synthesis = result && result.metrics;
+        });
+      }
+      return playMeloPaced(text, generation, prepared, onset("MeloTTS")).then(
+        function (ok) {
+          return ok || generation !== soundPlaybackGeneration ? ok : fallback();
+        },
+      );
+    }
+    return synthesize();
   });
 }

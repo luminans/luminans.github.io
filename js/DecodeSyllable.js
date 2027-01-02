@@ -215,6 +215,7 @@ document.addEventListener("click", function (event) {
       syllable[2],
       text,
       soundsFinished,
+      (svg || img)?.closest("figure"),
     );
   }
   scrollToAssociatedFigure(target);
