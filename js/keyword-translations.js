@@ -88,8 +88,8 @@ var HundliKeywordTerms = [
   "TENSE OPENING SOUNDS",
   "Try common words",
   "VOWEL WING",
-  "VOWELS WITH ㅣ AFTER",
-  "VOWELS WITH ㅣ BEFORE",
+  "Vowels WITH ㅣ",
+  "ㅣBEFORE Vowels",
   "Volume",
   "Vowel Names",
 ];

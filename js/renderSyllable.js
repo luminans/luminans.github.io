@@ -5,8 +5,12 @@ var SPEECH_ANIMATION_INTERVAL = HangulConstants.timing.stageMs;
 var soundPlaybackTimers = [],
   soundPlaybackPlayers = [];
 
+// Replaced by the foreground synthesis cue while a lesson is active.
+var clearMeloWait = function () {};
+
 function stopSoundPlayback() {
   "use strict";
+  clearMeloWait();
 
   if (
     typeof stopMeloPaced === "function" &&
@@ -603,10 +607,27 @@ function playNameSyllable(syllable, text, generation) {
     isMeloSyllable(text, syllable[0], syllable[2])
   ) {
     if (generation !== soundPlaybackGeneration) return Promise.resolve(false);
-    return playMeloPaced(text, generation).then(function (played) {
-      if (played || generation !== soundPlaybackGeneration) return played;
-      return playClearSyllable(syllable, text, generation);
-    });
+    var recordingFailed = false;
+    function synthesize() {
+      return playMeloPaced(text, generation).then(function (played) {
+        if (played || generation !== soundPlaybackGeneration) return played;
+        return playClearSyllable(
+          syllable,
+          text,
+          generation,
+          undefined,
+          recordingFailed,
+        );
+      });
+    }
+    var name = syllable.map(soundSourceName).join("");
+    if (recordedSyllables.has(name))
+      return playSoundQueue([[0, name]]).then(function (played) {
+        if (played || generation !== soundPlaybackGeneration) return played;
+        recordingFailed = true;
+        return synthesize();
+      });
+    return synthesize();
   }
   // The two regular names use the recorded components after the shared pause.
   if (text === "느" || text === "은" || text === "르" || text === "을") {
@@ -643,12 +664,19 @@ var specialSyllableRecordings = new Set(HangulConstants.specialSyllables),
 
 // Prefer the complete recording. Otherwise join the original sound components
 // in one buffer, with speech synthesis available if audio playback fails.
-function playClearSyllable(syllable, text, generation, onStart) {
+function playClearSyllable(
+  syllable,
+  text,
+  generation,
+  onStart,
+  recordingFailed,
+) {
   if (generation !== soundPlaybackGeneration) return Promise.resolve(false);
   var opening = syllable[0],
     lasting = syllable[1],
     closing = syllable[2];
   if (opening === 0x84 || closing === 0xc4) {
+    if (recordingFailed) return Promise.resolve(false);
     return playSpecialSyllable(syllable, onStart) || Promise.resolve(false);
   }
   var name = syllable.map(soundSourceName).join("");
@@ -689,13 +717,14 @@ function playClearSyllable(syllable, text, generation, onStart) {
       });
     return playComposedSyllable(opening, lasting, closing, onStart);
   }
-  var playback = recordedSyllables.has(name)
-    ? playSoundQueue([[0, name]], syllableStartListener(onStart)).then(
-        function (played) {
-          return played || composed();
-        },
-      )
-    : composed();
+  var playback =
+    !recordingFailed && recordedSyllables.has(name)
+      ? playSoundQueue([[0, name]], syllableStartListener(onStart)).then(
+          function (played) {
+            return played || composed();
+          },
+        )
+      : composed();
   return playback.then(function (played) {
     if (played || generation !== soundPlaybackGeneration) return played;
     return fileSpeech ? false : spoken();
