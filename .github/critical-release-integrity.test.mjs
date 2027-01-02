@@ -54,7 +54,7 @@ test("the published speech worker trims only a separated final siot release", as
   assert.equal(context.removeReleasedSiot(audio, "각", 1000), audio);
   assert.equal(context.removeReleasedSiot(audio, "가", 1000), audio);
   await context.audioCache("갓");
-  assert.equal(cacheName, "hundli-melo-paced-split-v5");
+  assert.equal(cacheName, "hundli-melo-paced-split-v6");
 });
 
 test("published lesson columns and partial rows are centered", async () => {
@@ -67,4 +67,55 @@ test("published lesson columns and partial rows are centered", async () => {
   assert.match(css, /display: flex;\s*flex-wrap: wrap;\s*align-items: flex-start;\s*justify-content: center;/);
   assert.match(css, /\.paired-lesson-sections:not\(:has\(> \.col-md-6 \+ \.col-md-6\)\) > \.col-md-6\s*\{\s*translate: none;/);
   assert.doesNotMatch(css, /\.module-top-nav|\.module-nav-link/);
+});
+
+test("Hangul Wing returns to visible sessions with localized accessible names", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { createContext, runInContext } = await import("node:vm");
+  const read = p => readFile(path.join(root, p), "utf8");
+  const html = await read("sessions/hangul_wing.html");
+  for (const selector of ["module-top-nav", "module-pagination"]) {
+    const nav = html.match(new RegExp('<nav class="' + selector + '"[\\s\\S]*?</nav>'));
+    assert.ok(nav, selector);
+    const links = [...nav[0].matchAll(/<a\b[\s\S]*?<\/a\s*>/g)].map(m => m[0]);
+    assert.equal(links.length, 2, selector);
+    assert.match(links[0], /rel="prev"/);
+    assert.match(links[0], /href="sessions\/composite_consonants\.html"/);
+    assert.match(links[1], /data-nav-return="true"/);
+    assert.match(links[1], /data-nav-title="All sessions"/);
+    assert.match(links[1], /href="index\.html#sessions"/);
+    assert.match(links[1], /aria-label="All sessions"/);
+  }
+  assert.match(await read("index.html"), /id="sessions"/);
+  const makeLink = attrs => ({
+    getAttribute: key => attrs[key],
+    hasAttribute: key => Object.hasOwn(attrs, key),
+    setAttribute: (key, value) => { attrs[key] = value; },
+  });
+  const previous = {rel:"prev", "data-nav-title":"Composite Consonants"};
+  const back = {rel:"next", "data-nav-title":"All sessions", "data-nav-return":"true"};
+  const links = [makeLink(previous), makeLink(back)];
+  const languages = Object.fromEntries(["en","ko","ja","es","zh","fr","de","pt","hi","ar"].map(k => [k,{name:k,locale:k}]));
+  const document = {
+    documentElement:{}, title:"Hangul Wing", body:{}, addEventListener(){},
+    createTreeWalker: () => ({nextNode: () => null}),
+    querySelector: () => null,
+    querySelectorAll: s => s === ".module-nav-link[data-nav-title]" ? links : [],
+  };
+  const ctx = createContext({document, HundliResources:{languages}, HundliTranslationData:{},
+    NodeFilter:{SHOW_TEXT:4}, localStorage:{getItem:()=>null}, Intl});
+  ctx.window = ctx;
+  runInContext(await read("js/translations/interface.js"), ctx);
+  runInContext(await read("js/korean-localization.js"), ctx);
+  for (const language of Object.keys(languages)) {
+    ctx.HundliLocalization.apply(language);
+    const get = key => ctx.HundliKeywords.get(key,language) || key;
+    if (language !== "en") assert.ok(ctx.HundliKeywords.get("All sessions",language), language);
+    assert.equal(back["aria-label"], get("All sessions"), language);
+    assert.equal(previous["aria-label"], get("Previous") + ": " + get("Composite Consonants"), language);
+  }
+  ctx.HundliLocalization.apply("ko");
+  assert.equal(back["aria-label"], "모든 수업");
+  ctx.HundliLocalization.apply("en");
+  assert.equal(back["aria-label"], "All sessions");
 });
