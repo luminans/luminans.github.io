@@ -794,11 +794,14 @@ figure.figure-center:has(.speech-letter-captions) {
 figure.figure-center.melo-waiting::before {
     content: "";
     position: absolute;
-    top: 2px;
-    left: 50%;
-    width: 16px;
-    height: 16px;
-    margin-left: -8px;
+    /* The profile has more visual weight on the left. Center the cue
+       optically in the upper gap while keeping its rotation anchored. */
+    --melo-cue-size: clamp(18px, calc(var(--profile-canvas, 160px) * .125), 20px);
+    top: 4px;
+    left: calc(50% + var(--profile-canvas, 160px) * .04);
+    width: var(--melo-cue-size);
+    height: var(--melo-cue-size);
+    margin-left: calc(var(--melo-cue-size) / -2);
     background: url("../../images/hundlipattern.svg") center / contain no-repeat;
     pointer-events: none;
     z-index: 2;
