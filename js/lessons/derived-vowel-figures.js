@@ -78,8 +78,13 @@ document
         return;
       }
       var syllable = text2syllable(letter);
-      if (syllable)
+      if (syllable) {
+        // Preserve the right cap when the shared click handler redraws this SVG.
+        svg.hundliLetterViewBox = ["ㅔ", "ㅐ", "ㅖ", "ㅒ"].includes(letter)
+          ? "-4 -4 108 108"
+          : "0 0 100 100";
         insertPaths4Syllable(svg, syllable[0], syllable[1], syllable[2], null);
+      }
     }
     // AFTER keeps both comparison canvases visible, initially without letters.
     // BEFORE uses the remaining figure for both the letter and articulation.

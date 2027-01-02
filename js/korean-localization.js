@@ -237,7 +237,10 @@
     if (!originals.has(node)) originals.set(node, node.nodeValue);
     const source = originals.get(node);
     const key = source.replace(/\s+/g, " ").trim();
-    const translated = get(key, language) || source;
+    const tableHeading =
+      language === "ko" &&
+      node.parentElement.getAttribute("data-korean-table-heading");
+    const translated = tableHeading || get(key, language) || source;
     node.nodeValue =
       translated === source
         ? source
@@ -291,7 +294,7 @@
         order === "after"
           ? "Vowels WITH ㅣ"
           : order === "before"
-            ? "ㅣBEFORE Vowels"
+            ? "Vowels AFTER ㅣ"
             : null;
       if (!key) return;
       const letter = heading.querySelector(".inline-hangul-letter");
@@ -305,6 +308,38 @@
       const index = label.indexOf("ㅣ");
       text[0].nodeValue = index < 0 ? label : label.slice(0, index);
       text[1].nodeValue = index < 0 ? "" : label.slice(index + 1);
+    });
+    document.querySelectorAll("h4[data-closed-syllable]").forEach((heading) => {
+      const consonant = heading.dataset.closedSyllable;
+      const letter = heading.querySelector(".inline-hangul-letter");
+      if (!letter) return;
+      const text = [...heading.childNodes].filter(
+        (child) => child.nodeType === 3,
+      );
+      if (text.length !== 2) return;
+      const key = "Closed Syllables by " + consonant;
+      const label = get(key, language) || key;
+      const index = label.indexOf(consonant);
+      if (index < 0) return;
+      text[0].nodeValue = label.slice(0, index);
+      text[1].nodeValue = label.slice(index + consonant.length);
+    });
+    document.querySelectorAll("h4[data-notes-letter]").forEach((heading) => {
+      const consonant = heading.dataset.notesLetter;
+      const letter = heading.querySelector(".inline-hangul-letter");
+      if (!letter) return;
+      const text = [...heading.childNodes].filter(
+        (child) => child.nodeType === 3,
+      );
+      if (text.length !== 2) return;
+      const key = "Notes on " + consonant + "*";
+      const label = get(key, language) || key;
+      const index = label.indexOf(consonant);
+      if (index < 0) return;
+      text[0].nodeValue = label.slice(0, index).replace(/\s$/, "\u00a0");
+      text[1].nodeValue = label
+        .slice(index + consonant.length)
+        .replace(/^\s/, "\u00a0");
     });
     if (window.HundliSessions) {
       document

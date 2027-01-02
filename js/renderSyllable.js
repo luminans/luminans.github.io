@@ -56,7 +56,7 @@ function setLessonVolume(value) {
   lessonVolume = Math.max(0, Math.min(1, value));
   if (lessonGain) lessonGain.gain.value = lessonVolume;
   soundPlaybackPlayers.forEach(function (player) {
-    player.volume = lessonVolume;
+    player.volume = Math.min(1, lessonVolume * (player.hundliGain || 1));
   });
 }
 
@@ -232,6 +232,9 @@ function loadSyllableAudioBuffer(context, source) {
             if (decoded && decoded.then) decoded.then(resolve, reject);
           });
         })
+        .then(function (buffer) {
+          return balanceLessonRecording(buffer, name);
+        })
         .catch(function (error) {
           syllableAudioBuffers.delete(name);
           throw error;
@@ -274,7 +277,8 @@ function playHtmlSoundQueue(stages, generation, onStage) {
         }
         var player = new Audio(source),
           finished = false;
-        player.volume = lessonVolume;
+        player.hundliGain = lessonRecordingGain(soundSourceName(stage[1]));
+        player.volume = Math.min(1, lessonVolume * player.hundliGain);
         soundPlaybackPlayers.push(player);
         function finish(cancelled, failed) {
           if (finished) return;

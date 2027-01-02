@@ -89,7 +89,7 @@ var HundliKeywordTerms = [
   "Try common words",
   "VOWEL WING",
   "Vowels WITH ㅣ",
-  "ㅣBEFORE Vowels",
+  "Vowels AFTER ㅣ",
   "Volume",
   "Vowel Names",
 ];
