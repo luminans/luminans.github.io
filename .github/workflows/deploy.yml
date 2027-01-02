@@ -20,9 +20,13 @@ jobs:
         with:
           node-version: '22'
       - name: Run critical release regression tests
-        run: node --test .github/critical-release-integrity.test.mjs .github/release-layout-preview.test.cjs
+        run: node --test .github/critical-release-integrity.test.mjs .github/release-layout-preview.test.cjs .github/critical-heading-sync.test.mjs .github/module-size.test.mjs
       - name: Verify and stage the release
         run: node .github/verify-release.mjs --stage . "$RUNNER_TEMP/site"
+      - name: Check source and staged module sizes
+        run: |
+          node .github/module-size.mjs .
+          node .github/module-size.mjs "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/site
