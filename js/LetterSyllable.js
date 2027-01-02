@@ -302,7 +302,7 @@ function insertPaths4Syllable(
 
   // All formations use the same 100-unit Hundli canvas, including bundles
   // created dynamically and the separate base/raised vowel figures.
-  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("viewBox", svg.hundliLetterViewBox || "0 0 100 100");
   svg.setAttribute("data-letter-canvas", "");
   observeLetterCanvas(svg);
 

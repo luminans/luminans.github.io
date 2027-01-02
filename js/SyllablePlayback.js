@@ -306,3 +306,48 @@ function playFullSyllable(
     return synthesize();
   });
 }
+
+// Measured gated RMS outliers from the original MP3s. Only quiet recordings
+// receive gain; the shared Speaker Volume still controls the final output.
+var lessonRecordingGains = {
+  "0b": 1.24,
+  "0c": 1.59,
+  "0d": 1.12,
+  "0e": 1.31,
+  "0f": 1.11,
+  "05": 1.26,
+  81: 1.79,
+  "8c": 1.8,
+  "8d": 1.43,
+  a2: 1.38,
+  "8002c1": 1.8,
+  "8202c1": 1.76,
+  830200: 1.33,
+  810200: 1.29,
+  c2: 1.27,
+  c7: 1.27,
+  c8: 1.27,
+};
+
+function lessonRecordingGain(name) {
+  return lessonRecordingGains[name] || 1;
+}
+
+// Apply gain once to the decoded buffer, limiting peaks before caching it.
+function balanceLessonRecording(buffer, name) {
+  var gain = lessonRecordingGain(name);
+  if (gain === 1) return buffer;
+  var peak = 0;
+  for (var channel = 0; channel < buffer.numberOfChannels; channel++) {
+    var samples = buffer.getChannelData(channel);
+    for (var i = 0; i < samples.length; i++)
+      peak = Math.max(peak, Math.abs(samples[i]));
+  }
+  if (!peak) return buffer;
+  gain = Math.min(gain, 0.95 / peak);
+  for (var ch = 0; ch < buffer.numberOfChannels; ch++) {
+    var data = buffer.getChannelData(ch);
+    for (var j = 0; j < data.length; j++) data[j] *= gain;
+  }
+  return buffer;
+}
