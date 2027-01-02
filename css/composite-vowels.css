@@ -18,6 +18,8 @@ body.module-page.lesson-page .article table.table.composite-vowel-spacers {
   margin: 0;
   gap: 0;
   line-height: 0;
+  aspect-ratio: 4 / 1;
+  max-height: 144px;
   border: 0;
 }
 
@@ -27,7 +29,7 @@ body.module-page.lesson-page .article table.table.composite-vowel-spacers {
   width: auto;
   min-width: 0;
   aspect-ratio: auto;
-  height: auto !important;
+  height: 100% !important;
   min-height: 0;
   padding: 0;
   margin: 0;

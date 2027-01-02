@@ -130,3 +130,63 @@ html body :is(footer, #footer_pane),
 html body :is(footer, #footer_pane) :is(p, a, span) {
   font-size: var(--text-footer) !important;
 }
+
+/* Match the visible ink of heading letters to the surrounding type.
+   The SVG viewBoxes include the stroke and a small, known bottom inset. */
+h4:is([data-closed-syllable], [data-notes-letter], [data-vowel-order]) {
+  --heading-ink-box: 0.88em;
+  --heading-descent: 0em;
+}
+
+@supports (height: 1cap) {
+  h4:is([data-closed-syllable], [data-notes-letter], [data-vowel-order]) {
+    --heading-ink-box: 1.2cap;
+  }
+}
+
+/* Closed-syllable consonants follow the linear text baseline in every language.
+   Other heading glyphs retain their locale-specific optical sizing. */
+html:lang(ko) h4:is([data-notes-letter], [data-vowel-order]) {
+  --heading-ink-box: 0.96em;
+}
+html:is(:lang(ja), :lang(zh)) h4:is([data-notes-letter], [data-vowel-order]) {
+  --heading-ink-box: 1.05em;
+  --heading-descent: 0.1em;
+}
+html:lang(hi) h4:is([data-notes-letter], [data-vowel-order]) {
+  --heading-ink-box: 1.25em;
+  --heading-descent: 0.14em;
+}
+html:lang(ar) h4:is([data-notes-letter], [data-vowel-order]) {
+  --heading-ink-box: 1.2em;
+  --heading-descent: 0.29em;
+}
+
+h4:is([data-closed-syllable], [data-notes-letter], [data-vowel-order]) .inline-hangul-letter {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  vertical-align: calc(0px - var(--heading-descent) - var(--heading-ink-box) * 0.06875);
+  margin-inline: 0.04em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+h4:is([data-closed-syllable], [data-notes-letter], [data-vowel-order]) .inline-hangul-svg {
+  display: block;
+  width: auto;
+  height: var(--heading-ink-box);
+  margin: 0;
+}
+
+h4[data-vowel-order] .inline-hangul-letter {
+  vertical-align: calc(0px - var(--heading-descent) - var(--heading-ink-box) * 0.0121);
+}
+h4[data-vowel-order] .inline-hangul-svg {
+  height: calc(var(--heading-ink-box) * 0.8867);
+}
+
+/* Balance wrapped headings so an inline glyph stays with its wording. */
+h4:is([data-closed-syllable], [data-notes-letter], [data-vowel-order]) {
+  text-wrap: balance;
+}
