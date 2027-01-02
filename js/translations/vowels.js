@@ -1,6 +1,6 @@
 Object.assign(HundliTranslationData, {
   "BASIC VOWELS": {
-    ko: "기본 모음",
+    ko: "기본 홀소리",
     ja: "基本母音",
     es: "Vocales básicas",
     zh: "基本元音",
@@ -11,7 +11,7 @@ Object.assign(HundliTranslationData, {
     ar: "الحروف المتحركة الأساسية",
   },
   "COMPOSITE VOWELS": {
-    ko: "합성 모음",
+    ko: "합성 홀소리",
     ja: "合成母音",
     es: "Vocales compuestas",
     zh: "复合元音",
@@ -22,7 +22,7 @@ Object.assign(HundliTranslationData, {
     ar: "الحروف المتحركة المركبة",
   },
   "DERIVED VOWELS": {
-    ko: "파생 모음",
+    ko: "덧니소리",
     ja: "派生母音",
     es: "Vocales derivadas",
     zh: "派生元音",
@@ -32,30 +32,30 @@ Object.assign(HundliTranslationData, {
     hi: "व्युत्पन्न स्वर",
     ar: "الحروف المتحركة المشتقة",
   },
-  "VOWELS WITH ㅣ AFTER": {
-    ko: "뒤에 ㅣ가 있는 모음",
-    ja: "後ろにㅣのある母音",
-    es: "VOCALES CON ㅣ AL FINAL",
-    zh: "ㅣ 在后面的元音",
-    fr: "VOYELLES AVEC ㅣ APRÈS",
-    de: "VOKALE MIT ㅣ DANACH",
-    pt: "VOGAIS COM ㅣ DEPOIS",
-    hi: "बाद में ㅣ वाले स्वर",
-    ar: "حروف متحركة مع ㅣ بعدها",
+  "Vowels WITH ㅣ": {
+    ko: "뒷니 소리",
+    ja: "ㅣを含む母音",
+    es: "VOCALES CON ㅣ",
+    zh: "含 ㅣ 的元音",
+    fr: "VOYELLES AVEC ㅣ",
+    de: "VOKALE MIT ㅣ",
+    pt: "VOGAIS COM ㅣ",
+    hi: "ㅣ वाले स्वर",
+    ar: "حروف متحركة مع ㅣ",
   },
-  "VOWELS WITH ㅣ BEFORE": {
-    ko: "앞에 ㅣ가 있는 모음",
-    ja: "前にㅣのある母音",
-    es: "VOCALES CON ㅣ AL PRINCIPIO",
-    zh: "ㅣ 在前面的元音",
-    fr: "VOYELLES AVEC ㅣ AVANT",
-    de: "VOKALE MIT ㅣ DAVOR",
+  "ㅣBEFORE Vowels": {
+    ko: "앞니 소리",
+    ja: "ㅣが前にある母音",
+    es: "ㅣ ANTES DE LA VOCAL",
+    zh: "ㅣ 在前的元音",
+    fr: "VOYELLES PRÉCÉDÉES DE ㅣ",
+    de: "VOKALE MIT VORANGESTELLTEM ㅣ",
     pt: "VOGAIS COM ㅣ ANTES",
-    hi: "पहले ㅣ वाले स्वर",
-    ar: "حروف متحركة مع ㅣ قبلها",
+    hi: "जिन स्वरों से पहले ㅣ आता है",
+    ar: "حروف متحركة يسبقها ㅣ",
   },
   "Primitive vowels": {
-    ko: "바탕 모음",
+    ko: "바탕 홀소리",
     ja: "基本母音",
     es: "Vocales primitivas",
     zh: "原始元音",
@@ -66,28 +66,28 @@ Object.assign(HundliTranslationData, {
     ar: "الحركات الأولية",
   },
   ", the vowel is beside the consonant. In": {
-    ko: ", 모음은 자음 옆에 놓입니다. 이때",
+    ko: ", 홀소리는 닿소리 옆에 놓입니다. 이때",
   },
   "= ㄱ + ㅏ (opening consonant + vowel)": {
-    ko: "= ㄱ + ㅏ (초성 자음 + 모음)",
+    ko: "= ㄱ + ㅏ (초성 닿소리 + 홀소리)",
   },
   "Basic Vowels": {
-    ko: "기본 모음",
+    ko: "기본 홀소리",
   },
   "Basic vowels": {
-    ko: "기본 모음",
+    ko: "기본 홀소리",
   },
   "Next: Basic Vowels →": {
-    ko: "다음: 기본 모음 →",
+    ko: "다음: 기본 홀소리 →",
   },
   "Next: Composite Vowels →": {
-    ko: "다음: 겹모음 →",
+    ko: "다음: 겹홀소리 →",
   },
   "Next: Derived Vowels →": {
-    ko: "다음: 파생 모음 →",
+    ko: "다음: 덧니소리 →",
   },
   "OBSOLETE COMPOSITE VOWELS*": {
-    ko: "옛 겹모음*",
+    ko: "옛 겹홀소리*",
     ja: "廃れた合成母音",
     es: "Vocales compuestas obsoletas",
     zh: "已废弃的复合元音",
@@ -98,16 +98,16 @@ Object.assign(HundliTranslationData, {
     ar: "الصوائت المركبة المهجورة",
   },
   "Pre-iotized Vowels": {
-    ko: "전치음화 모음",
+    ko: "전치음화 홀소리",
   },
   "Primitive Vowels": {
-    ko: "바탕 모음",
+    ko: "바탕 홀소리",
   },
   "Review basic vowels": {
-    ko: "기본 모음 복습",
+    ko: "기본 홀소리 복습",
   },
   "VOWEL WING": {
-    ko: "모음 날개",
+    ko: "홀소리 날개",
     ja: "母音の翼",
     es: "Ala de vocales",
     zh: "元音翼",
@@ -118,10 +118,10 @@ Object.assign(HundliTranslationData, {
     ar: "جناح الصوائت",
   },
   "VOWELS WITH": {
-    ko: "다음이 있는 모음",
+    ko: "홀소리",
   },
   "Vowel Names": {
-    ko: "모음 이름",
+    ko: "홀소리 이름",
     ja: "母音の名前",
     es: "Nombres de vocales",
     zh: "元音名称",
@@ -132,12 +132,12 @@ Object.assign(HundliTranslationData, {
     ar: "أسماء الصوائت",
   },
   "← Previous: Basic Vowels": {
-    ko: "← 이전: 기본 모음",
+    ko: "← 이전: 기본 홀소리",
   },
   "← Previous: Composite Vowels": {
-    ko: "← 이전: 겹모음",
+    ko: "← 이전: 겹홀소리",
   },
   "← Previous: Derived Vowels": {
-    ko: "← 이전: 파생 모음",
+    ko: "← 이전: 덧니소리",
   },
 });

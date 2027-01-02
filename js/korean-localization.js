@@ -285,6 +285,27 @@
     );
     let node;
     while ((node = walker.nextNode())) translateText(node, language);
+    document.querySelectorAll("h4[data-vowel-order]").forEach((heading) => {
+      const order = heading.dataset?.vowelOrder;
+      const key =
+        order === "after"
+          ? "Vowels WITH ㅣ"
+          : order === "before"
+            ? "ㅣBEFORE Vowels"
+            : null;
+      if (!key) return;
+      const letter = heading.querySelector(".inline-hangul-letter");
+      if (!letter) return;
+      const label = get(key, language) || key;
+      const text = [...heading.childNodes].filter(
+        (child) => child.nodeType === 3,
+      );
+      if (text.length !== 2) return;
+      letter.style.display = language === "ko" ? "none" : "inline-block";
+      const index = label.indexOf("ㅣ");
+      text[0].nodeValue = index < 0 ? label : label.slice(0, index);
+      text[1].nodeValue = index < 0 ? "" : label.slice(index + 1);
+    });
     if (window.HundliSessions) {
       document
         .querySelectorAll(".sessions-menu-title, .module-card h4")
@@ -321,9 +342,11 @@
         const title = link.getAttribute("data-nav-title");
         link.setAttribute(
           "aria-label",
-          (get(action, language) || action) +
-            ": " +
-            (get(title, language) || title),
+          link.hasAttribute("data-nav-return")
+            ? get(title, language) || title
+            : (get(action, language) || action) +
+                ": " +
+                (get(title, language) || title),
         );
       });
     if (window.HundliSessions) {

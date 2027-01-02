@@ -32,3 +32,5 @@ modified resources and remains required in the deployment verification job.
 The speech worker must remove a clearly separated voiced release after final ㅅ while preserving other syllables and natural closure. The worker must use the v5 audio cache so old synthesized recordings cannot bypass this correction. The release is synchronized with upstream revision `a8c2e161d3dd9f2ee7aa6b5fd04004a4d5f46c62`.
 
 Lesson columns and partial rows must remain centered at all viewport widths without moving navigation. The release is synchronized with upstream revision `0a2478599e71bd39a34860ad183bac800be6e9d0`.
+
+Hangul Wing must provide an All sessions return link in both navigation bars, targeting the visible sessions section. Its accessible name is the localized destination without a Next prefix. Previous navigation remains available. Critical release tests verify both links and localization across supported languages. The current source revision is `d331066f96f3627ef43fdd6fdb056b65e2c12a8a`.

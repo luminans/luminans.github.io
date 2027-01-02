@@ -197,7 +197,7 @@ function loadSession() {
 async function audioCache(text) {
   if (typeof caches === "undefined") return null;
   try {
-    var cache = await caches.open("hundli-melo-paced-split-v5");
+    var cache = await caches.open("hundli-melo-paced-split-v6");
     var key = new URL("../config/melo-duration-patch.json", self.location.href);
     key.searchParams.set("syllable", text);
     return { cache: cache, key: key.href };
@@ -215,6 +215,81 @@ function normalizeSpeech(data) {
     throw Error("Invalid speech signal");
   for (var j = 0; j < audio.length; j++) audio[j] *= 0.79 / peak;
   return audio;
+}
+
+// Locate the first energetic 10 ms frame, retaining half a frame of lead-in.
+function speechOnset(audio, rate) {
+  var block = Math.round(rate * 0.01),
+    levels = [],
+    peak = 0;
+  for (var start = 0; start < audio.length; start += block) {
+    var energy = 0;
+    for (var i = start; i < Math.min(start + block, audio.length); i++)
+      energy += audio[i] * audio[i];
+    var level = Math.sqrt(energy / block);
+    levels.push(level);
+    peak = Math.max(peak, level);
+  }
+  if (!Number.isFinite(peak) || peak < 0.005)
+    throw Error("Invalid onset signal");
+  var frame = levels.findIndex(function (level) {
+    return level > peak * 0.12;
+  });
+  return Math.max(0, frame * block - Math.floor(block / 2));
+}
+
+// The model sometimes drops the ㄴ in 니. Use the nasal onset of its 나
+// synthesis and crossfade into its 이 vowel, matching the closest waveform
+// phase to avoid a click at the join.
+function blendNasalOnset(nasal, vowel, rate) {
+  var a = speechOnset(nasal, rate),
+    b = speechOnset(vowel, rate),
+    prefix = nasal.slice(a, a + Math.round(rate * 0.065)),
+    fade = Math.round(rate * 0.015),
+    search = Math.round(rate * 0.008);
+  if (prefix.length < fade || b + search + fade > vowel.length)
+    throw Error("Speech signal too short for onset");
+  for (var i = 0; i < prefix.length; i++) prefix[i] *= 0.75;
+  var ramp = Math.round(rate * 0.008);
+  for (var j = 0; j < Math.min(ramp, prefix.length); j++) prefix[j] *= j / ramp;
+  var best = -Infinity,
+    offset = 0;
+  for (var shift = 0; shift <= search; shift++) {
+    var dot = 0,
+      energy = 0;
+    for (var k = 0; k < fade; k++) {
+      var sample = vowel[b + shift + k];
+      dot += prefix[prefix.length - fade + k] * sample;
+      energy += sample * sample;
+    }
+    var score = energy > 0 ? dot / Math.sqrt(energy) : -Infinity;
+    if (score > best) {
+      best = score;
+      offset = shift;
+    }
+  }
+  var tail = vowel.subarray(b + offset + fade),
+    result = new Float32Array(prefix.length + tail.length);
+  result.set(prefix);
+  for (var m = 0; m < fade; m++) {
+    var mix = (m + 1) / fade;
+    var index = prefix.length - fade + m;
+    result[index] = prefix[index] * (1 - mix) + vowel[b + offset + m] * mix;
+  }
+  result.set(tail, prefix.length);
+  return result;
+}
+
+async function synthesizeMelo(text, model) {
+  if (model.prototype)
+    return await synthesizePrototype(
+      text,
+      model.symbols,
+      model.prototype,
+      finalPhones,
+    );
+  var result = await model.session.run(makeInputs(text, model.symbols));
+  return normalizeSpeech(result.audio.data);
 }
 
 // A Korean final ㅅ is an unreleased stop. The model sometimes releases it
@@ -289,20 +364,14 @@ self.onmessage = async function (event) {
     var model = await loadSession();
     var loadMs = performance.now() - loading;
     var inference = performance.now();
-    var audio;
-    if (model.prototype) {
-      audio = await synthesizePrototype(
-        event.data.text,
-        model.symbols,
-        model.prototype,
-        finalPhones,
-      );
-    } else {
-      var result = await model.session.run(
-        makeInputs(event.data.text, model.symbols),
-      );
-      audio = normalizeSpeech(result.audio.data);
-    }
+    var audio =
+      event.data.text === "니"
+        ? blendNasalOnset(
+            await synthesizeMelo("나", model),
+            await synthesizeMelo("이", model),
+            44100,
+          )
+        : await synthesizeMelo(event.data.text, model);
     audio = removeReleasedSiot(audio, event.data.text, 44100);
     var stored = false;
     if (store) {
